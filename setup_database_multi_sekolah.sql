@@ -187,3 +187,17 @@ BEGIN
     DROP POLICY IF EXISTS "Akses Penuh Multi Ramadhan Siswa" ON public.multi_ramadhan_siswa;
     CREATE POLICY "Akses Penuh Multi Ramadhan Siswa" ON public.multi_ramadhan_siswa FOR ALL USING (true) WITH CHECK (true);
 END $$;
+
+-- ==============================================================================
+-- 8. IZIN AKSES DATA API EKSPLISIT (AMAN MESKI AUTO-GRANT DIMATIKAN)
+-- ==============================================================================
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
+    public.multi_sekolah,
+    public.multi_pengaturan,
+    public.multi_siswa,
+    public.multi_absen_sholat,
+    public.multi_ramadhan_kegiatan,
+    public.multi_ramadhan_siswa
+TO anon, authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
