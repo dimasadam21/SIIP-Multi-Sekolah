@@ -5791,9 +5791,92 @@
     }
 
     #superAdminView .card {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #f1f5f9;
+    }
+
+    #superAdminView .card h3,
+    #superAdminView .card h4 {
+      color: #f8fafc !important;
+    }
+
+    #superAdminView .card label {
+      color: #e2e8f0 !important;
+    }
+
+    #superAdminView .card .hint,
+    #superAdminView .card p {
+      color: #cbd5e1 !important;
+    }
+
+    #superAdminView .card .btn-outline {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1.5px solid rgba(148, 163, 184, 0.4);
+      color: #f8fafc;
+    }
+
+    .modal-box.sa-dark-modal {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+    }
+
+    .modal-box.sa-dark-modal h3,
+    .modal-box.sa-dark-modal h4 {
+      color: #f8fafc !important;
+    }
+
+    .modal-box.sa-dark-modal p {
+      color: #cbd5e1 !important;
+    }
+
+    .modal-box.sa-dark-modal label {
+      color: #e2e8f0 !important;
+    }
+
+    .modal-box.sa-dark-modal .hint {
+      color: #fde047 !important;
+    }
+
+    .modal-box.sa-dark-modal input[type=text],
+    .modal-box.sa-dark-modal input[type=search],
+    .modal-box.sa-dark-modal input[type=password],
+    .modal-box.sa-dark-modal input[type=number],
+    .modal-box.sa-dark-modal select,
+    .modal-box.sa-dark-modal textarea {
+      background: #1e293b !important;
+      color: #f8fafc !important;
+      border: 1.5px solid rgba(148, 163, 184, 0.35) !important;
+    }
+
+    .modal-box.sa-dark-modal input:focus,
+    .modal-box.sa-dark-modal select:focus,
+    .modal-box.sa-dark-modal textarea:focus {
+      background: #020617 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important;
+    }
+
+    .modal-box.sa-dark-modal input::placeholder,
+    .modal-box.sa-dark-modal textarea::placeholder {
+      color: #94a3b8 !important;
+    }
+
+    .modal-box.sa-dark-modal select option {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+    }
+
+    .modal-box.sa-dark-modal .btn-outline {
+      background: rgba(30, 41, 59, 0.9) !important;
+      border: 1.5px solid rgba(148, 163, 184, 0.4) !important;
+      color: #f8fafc !important;
+    }
+
+    .modal-box.sa-dark-modal .btn-outline:hover {
+      background: rgba(51, 65, 85, 0.95) !important;
+      color: #ffffff !important;
     }
 
     .sa-header {
@@ -18416,7 +18499,7 @@
 
   <!-- ================= MODAL LOGIN SUPER ADMIN ================= -->
   <div id="superAdminLoginModal" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
-    <div class="modal-box" style="max-width:420px; width:100%; border:1px solid rgba(234, 179, 8, 0.4); box-shadow:0 16px 40px rgba(0,0,0,0.8); background:#0f172a; border-radius:18px;">
+    <div class="modal-box sa-dark-modal" style="max-width:420px; width:100%; border:1px solid rgba(234, 179, 8, 0.4); box-shadow:0 16px 40px rgba(0,0,0,0.8); background:#0f172a; border-radius:18px;">
       <div style="text-align:center; margin-bottom:18px;">
         <div style="width:54px; height:54px; border-radius:14px; background:linear-gradient(135deg, #eab308, #ca8a04); color:#000; font-size:28px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px; box-shadow:0 4px 16px rgba(234,179,8,0.4);">
           🛡️
@@ -18450,7 +18533,7 @@
 
   <!-- ================= MODAL TAMBAH SEKOLAH ================= -->
   <div id="modalTambahSekolah" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
-    <div class="modal-box" style="max-width:560px; width:100%; border:1px solid rgba(56, 189, 248, 0.45); max-height:90vh; overflow-y:auto; background:#0f172a; border-radius:18px;">
+    <div class="modal-box sa-dark-modal" style="max-width:560px; width:100%; border:1px solid rgba(56, 189, 248, 0.45); max-height:90vh; overflow-y:auto; background:#0f172a; border-radius:18px;">
       <h3 style="margin:0 0 6px 0; font-size:18px; font-weight:800; color:#38bdf8;">+ Tambah Sekolah Baru</h3>
       <p style="margin:0 0 16px 0; font-size:12px; color:#94a3b8;">Database sekolah baru otomatis dibuat terpisah &amp; kosong (0 siswa), beserta akun admin otomatis.</p>
 
@@ -18530,7 +18613,7 @@
 
   <!-- ================= MODAL INFO KREDENSIAL SEKOLAH BARU ================= -->
   <div id="modalKredensialSekolahBaru" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.88); backdrop-filter:blur(10px); padding:16px;">
-    <div class="modal-box" style="max-width:480px; width:100%; border:1px solid rgba(16, 185, 129, 0.5); box-shadow:0 20px 50px rgba(0,0,0,0.85); background:#0f172a; border-radius:18px;">
+    <div class="modal-box sa-dark-modal" style="max-width:480px; width:100%; border:1px solid rgba(16, 185, 129, 0.5); box-shadow:0 20px 50px rgba(0,0,0,0.85); background:#0f172a; border-radius:18px;">
       <div style="text-align:center; margin-bottom:14px;">
         <div style="width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg, #10b981, #059669); color:#fff; font-size:26px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:8px;">✅</div>
         <h3 style="margin:0; font-size:18px; font-weight:800; color:#34d399;">Sekolah Berhasil Didaftarkan!</h3>
@@ -18567,7 +18650,7 @@
 
   <!-- ================= MODAL EDIT SEKOLAH ================= -->
   <div id="modalEditSekolah" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
-    <div class="modal-box" style="max-width:540px; width:100%; border:1px solid rgba(245, 158, 11, 0.4); max-height:90vh; overflow-y:auto; background:#0f172a; border-radius:18px;">
+    <div class="modal-box sa-dark-modal" style="max-width:540px; width:100%; border:1px solid rgba(245, 158, 11, 0.4); max-height:90vh; overflow-y:auto; background:#0f172a; border-radius:18px;">
       <h3 style="margin:0 0 6px 0; font-size:18px; font-weight:800; color:#fbbf24;">✏️ Edit Data Sekolah</h3>
       <p style="margin:0 0 16px 0; font-size:12px; color:#94a3b8;">Ubah informasi sekolah, status, dan reset password admin.</p>
       <input type="hidden" id="edtIdSekolah">
