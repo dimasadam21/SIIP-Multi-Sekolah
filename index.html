@@ -18450,13 +18450,15 @@
     async function simpanFiturSekolahKeCloud(sObj) {
       if (!sObj || MULTI_CLOUD_STATUS === 'local_isolated') return;
       try {
+        var baseUrl = (sObj.sb_url || '').trim() || SUPABASE_URL;
+        var apiKey = (sObj.sb_key || '').trim() || SUPABASE_ANON_KEY;
         var payload = [
-          { sekolah_id: sObj.id, kunci: 'fitur_tambahan_json', nilai: JSON.stringify(sObj.fitur_tambahan || []) },
-          { sekolah_id: sObj.id, kunci: 'fitur_custom_json', nilai: JSON.stringify(sObj.fitur_custom || []) }
+          { sekolah_id: sObj.id, parameter: 'fitur_tambahan_json', nilai: JSON.stringify(sObj.fitur_tambahan || []) },
+          { sekolah_id: sObj.id, parameter: 'fitur_custom_json', nilai: JSON.stringify(sObj.fitur_custom || []) }
         ];
-        await fetch(SUPABASE_URL + '/rest/v1/' + TABLE_PREFIX + 'pengaturan', {
+        await fetch(baseUrl + '/rest/v1/' + TABLE_PREFIX + 'pengaturan?on_conflict=sekolah_id,parameter', {
           method: 'POST',
-          headers: getSbHeaders({ 'Prefer': 'resolution=merge-duplicates' }, SUPABASE_ANON_KEY),
+          headers: getSbHeaders({ 'Prefer': 'resolution=merge-duplicates' }, apiKey),
           body: JSON.stringify(payload)
         });
       } catch (e) { }
