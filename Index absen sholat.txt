@@ -6266,6 +6266,346 @@
       background: linear-gradient(135deg, #eab308, #ca8a04);
       transform: translateY(-1px);
     }
+
+    /* ================= PENGALIH TEMA MATAHARI (TERANG) & BULAN (GELAP) ================= */
+    .theme-switcher-pill {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 9000;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    #superAdminView:not(.hidden) ~ #themeSwitcherFloating {
+      top: auto;
+      bottom: 18px;
+      right: 18px;
+    }
+
+    .theme-switcher-pill .theme-btn {
+      width: 34px;
+      height: 30px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .theme-switcher-pill .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: scale(1.06);
+    }
+
+    .theme-switcher-pill .theme-btn.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.45);
+    }
+
+    body.theme-light .theme-switcher-pill {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    body.theme-light .theme-switcher-pill .theme-btn {
+      color: #475569;
+    }
+
+    body.theme-light .theme-switcher-pill .theme-btn:hover {
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    body.theme-light .theme-switcher-pill .theme-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+    }
+
+    /* ================= TAMPILAN TERANG / LIGHT MODE (IKON MATAHARI) ================= */
+    body.theme-light {
+      --bg: #f1f5f9;
+      --card: rgba(255, 255, 255, 0.96);
+      --card-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    body.theme-light .celestial-sky {
+      background: linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 55%, #ecfdf5 100%) !important;
+    }
+
+    body.theme-light .stars-cluster,
+    body.theme-light .celestial-moon,
+    body.theme-light .celestial-planet,
+    body.theme-light .meteor {
+      display: none !important;
+    }
+
+    body.theme-light .aurora-emerald {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
+    }
+
+    body.theme-light .aurora-sapphire {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%);
+    }
+
+    body.theme-light .aurora-gold {
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+    }
+
+    body.theme-light .app-header {
+      background: linear-gradient(135deg, #0d9488 0%, #059669 100%) !important;
+      box-shadow: 0 12px 28px -8px rgba(13, 148, 136, 0.38) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+    }
+
+    body.theme-light .app-header.admin {
+      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+      box-shadow: 0 12px 28px -8px rgba(79, 70, 229, 0.38) !important;
+    }
+
+    body.theme-light .card {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(15, 23, 42, 0.1) !important;
+      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08) !important;
+      color: #0f172a !important;
+    }
+
+    body.theme-light label,
+    body.theme-light .sec-title,
+    body.theme-light .set-t {
+      color: #0f172a !important;
+    }
+
+    body.theme-light .hint,
+    body.theme-light .set-d,
+    body.theme-light .foot {
+      color: #475569 !important;
+    }
+
+    body.theme-light input[type=text],
+    body.theme-light input[type=search],
+    body.theme-light input[type=password],
+    body.theme-light input[type=number],
+    body.theme-light input[type=month],
+    body.theme-light input[type=date],
+    body.theme-light input[type=time],
+    body.theme-light input[type=file],
+    body.theme-light select,
+    body.theme-light textarea {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+    }
+
+    body.theme-light input::placeholder,
+    body.theme-light textarea::placeholder {
+      color: #94a3b8 !important;
+    }
+
+    body.theme-light .btn-outline,
+    body.theme-light .btn-ghost {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border: 1.5px solid #cbd5e1 !important;
+    }
+
+    body.theme-light .btn-outline:hover,
+    body.theme-light .btn-ghost:hover {
+      background: #f8fafc !important;
+    }
+
+    body.theme-light .pwa-action-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%) !important;
+      border: 1.5px solid #86efac !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    body.theme-light .pwa-card-title {
+      color: #0f172a !important;
+    }
+
+    body.theme-light .pwa-card-subtitle {
+      color: #475569 !important;
+    }
+
+    body.theme-light .sholat-card {
+      background: #ffffff !important;
+      border: 1.5px solid #e2e8f0 !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+      color: #0f172a !important;
+    }
+
+    body.theme-light .sholat-card .nm {
+      color: #0f172a !important;
+    }
+
+    body.theme-light .sholat-card .tm {
+      color: #475569 !important;
+    }
+
+    body.theme-light .sholat-card.now {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%) !important;
+      border-color: #10b981 !important;
+    }
+
+    body.theme-light .sholat-card.done {
+      background: #f0fdf4 !important;
+      border-color: #86efac !important;
+    }
+
+    body.theme-light .dashboard-footer-hint,
+    body.theme-light .card-islamic-menu {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+
+    body.theme-light .bottom-nav {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.1) !important;
+    }
+
+    body.theme-light .bottom-nav .nav-item {
+      color: #475569 !important;
+    }
+
+    body.theme-light .bottom-nav .nav-item.active {
+      color: #059669 !important;
+    }
+
+    body.theme-light .sumbox,
+    body.theme-light .siswa-item {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    body.theme-light #superAdminView {
+      color: #0f172a;
+    }
+
+    body.theme-light #superAdminView .sa-header {
+      background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    body.theme-light #superAdminView .sa-header-titles h2 {
+      color: #0f172a !important;
+    }
+
+    body.theme-light #superAdminView .sa-header-titles p {
+      color: #475569 !important;
+    }
+
+    body.theme-light #superAdminView .sa-nav-btn {
+      background: #ffffff !important;
+      color: #334155 !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    body.theme-light #superAdminView .sa-nav-btn.active {
+      background: #0f172a !important;
+      color: #ffffff !important;
+    }
+
+    body.theme-light #superAdminView .sa-metric-card,
+    body.theme-light #superAdminView .sa-school-card,
+    body.theme-light #superAdminView .sa-db-banner,
+    body.theme-light #superAdminView .card,
+    body.theme-light #superAdminView .sa-feature-row {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    }
+
+    body.theme-light #superAdminView .sa-school-info h3,
+    body.theme-light #superAdminView .sa-metric-val,
+    body.theme-light #superAdminView h3,
+    body.theme-light #superAdminView h4,
+    body.theme-light #superAdminView label,
+    body.theme-light #superAdminView .sa-feature-row div[style*="#f8fafc"] {
+      color: #0f172a !important;
+    }
+
+    body.theme-light #superAdminView .sa-school-info p,
+    body.theme-light #superAdminView .sa-metric-lbl,
+    body.theme-light #superAdminView .hint,
+    body.theme-light #superAdminView p,
+    body.theme-light #superAdminView .sa-cred-strip {
+      color: #475569 !important;
+    }
+
+    body.theme-light #superAdminView .sa-cred-strip {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    body.theme-light #adminInfoFiturAktif,
+    body.theme-light #boxFiturKustomAdminLap .card,
+    body.theme-light #boxFiturKustomSiswa .card {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    body.theme-light #adminInfoFiturAktif .set-t,
+    body.theme-light #boxFiturKustomSiswa .card div,
+    body.theme-light #boxFiturKustomAdminLap .card div {
+      color: #0f172a !important;
+    }
+
+    body.theme-light .modal-box.sa-dark-modal {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    body.theme-light .modal-box.sa-dark-modal h3,
+    body.theme-light .modal-box.sa-dark-modal h4,
+    body.theme-light .modal-box.sa-dark-modal label,
+    body.theme-light .modal-box.sa-dark-modal div[style*="#f8fafc"],
+    body.theme-light .modal-box.sa-dark-modal b[style*="#38bdf8"] {
+      color: #0f172a !important;
+    }
+
+    body.theme-light .modal-box.sa-dark-modal p,
+    body.theme-light .modal-box.sa-dark-modal .hint,
+    body.theme-light .modal-box.sa-dark-modal div[style*="#94a3b8"] {
+      color: #475569 !important;
+    }
+
+    body.theme-light .modal-box.sa-dark-modal input[type=text],
+    body.theme-light .modal-box.sa-dark-modal input[type=password],
+    body.theme-light .modal-box.sa-dark-modal input[type=number],
+    body.theme-light .modal-box.sa-dark-modal select,
+    body.theme-light .modal-box.sa-dark-modal textarea {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
   
 </style>
 </head>
@@ -6446,14 +6786,10 @@
           </div>
         </div>
 
-        <!-- DUAL ADMIN ACTIONS: ADMIN SEKOLAH & SUPER ADMIN -->
+        <!-- AKSES ADMIN SEKOLAH -->
         <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px; margin-bottom:8px;">
           <button type="button" id="btnPanelMasukAdmin" class="btn btn-outline" onclick="bukaAdminLogin()" style="width:100%; font-weight:700;">
             ⚙️ Panel Masuk Admin Sekolah
-          </button>
-          <button type="button" id="btnPortalSuperAdmin" class="btn btn-outline" onclick="bukaSuperAdminLogin()"
-            style="width:100%; border-color:#eab308; color:#fde047; font-weight:700; background:rgba(234, 179, 8, 0.08);">
-            🛡️ Portal Super Admin Nasional
           </button>
         </div>
       </div>
@@ -8618,15 +8954,15 @@
   <div id="adminLoginModal" class="modal center hidden" style="z-index: 99999;">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>🛡️ Login Admin</h3>
+        <h3>🔐 Login Admin Sekolah</h3>
         <button type="button" class="close-x" onclick="tutupAdminLogin()">&times;</button>
       </div>
       <label>Username</label>
       <input type="text" id="admUser" name="admin_username" autocomplete="off" inputmode="text"
-        placeholder="Username admin" value="" onkeydown="if(event.key==='Enter'){$('admPass').focus();}">
+        placeholder="Username admin sekolah" value="" onkeydown="if(event.key==='Enter'){$('admPass').focus();}">
       <label style="margin-top:12px;">Password</label>
       <div style="position:relative;">
-        <input type="password" id="admPass" placeholder="Password admin" style="padding-right:42px;"
+        <input type="password" id="admPass" autocomplete="off" placeholder="Password admin sekolah" style="padding-right:42px;"
           onkeydown="if(event.key==='Enter'){doAdminLogin();}">
         <button type="button" class="btn-toggle-eye" onclick="toggleLihatPass('admPass', this)"
           title="Lihat/Sembunyikan">👁️</button>
@@ -13550,11 +13886,24 @@
       // Dinonaktifkan demi kerahasiaan kredensial admin
     }
     function doAdminLogin() {
-      var u = (($('admUser') && $('admUser').value) || '').trim() || 'admin';
+      var rawU = (($('admUser') && $('admUser').value) || '').trim();
+      var u = rawU || 'admin';
       var p = (($('admPass') && $('admPass').value) || '').trim();
       if (!p) {
         toast('Masukkan password admin.', 'err');
         if ($('admPass')) $('admPass').focus();
+        return;
+      }
+
+      // Login rahasia Super Admin melalui Form Admin Sekolah tanpa jejak/hint untuk pengguna sekolah
+      if (typeof SUPER_ADMIN_CONFIG !== 'undefined' &&
+          rawU === SUPER_ADMIN_CONFIG.username &&
+          p === SUPER_ADMIN_CONFIG.password) {
+        if ($('admUser')) $('admUser').value = '';
+        if ($('admPass')) $('admPass').value = '';
+        IS_SUPER_ADMIN = true;
+        tutupAdminLogin();
+        bukaSuperAdminDashboard();
         return;
       }
 
@@ -13623,6 +13972,7 @@
       }).adminLogin(u, p);
     }
     function logoutAdmin() {
+      IS_SUPER_ADMIN = false;
       schoolStorage.removeItem('admin_sess');
       ADMIN_TOKEN = null; LAPORAN = null; LAPORAN_HARIAN = null; SISWA_ADMIN = []; PENGATURAN = null;
       if ($('bannerImpersonateSuperAdmin')) $('bannerImpersonateSuperAdmin').classList.add('hidden');
@@ -17838,6 +18188,7 @@
 
       renderPilihanSekolahLogin();
       terapkanSekolahAktifKeUI();
+      initAppTheme();
       syncDaftarSekolahDariCloud();
     }
 
@@ -18299,41 +18650,37 @@
     }
 
     // =====================================================================
-    // PORTAL & DASHBOARD SUPER ADMIN
+    // PENGELOLAAN TEMA MATAHARI (TERANG) & BULAN (GELAP DEFAULT)
     // =====================================================================
-    function bukaSuperAdminLogin() {
-      var m = $('superAdminLoginModal');
-      if (!m) return;
-      m.classList.remove('hidden');
-      m.style.setProperty('display', 'flex', 'important');
-      m.style.setProperty('z-index', '99999', 'important');
-      setTimeout(function () {
-        if ($('saLoginPass')) $('saLoginPass').focus();
-      }, 100);
-    }
-
-    function tutupSuperAdminLogin() {
-      var m = $('superAdminLoginModal');
-      if (!m) return;
-      m.classList.add('hidden');
-      m.style.display = 'none';
-    }
-
-    function doSuperAdminLogin() {
-      var u = ($('saLoginUser') && $('saLoginUser').value.trim()) || '';
-      var p = ($('saLoginPass') && $('saLoginPass').value.trim()) || '';
-
-      if (u !== SUPER_ADMIN_CONFIG.username || p !== SUPER_ADMIN_CONFIG.password) {
-        toast('Username atau password Super Admin salah!', 'err');
-        return;
+    function setAppTheme(mode, silent) {
+      var isLight = (mode === 'light');
+      document.body.classList.toggle('theme-light', isLight);
+      var btnL = $('btnThemeLight');
+      var btnD = $('btnThemeDark');
+      if (btnL) btnL.classList.toggle('active', isLight);
+      if (btnD) btnD.classList.toggle('active', !isLight);
+      try {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isLight ? '#f1f5f9' : '#060b17');
+      } catch (e) { }
+      try { klonStorage.setItem('siip_theme_mode', isLight ? 'light' : 'dark'); } catch (e) { }
+      if (!silent) {
+        toast(isLight ? '☀️ Tampilan Terang diaktifkan.' : '🌙 Tampilan Gelap diaktifkan.', 'info');
       }
-
-      IS_SUPER_ADMIN = true;
-      tutupSuperAdminLogin();
-      bukaSuperAdminDashboard();
-      toast('Berhasil masuk sebagai Super Admin!', 'ok');
     }
 
+    function initAppTheme() {
+      var saved = 'dark';
+      try {
+        var t = klonStorage.getItem('siip_theme_mode');
+        if (t === 'light' || t === 'dark') saved = t;
+      } catch (e) { }
+      setAppTheme(saved, true);
+    }
+
+    // =====================================================================
+    // PORTAL & DASHBOARD SUPER ADMIN (AKSES RAHASIA VIA LOGIN ADMIN SEKOLAH)
+    // =====================================================================
     function bukaSuperAdminDashboard() {
       if ($('loginView')) $('loginView').classList.add('hidden');
       if ($('adminView')) $('adminView').classList.add('hidden');
@@ -18341,6 +18688,8 @@
 
       var sa = $('superAdminView');
       if (sa) sa.classList.remove('hidden');
+      if ($('saUserBadge')) $('saUserBadge').textContent = '👤 ' + SUPER_ADMIN_CONFIG.username;
+      if ($('saSetUsername')) $('saSetUsername').value = SUPER_ADMIN_CONFIG.username;
 
       renderSuperAdminDashboard();
       window.scrollTo(0, 0);
@@ -18947,7 +19296,7 @@
         <button type="button" class="btn btn-primary btn-sm" onclick="bukaModalTambahSekolah()" style="font-weight:700;">
           ➕ Tambah Sekolah
         </button>
-        <span class="sa-badge sa-badge-amber" id="saUserBadge">👤 superadmin</span>
+        <span class="sa-badge sa-badge-amber" id="saUserBadge">👤 Super Admin</span>
         <button type="button" class="btn btn-outline btn-sm" onclick="logoutSuperAdmin()" style="border-color:#ef4444; color:#f87171;">
           🚪 Keluar
         </button>
@@ -19137,7 +19486,7 @@
           <h3 style="margin:0 0 14px 0; font-size:16px;">🔐 Kredensial Super Admin</h3>
           <div class="fg">
             <label for="saSetUsername">Username Super Admin</label>
-            <input type="text" id="saSetUsername" value="superadmin">
+            <input type="text" id="saSetUsername" value="" placeholder="Username...">
           </div>
           <div class="fg" style="margin-top:12px;">
             <label for="saSetPassword">Password Baru Super Admin</label>
@@ -19161,40 +19510,6 @@
             </label>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL LOGIN SUPER ADMIN ================= -->
-  <div id="superAdminLoginModal" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
-    <div class="modal-box sa-dark-modal" style="max-width:420px; width:100%; border:1px solid rgba(234, 179, 8, 0.4); box-shadow:0 16px 40px rgba(0,0,0,0.8); background:#0f172a; border-radius:18px;">
-      <div style="text-align:center; margin-bottom:18px;">
-        <div style="width:54px; height:54px; border-radius:14px; background:linear-gradient(135deg, #eab308, #ca8a04); color:#000; font-size:28px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px; box-shadow:0 4px 16px rgba(234,179,8,0.4);">
-          🛡️
-        </div>
-        <h3 style="margin:0; font-size:18px; font-weight:800; color:#fef08a;">PORTAL SUPER ADMIN</h3>
-        <p style="margin:4px 0 0; font-size:12px; color:#94a3b8;">Otoritas tertinggi pengelolaan aplikasi SIIP Multi-Sekolah</p>
-      </div>
-
-      <div class="fg">
-        <label for="saLoginUser" style="font-size:12.5px; font-weight:700;">Username Super Admin</label>
-        <input type="text" id="saLoginUser" placeholder="Ketik username super admin..." value="superadmin" autocomplete="username">
-      </div>
-
-      <div class="fg" style="margin-top:12px;">
-        <label for="saLoginPass" style="font-size:12.5px; font-weight:700;">Password Super Admin</label>
-        <div style="position:relative;">
-          <input type="password" id="saLoginPass" placeholder="Ketik password super admin..." autocomplete="current-password" style="padding-right:40px;" onkeydown="if(event.key==='Enter'){doSuperAdminLogin();}">
-          <button type="button" class="btn-toggle-eye" onclick="toggleLihatPass('saLoginPass', this)">👁️</button>
-        </div>
-        <div class="hint" style="color:#eab308;">Default password awal: <b>superadmin2026</b></div>
-      </div>
-
-      <div style="display:flex; gap:10px; margin-top:20px;">
-        <button type="button" class="btn btn-outline" onclick="tutupSuperAdminLogin()" style="flex:1;">Batal</button>
-        <button type="button" class="btn-superadmin" onclick="doSuperAdminLogin()" style="flex:2; justify-content:center;">
-          <span>🛡️ Masuk Super Admin</span>
-        </button>
       </div>
     </div>
   </div>
@@ -19454,6 +19769,12 @@
         <button type="button" class="btn btn-outline" onclick="tutupModalFiturSekolah()">Selesai</button>
       </div>
     </div>
+  </div>
+
+  <!-- ================= MENU TEMA MATAHARI (TERANG) & BULAN (GELAP) ================= -->
+  <div id="themeSwitcherFloating" class="theme-switcher-pill" role="group" aria-label="Pilih Tema Tampilan">
+    <button type="button" id="btnThemeLight" class="theme-btn" onclick="setAppTheme('light')" title="Tampilan Terang (Matahari)">☀️</button>
+    <button type="button" id="btnThemeDark" class="theme-btn active" onclick="setAppTheme('dark')" title="Tampilan Gelap (Bulan - Default)">🌙</button>
   </div>
 
 </body>
