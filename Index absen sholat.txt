@@ -3223,7 +3223,10 @@
     }
 
     .islamic-card {
+      --text: #0f172a;
+      --muted: #475569;
       background: #ffffff;
+      color: #0f172a;
       border: 1.5px solid #e2e8f0;
       border-radius: 16px;
       padding: 12px 14px;
@@ -5816,6 +5819,120 @@
       color: #f8fafc;
     }
 
+    /* Kontras Tinggi Otomatis untuk Kartu / Box Berlatar Terang di #appView dan #adminView */
+    #appView [style*="#ffffff"],
+    #appView [style*="#fff"],
+    #appView [style*="#f8fafc"],
+    #appView [style*="#f0f"],
+    #adminView [style*="#ffffff"],
+    #adminView [style*="#fff"],
+    #adminView [style*="#f8fafc"],
+    #adminView [style*="#f0f"],
+    #adminView [style*="#f1f5f9"] {
+      --text: #0f172a;
+      --muted: #475569;
+      color: #0f172a;
+    }
+
+    #appView [style*="#ffffff"] .set-t,
+    #appView [style*="#ffffff"] h3,
+    #appView [style*="#ffffff"] h4,
+    #appView [style*="#ffffff"] label,
+    #adminView [style*="#ffffff"] .set-t,
+    #adminView [style*="#ffffff"] h3,
+    #adminView [style*="#ffffff"] h4,
+    #adminView [style*="#ffffff"] label,
+    #adminView [style*="#fff"] .set-t,
+    #adminView [style*="#fff"] h3,
+    #adminView [style*="#fff"] h4,
+    #adminView [style*="#fff"] label,
+    #adminView [style*="#f0f"] .set-t,
+    #adminView [style*="#f0f"] label,
+    #adminView [style*="#ecfdf5"] .set-t,
+    #adminView [style*="#ecfdf5"] label,
+    #adminView [style*="#fffbeb"] .set-t,
+    #adminView [style*="#fffbeb"] label,
+    #adminView [style*="#f8fafc"] label,
+    #adminView [style*="#f8fafc"] th {
+      color: #0f172a !important;
+    }
+
+    #appView [style*="#ffffff"] .set-d,
+    #appView [style*="#ffffff"] .hint,
+    #adminView [style*="#ffffff"] .set-d,
+    #adminView [style*="#ffffff"] .hint,
+    #adminView [style*="#fff"] .set-d,
+    #adminView [style*="#fff"] .hint,
+    #adminView [style*="#f0f"] .set-d,
+    #adminView [style*="#f0f"] .hint,
+    #adminView [style*="#f8fafc"] .hint {
+      color: #475569 !important;
+    }
+
+    #appView [style*="#ffffff"] input[type=text],
+    #appView [style*="#ffffff"] input[type=password],
+    #appView [style*="#ffffff"] input[type=number],
+    #appView [style*="#ffffff"] select,
+    #appView [style*="#ffffff"] textarea,
+    #adminView [style*="#ffffff"] input[type=text],
+    #adminView [style*="#ffffff"] input[type=password],
+    #adminView [style*="#ffffff"] input[type=number],
+    #adminView [style*="#ffffff"] input[type=date],
+    #adminView [style*="#ffffff"] input[type=time],
+    #adminView [style*="#ffffff"] input[type=file],
+    #adminView [style*="#ffffff"] select,
+    #adminView [style*="#ffffff"] textarea,
+    #adminView [style*="#f8fafc"] input[type=text],
+    #adminView [style*="#f8fafc"] input[type=date],
+    #adminView [style*="#f8fafc"] input[type=time],
+    #adminView [style*="#f8fafc"] input[type=file],
+    #adminView [style*="#f8fafc"] select,
+    #adminView [style*="#f8fafc"] textarea {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+    }
+
+    #adminView [style*="#ffffff"] .btn-outline,
+    #adminView [style*="#f8fafc"] .btn-outline,
+    #appView [style*="#ffffff"] .btn-outline {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    #previewHeaderBox,
+    #previewHeaderBox h1,
+    #previewHeaderBox .header-sub-text {
+      color: #ffffff !important;
+    }
+
+    /* Kartu Menu Ibadah di #tabIbadah agar semua teks kontras jelas */
+    .card-islamic-menu {
+      background: rgba(15, 23, 42, 0.92) !important;
+      border-color: rgba(56, 189, 248, 0.28) !important;
+      color: #f8fafc !important;
+    }
+
+    /* Kartu Fitur Tambahan Super Admin */
+    .sa-feature-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sa-feature-row.active {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(6, 78, 59, 0.25);
+    }
+
     .modal-box.sa-dark-modal {
       background: #0f172a !important;
       color: #f8fafc !important;
@@ -5843,7 +5960,11 @@
     .modal-box.sa-dark-modal input[type=password],
     .modal-box.sa-dark-modal input[type=number],
     .modal-box.sa-dark-modal select,
-    .modal-box.sa-dark-modal textarea {
+    .modal-box.sa-dark-modal textarea,
+    #superAdminView .card input[type=text],
+    #superAdminView .card input[type=password],
+    #superAdminView .card select,
+    #superAdminView .card textarea {
       background: #1e293b !important;
       color: #f8fafc !important;
       border: 1.5px solid rgba(148, 163, 184, 0.35) !important;
@@ -6484,6 +6605,7 @@
             </div>
           </div>
 
+          <div id="boxFiturKustomSiswa" style="margin-top:12px;"></div>
           <div class="dashboard-footer-hint">
             <span class="dash-hint-icon">💡</span>
             <span>Ketuk salah satu kartu sholat yang sedang aktif untuk melakukan absensi.</span>
@@ -6545,7 +6667,7 @@
           <!-- 2x2 Grid Fitur Ibadah -->
           <div class="islamic-grid">
             <!-- 1. Jurnal Ramadhan 1448 H / 2027 -->
-            <div class="islamic-card" onclick="bukaModalRamadhan()"
+            <div class="islamic-card" id="cardRamadhanIbadah" onclick="bukaModalRamadhan()"
               style="border:1.5px solid #f59e0b; background:#fffbeb;">
               <div class="ic-icon" style="background:#fef3c7; color:#d97706;">🌙</div>
               <div class="ic-body">
@@ -6557,7 +6679,7 @@
             </div>
 
             <!-- 2. Al-Qur'an Versi Kemenag -->
-            <div class="islamic-card" onclick="bukaModalQuran()">
+            <div class="islamic-card" id="cardQuranIbadah" onclick="bukaModalQuran()">
               <div class="ic-icon" style="background:#ecfdf5; color:#059669;">📖</div>
               <div class="ic-body">
                 <div class="ic-title">Al-Qur'an Kemenag</div>
@@ -6567,7 +6689,7 @@
             </div>
 
             <!-- 3. Kompas Kiblat (Disamping Al-Qur'an) -->
-            <div class="islamic-card" onclick="bukaModalKiblat()">
+            <div class="islamic-card" id="cardKiblatIbadah" onclick="bukaModalKiblat()">
               <div class="ic-icon" style="background:#eff6ff; color:#2563eb;">🧭</div>
               <div class="ic-body">
                 <div class="ic-title">Kompas Kiblat</div>
@@ -6577,7 +6699,7 @@
             </div>
 
             <!-- 4. Dzikir Harian -->
-            <div class="islamic-card" onclick="bukaModalDzikir()">
+            <div class="islamic-card" id="cardDzikirIbadah" onclick="bukaModalDzikir()">
               <div class="ic-icon" style="background:#fef3c7; color:#d97706;">📿</div>
               <div class="ic-body">
                 <div class="ic-title">Dzikir Harian</div>
@@ -6587,7 +6709,7 @@
             </div>
 
             <!-- 5. Doa Harian (Disamping Dzikir) -->
-            <div class="islamic-card" onclick="bukaModalDoa()">
+            <div class="islamic-card" id="cardDoaIbadah" onclick="bukaModalDoa()">
               <div class="ic-icon" style="background:#fdf4ff; color:#9333ea;">🤲</div>
               <div class="ic-body">
                 <div class="ic-title">Doa Harian</div>
@@ -6758,7 +6880,7 @@
                 list="siswaDatalist" placeholder="Semua siswa"><datalist id="siswaDatalist"></datalist></div>
             <button class="btn btn-primary btn-sm" style="align-self:flex-end;margin-bottom:2px;"
               onclick="terapkanLaporan()">🔍 Terapkan</button>
-            <button class="btn btn-outline btn-sm" style="align-self:flex-end;margin-bottom:2px;"
+            <button class="btn btn-outline btn-sm btn-ekspor-excel" style="align-self:flex-end;margin-bottom:2px;"
               onclick="bukaModalExportExcel()">📥 Export Excel</button>
             <button class="btn btn-outline btn-sm" style="align-self:flex-end;margin-bottom:2px;"
               onclick="cetakLaporan()">🖨️ Cetak</button>
@@ -6832,7 +6954,7 @@
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <button class="btn btn-outline btn-sm" onclick="bukaModalExportExcel('dhuha')"
+              <button class="btn btn-outline btn-sm btn-ekspor-excel" onclick="bukaModalExportExcel('dhuha')"
                 style="border-color:#f59e0b;color:#d97706;font-weight:700;">📥 Export Excel Dhuha</button>
               <button class="btn btn-outline btn-sm" onclick="cetakLaporan()">🖨️ Cetak Dhuha</button>
             </div>
@@ -6927,6 +7049,7 @@
             <tbody id="detailBody"></tbody>
           </table>
         </div>
+        <div id="boxFiturKustomAdminLap" style="margin-top:12px;"></div>
       </div>
 
       <!-- PAGE: DATA SISWA -->
@@ -7249,7 +7372,7 @@
         </div>
 
         <!-- Integrasi WhatsApp -->
-        <div class="card set-card">
+        <div class="card set-card" id="cardSettingWaNotif">
           <div class="set-head">
             <span class="set-ic">💬</span>
             <div>
@@ -7679,7 +7802,7 @@
         </div>
 
         <!-- CARD: IMPOR PRESENSI SHOLAT SISWA (EXCEL MASSAL) -->
-        <div class="card set-card"
+        <div class="card set-card" id="cardSettingImporPresensi"
           style="border: 2px solid #10b981; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 120px); margin-top:20px;">
           <div class="set-head">
             <span class="set-ic" style="background:#dcfce7; border-color:#86efac; color:#15803d;">📥</span>
@@ -7789,6 +7912,19 @@
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- Info Fitur Tambahan Sekolah (Dikendalikan Khusus oleh Super Admin) -->
+        <div class="card set-card" id="adminInfoFiturAktif" style="margin-top:20px; border:1px solid rgba(56,189,248,0.4); background:rgba(15,23,42,0.85);">
+          <div class="set-head">
+            <span class="set-ic" style="background:rgba(56,189,248,0.15); border-color:rgba(56,189,248,0.35); color:#38bdf8;">🧩</span>
+            <div>
+              <div class="set-t" style="color:#f8fafc;">Fitur Tambahan Aktif Sekolah Ini</div>
+              <div class="set-d" style="color:#94a3b8;">Akses fitur tambahan dikelola secara terpusat hanya oleh Super Admin sesuai permintaan tiap sekolah.</div>
+            </div>
+          </div>
+          <div id="adminDaftarFiturBadges" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;"></div>
+          <div id="boxFiturKustomAdmin" style="margin-top:10px;"></div>
         </div>
 
         <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
@@ -10665,7 +10801,9 @@
           statusSuaraMaskot: pengMap.status_suara_maskot || 'aktif',
           autoPlaySuara: pengMap.auto_play_suara || 'ya',
           teksSalamMaskot: pengMap.teks_salam_maskot || '',
-          kecepatanSuaraMaskot: pengMap.kecepatan_suara_maskot || '1.0'
+          kecepatanSuaraMaskot: pengMap.kecepatan_suara_maskot || '1.0',
+          fiturTambahan: (function () { try { return pengMap.fitur_tambahan_json ? JSON.parse(pengMap.fitur_tambahan_json) : null; } catch (e) { return null; } })(),
+          fiturCustom: (function () { try { return pengMap.fitur_custom_json ? JSON.parse(pengMap.fitur_custom_json) : null; } catch (e) { return null; } })()
         };
       },
 
@@ -12250,6 +12388,15 @@
         updateAdminPassHintUI(res.adminPass);
       }
       terapkanPengaturanSuaraUI(res);
+      if ((Array.isArray(res.fiturTambahan) || Array.isArray(res.fiturCustom)) && typeof findSekolahById === 'function' && typeof getSekolahAktifId === 'function') {
+        var curS = findSekolahById(getSekolahAktifId());
+        if (curS) {
+          if (Array.isArray(res.fiturTambahan)) curS.fitur_tambahan = res.fiturTambahan;
+          if (Array.isArray(res.fiturCustom)) curS.fitur_custom = res.fiturCustom;
+          if (typeof simpanDaftarSekolahStorage === 'function') simpanDaftarSekolahStorage();
+        }
+      }
+      if (typeof terapkanFiturSekolahKeUI === 'function') terapkanFiturSekolahKeUI();
     }
 
     function muatDaftarSiswaJikaPerlu(skipJikaSudahLogin) {
@@ -12586,6 +12733,7 @@
         updateBannerRamadhanSiswa();
       }
       gotoTab('Absen'); renderGrid();
+      if (typeof terapkanFiturSekolahKeUI === 'function') terapkanFiturSekolahKeUI();
       if (gridTimer) clearInterval(gridTimer);
       gridTimer = setInterval(function () { if (SISWA && !$('tabAbsen').classList.contains('hidden')) renderGrid(); }, 30000);
     }
@@ -13482,6 +13630,19 @@
       $('loginView').classList.remove('hidden');
     }
     function gotoAdminPage(page) {
+      if (typeof getFiturSekolahAktif === 'function') {
+        var actFit = getFiturSekolahAktif();
+        if (page === 'Doa' && actFit.indexOf('dzikir_doa') === -1) {
+          toast('Fitur Doa Harian belum diaktifkan oleh Super Admin untuk sekolah ini.', 'err');
+          page = 'Laporan';
+        } else if (page === 'Ramadhan' && actFit.indexOf('ramadhan') === -1) {
+          toast('Fitur Jurnal Ramadhan belum diaktifkan oleh Super Admin untuk sekolah ini.', 'err');
+          page = 'Laporan';
+        } else if (page === 'Rapor' && actFit.indexOf('rapor') === -1) {
+          toast('Fitur Cetak Rapor belum diaktifkan oleh Super Admin untuk sekolah ini.', 'err');
+          page = 'Laporan';
+        }
+      }
       $('pageLaporan').classList.toggle('hidden', page !== 'Laporan');
       $('pageSiswa').classList.toggle('hidden', page !== 'Siswa');
       $('pageSetting').classList.toggle('hidden', page !== 'Setting');
@@ -13494,6 +13655,7 @@
       if ($('navRamadhanAdmin')) $('navRamadhanAdmin').classList.toggle('active', page === 'Ramadhan');
       if ($('navRaporAdmin')) $('navRaporAdmin').classList.toggle('active', page === 'Rapor');
       $('navSetting').classList.toggle('active', page === 'Setting');
+      if (typeof terapkanFiturSekolahKeUI === 'function') terapkanFiturSekolahKeUI();
       if (page === 'Siswa') {
         muatSiswaAdmin();
       } else if (page === 'Doa') {
@@ -17432,6 +17594,8 @@
         titik_lat: -7.4725,
         titik_lng: 110.2198,
         wajib_radius: 'TIDAK',
+        fitur_tambahan: ['quran', 'kiblat', 'dzikir_doa', 'ramadhan', 'rapor', 'wa_notif', 'impor_presensi', 'ekspor_excel'],
+        fitur_custom: [],
         tanggal_daftar: '2026-01-10'
       },
       {
@@ -17448,6 +17612,8 @@
         titik_lat: -7.4812,
         titik_lng: 110.2245,
         wajib_radius: 'TIDAK',
+        fitur_tambahan: ['quran', 'kiblat', 'rapor', 'ekspor_excel'],
+        fitur_custom: [],
         tanggal_daftar: '2026-02-15'
       },
       {
@@ -17464,8 +17630,21 @@
         titik_lat: -7.4689,
         titik_lng: 110.2154,
         wajib_radius: 'TIDAK',
+        fitur_tambahan: ['dzikir_doa', 'ramadhan', 'impor_presensi'],
+        fitur_custom: [],
         tanggal_daftar: '2026-03-01'
       }
+    ];
+
+    var CATALOG_FITUR_TAMBAHAN = [
+      { key: 'quran', nama: "Al-Qur'an Digital & Pelacak", ikon: '📖', target: 'Siswa', desc: "Akses 114 surat, penanda halaman & pelacak durasi baca Al-Qur'an siswa." },
+      { key: 'kiblat', nama: 'Kompas Kiblat Presisi', ikon: '🧭', target: 'Siswa', desc: "Penunjuk arah Ka'bah berbasis GPS & derajat kompas realtime." },
+      { key: 'dzikir_doa', nama: 'Dzikir & Doa Harian', ikon: '📿', target: 'Siswa & Admin', desc: 'Tasbih digital, bacaan dzikir, serta menu kelola doa di panel Admin.' },
+      { key: 'ramadhan', nama: 'Jurnal Ramadhan 30 Hari', ikon: '🌙', target: 'Siswa & Admin', desc: 'Jurnal amalan bulan Ramadhan siswa beserta manajemen Admin.' },
+      { key: 'rapor', nama: 'Cetak Rapor Ibadah', ikon: '📜', target: 'Admin', desc: 'Menu generator & cetak rapor evaluasi ibadah resmi siswa.' },
+      { key: 'wa_notif', nama: 'Notifikasi WhatsApp (Fonnte)', ikon: '💬', target: 'Admin', desc: 'Kirim pengingat WA berkala otomatis ke siswa/wali yang belum absen.' },
+      { key: 'impor_presensi', nama: 'Impor Presensi Massal (Excel)', ikon: '📥', target: 'Admin', desc: 'Unggah absensi sholat kolektif/berjamaah lewat template Excel.' },
+      { key: 'ekspor_excel', nama: 'Ekspor Laporan Excel (.xlsx)', ikon: '📊', target: 'Admin', desc: 'Tombol unduh rekapan laporan sholat harian & Dhuha ke file Excel.' }
     ];
 
     var DAFTAR_SEKOLAH = [];
@@ -17530,6 +17709,8 @@
         var rows = await res.json();
         if (Array.isArray(rows) && rows.length > 0) {
           DAFTAR_SEKOLAH = rows.map(function (r) {
+            var existing = findSekolahById(r.sekolah_id);
+            var defMatch = DEFAULT_DAFTAR_SEKOLAH.find(function (d) { return d.id === r.sekolah_id; });
             return {
               id: r.sekolah_id,
               npsn: r.npsn || '',
@@ -17544,6 +17725,10 @@
               titik_lat: r.latitude || -7.4725,
               titik_lng: r.longitude || 110.2198,
               wajib_radius: r.wajib_radius || 'TIDAK',
+              fitur_tambahan: (existing && Array.isArray(existing.fitur_tambahan))
+                ? existing.fitur_tambahan
+                : (defMatch ? defMatch.fitur_tambahan.slice() : []),
+              fitur_custom: (existing && Array.isArray(existing.fitur_custom)) ? existing.fitur_custom : [],
               tanggal_daftar: (r.created_at || '').slice(0, 10) || '2026-01-10'
             };
           });
@@ -17720,6 +17905,397 @@
         PENGATURAN.admin_pass = s.admin_pass;
         PENGATURAN.radius_meter = s.radius_meter || 150;
       }
+
+      terapkanFiturSekolahKeUI();
+    }
+
+    // =====================================================================
+    // ENGINE FITUR TAMBAHAN PER-SEKOLAH (HANYA DIKELOLA SUPER ADMIN)
+    // =====================================================================
+    var _saActiveFiturSchoolId = null;
+
+    function getFiturSekolahAktif(sObj) {
+      var s = sObj || findSekolahById(getSekolahAktifId()) || DAFTAR_SEKOLAH[0];
+      if (!s) return [];
+      if (Array.isArray(s.fitur_tambahan)) return s.fitur_tambahan;
+      var def = DEFAULT_DAFTAR_SEKOLAH.find(function (d) { return d.id === s.id; });
+      return def ? def.fitur_tambahan.slice() : [];
+    }
+
+    function getFiturCustomSekolah(sObj) {
+      var s = sObj || findSekolahById(getSekolahAktifId()) || DAFTAR_SEKOLAH[0];
+      if (!s || !Array.isArray(s.fitur_custom)) return [];
+      return s.fitur_custom;
+    }
+
+    function getCatalogFiturByKey(key) {
+      for (var i = 0; i < CATALOG_FITUR_TAMBAHAN.length; i++) {
+        if (CATALOG_FITUR_TAMBAHAN[i].key === key) return CATALOG_FITUR_TAMBAHAN[i];
+      }
+      return null;
+    }
+
+    function setElVisibleByFeature(elOrId, visible) {
+      var el = typeof elOrId === 'string' ? $(elOrId) : elOrId;
+      if (!el) return;
+      if (visible) {
+        el.classList.remove('sa-fitur-locked-hidden');
+        if (el.style.display === 'none') el.style.display = '';
+      } else {
+        el.classList.add('sa-fitur-locked-hidden');
+        el.style.setProperty('display', 'none', 'important');
+      }
+    }
+
+    function toggleChecklistFiturCustom(fid) {
+      var nis = (SISWA && SISWA.nis) ? SISWA.nis : 'anon';
+      var today = new Date().toISOString().slice(0, 10);
+      var key = 'custom_fitur_' + fid + '_' + nis + '_' + today;
+      var cur = schoolStorage.getItem(key) === '1';
+      try {
+        schoolStorage.setItem(key, cur ? '0' : '1');
+      } catch (e) { }
+      terapkanFiturSekolahKeUI();
+      toast(cur ? 'Status aktivitas dibatalkan.' : '✅ Tercatat selesai hari ini!', 'ok');
+    }
+
+    function renderFiturKustomSiswa(customList) {
+      var box = $('boxFiturKustomSiswa');
+      if (!box) return;
+      var items = (customList || []).filter(function (c) {
+        return c.target === 'siswa' || c.target === 'keduanya';
+      });
+      if (!items.length) {
+        box.innerHTML = '';
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      var nis = (SISWA && SISWA.nis) ? SISWA.nis : 'anon';
+      var today = new Date().toISOString().slice(0, 10);
+      var h = '<div class="sec-title" style="margin:0 0 8px 0; font-size:13px;">🧩 Fitur Tambahan Sekolah Anda</div>';
+      h += '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">';
+      items.forEach(function (c) {
+        var checked = schoolStorage.getItem('custom_fitur_' + c.id + '_' + nis + '_' + today) === '1';
+        var hasUrl = !!(c.tautan && String(c.tautan).trim());
+        h += '<div class="card" style="margin:0; padding:12px 14px; background:rgba(15,23,42,0.9); border:1px solid ' + (checked ? 'rgba(16,185,129,0.55)' : 'rgba(56,189,248,0.3)') + '; border-radius:14px;">';
+        h += '  <div style="display:flex; align-items:flex-start; gap:10px;">';
+        h += '    <div style="font-size:24px; line-height:1;">' + esc(c.ikon || '🌟') + '</div>';
+        h += '    <div style="flex:1; min-width:0;">';
+        h += '      <div style="font-size:13.5px; font-weight:800; color:#f8fafc;">' + esc(c.nama) + '</div>';
+        if (c.desc) h += '<div style="font-size:11.5px; color:#94a3b8; margin-top:2px; line-height:1.4;">' + esc(c.desc) + '</div>';
+        h += '      <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">';
+        if (hasUrl) {
+          h += '        <a href="' + esc(c.tautan) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs" style="text-decoration:none;">🔗 Buka Fitur</a>';
+        } else {
+          h += '        <button type="button" class="btn btn-xs ' + (checked ? 'btn-success' : 'btn-outline') + '" onclick="toggleChecklistFiturCustom(\'' + esc(c.id) + '\')">' + (checked ? '✅ Sudah Dilakukan Hari Ini' : '☑️ Tandai Selesai Hari Ini') + '</button>';
+        }
+        h += '      </div>';
+        h += '    </div>';
+        h += '  </div>';
+        h += '</div>';
+      });
+      h += '</div>';
+      box.innerHTML = h;
+    }
+
+    function renderFiturKustomAdmin(customList) {
+      var targets = [$('boxFiturKustomAdmin'), $('boxFiturKustomAdminLap')];
+      var items = (customList || []).filter(function (c) {
+        return c.target === 'admin' || c.target === 'keduanya';
+      });
+      targets.forEach(function (box, idx) {
+        if (!box) return;
+        if (!items.length) {
+          box.innerHTML = '';
+          box.classList.add('hidden');
+          return;
+        }
+        box.classList.remove('hidden');
+        var h = idx === 1 ? '<div class="card" style="margin-top:0; border:1px solid rgba(56,189,248,0.35); background:rgba(15,23,42,0.88);"><div style="font-size:14px; font-weight:800; color:#38bdf8; margin-bottom:10px;">🧩 Modul Fitur Khusus Sekolah Ini (Aktif dari Super Admin)</div>' : '';
+        h += '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">';
+        items.forEach(function (c) {
+          var hasUrl = !!(c.tautan && String(c.tautan).trim());
+          h += '<div style="padding:10px 12px; border-radius:12px; background:rgba(2,6,23,0.65); border:1px solid rgba(56,189,248,0.28); display:flex; align-items:flex-start; gap:10px;">';
+          h += '  <span style="font-size:22px;">' + esc(c.ikon || '🌟') + '</span>';
+          h += '  <div style="flex:1; min-width:0;">';
+          h += '    <div style="font-size:13px; font-weight:700; color:#f8fafc;">' + esc(c.nama) + '</div>';
+          if (c.desc) h += '<div style="font-size:11.5px; color:#94a3b8; margin-top:2px;">' + esc(c.desc) + '</div>';
+          h += '    <div style="margin-top:6px;">';
+          if (hasUrl) {
+            h += '      <a href="' + esc(c.tautan) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs" style="text-decoration:none;">🔗 Buka Tautan</a>';
+          } else {
+            h += '      <span class="sa-badge sa-badge-green">✅ Aktif • Target: ' + esc(c.target === 'keduanya' ? 'Siswa & Admin' : 'Admin') + '</span>';
+          }
+          h += '    </div>';
+          h += '  </div>';
+          h += '</div>';
+        });
+        h += '</div>';
+        if (idx === 1) h += '</div>';
+        box.innerHTML = h;
+      });
+    }
+
+    function terapkanFiturSekolahKeUI() {
+      var s = findSekolahById(getSekolahAktifId()) || DAFTAR_SEKOLAH[0];
+      if (!s) return;
+      var aktif = getFiturSekolahAktif(s);
+      var customList = getFiturCustomSekolah(s);
+      var has = function (k) { return aktif.indexOf(k) !== -1; };
+
+      // Menu & kartu Siswa
+      setElVisibleByFeature('navQuran', has('quran'));
+      setElVisibleByFeature('cardQuranIbadah', has('quran'));
+      setElVisibleByFeature('bannerDurasiQuranRingkas', has('quran'));
+
+      setElVisibleByFeature('navKiblat', has('kiblat'));
+      setElVisibleByFeature('cardKiblatIbadah', has('kiblat'));
+
+      setElVisibleByFeature('navDzikir', has('dzikir_doa'));
+      setElVisibleByFeature('navDoa', has('dzikir_doa'));
+      setElVisibleByFeature('cardDzikirIbadah', has('dzikir_doa'));
+      setElVisibleByFeature('cardDoaIbadah', has('dzikir_doa'));
+      setElVisibleByFeature('navDoaAdmin', has('dzikir_doa'));
+
+      setElVisibleByFeature('navRamadhan', has('ramadhan'));
+      setElVisibleByFeature('cardRamadhanIbadah', has('ramadhan'));
+      setElVisibleByFeature('bannerRamadhanIbadah', has('ramadhan'));
+      setElVisibleByFeature('bannerRamadhan', has('ramadhan'));
+      setElVisibleByFeature('navRamadhanAdmin', has('ramadhan'));
+
+      // Menu & fitur Admin
+      setElVisibleByFeature('navRaporAdmin', has('rapor'));
+      setElVisibleByFeature('cardSettingWaNotif', has('wa_notif'));
+      setElVisibleByFeature('cardSettingImporPresensi', has('impor_presensi'));
+
+      document.querySelectorAll('.btn-ekspor-excel').forEach(function (btn) {
+        setElVisibleByFeature(btn, has('ekspor_excel'));
+      });
+
+      renderFiturKustomSiswa(customList);
+      renderFiturKustomAdmin(customList);
+
+      // Badge info di Pengaturan Admin
+      var badgeCont = $('adminDaftarFiturBadges');
+      if (badgeCont) {
+        var bHtml = '';
+        aktif.forEach(function (k) {
+          var meta = getCatalogFiturByKey(k);
+          if (meta) {
+            bHtml += '<span class="sa-badge sa-badge-green">' + esc(meta.ikon) + ' ' + esc(meta.nama) + '</span>';
+          }
+        });
+        customList.forEach(function (c) {
+          bHtml += '<span class="sa-badge sa-badge-blue">' + esc(c.ikon || '🌟') + ' ' + esc(c.nama) + '</span>';
+        });
+        if (!bHtml) {
+          bHtml = '<span class="sa-badge sa-badge-amber">🔒 Hanya Fitur Dasar (Belum ada fitur tambahan yang diaktifkan Super Admin)</span>';
+        }
+        badgeCont.innerHTML = bHtml;
+      }
+    }
+
+    async function simpanFiturSekolahKeCloud(sObj) {
+      if (!sObj || MULTI_CLOUD_STATUS === 'local_isolated') return;
+      try {
+        var payload = [
+          { sekolah_id: sObj.id, kunci: 'fitur_tambahan_json', nilai: JSON.stringify(sObj.fitur_tambahan || []) },
+          { sekolah_id: sObj.id, kunci: 'fitur_custom_json', nilai: JSON.stringify(sObj.fitur_custom || []) }
+        ];
+        await fetch(SUPABASE_URL + '/rest/v1/' + TABLE_PREFIX + 'pengaturan', {
+          method: 'POST',
+          headers: getSbHeaders({ 'Prefer': 'resolution=merge-duplicates' }, SUPABASE_ANON_KEY),
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { }
+    }
+
+    function renderTabFiturSuperAdmin() {
+      var sel = $('saFiturPilihSekolah');
+      if (!sel) return;
+      if (!DAFTAR_SEKOLAH.length) return;
+      var curVal = sel.value || _saActiveFiturSchoolId || SEKOLAH_AKTIF_ID || DAFTAR_SEKOLAH[0].id;
+      if (!findSekolahById(curVal)) curVal = DAFTAR_SEKOLAH[0].id;
+      var h = '';
+      DAFTAR_SEKOLAH.forEach(function (s) {
+        h += '<option value="' + esc(s.id) + '"' + (s.id === curVal ? ' selected' : '') + '>' + esc(s.nama) + ' (' + esc(s.jenjang) + ')</option>';
+      });
+      sel.innerHTML = h;
+      _saActiveFiturSchoolId = curVal;
+      renderIsiFiturSekolah(curVal, 'saTab');
+    }
+
+    function bukaModalFiturSekolah(id) {
+      var s = findSekolahById(id);
+      if (!s) return;
+      _saActiveFiturSchoolId = s.id;
+      if ($('fiturModalNamaSekolah')) $('fiturModalNamaSekolah').textContent = s.nama + ' (' + s.jenjang + ')';
+      if ($('fiturModalNpsnSekolah')) $('fiturModalNpsnSekolah').textContent = 'NPSN: ' + (s.npsn || '-') + ' • Pengaturan fitur khusus hanya untuk sekolah ini';
+      renderIsiFiturSekolah(s.id, 'saModal');
+
+      var m = $('modalFiturTambahanSekolah');
+      if (m) {
+        m.classList.remove('hidden');
+        m.style.setProperty('display', 'flex', 'important');
+        m.style.setProperty('z-index', '99999', 'important');
+      }
+    }
+
+    function tutupModalFiturSekolah() {
+      var m = $('modalFiturTambahanSekolah');
+      if (m) { m.classList.add('hidden'); m.style.display = 'none'; }
+    }
+
+    function renderIsiFiturSekolah(schoolId, prefix) {
+      var s = findSekolahById(schoolId);
+      if (!s) return;
+      var aktif = getFiturSekolahAktif(s);
+      var customList = getFiturCustomSekolah(s);
+
+      var catCont = $(prefix + 'CatalogFiturList');
+      if (catCont) {
+        var ch = '';
+        CATALOG_FITUR_TAMBAHAN.forEach(function (f) {
+          var isOn = aktif.indexOf(f.key) !== -1;
+          ch += '<div class="sa-feature-row' + (isOn ? ' active' : '') + '">';
+          ch += '  <div style="display:flex; align-items:flex-start; gap:10px; flex:1; min-width:210px;">';
+          ch += '    <span style="font-size:22px; line-height:1.1;">' + esc(f.ikon) + '</span>';
+          ch += '    <div>';
+          ch += '      <div style="font-size:13.5px; font-weight:700; color:#f8fafc;">' + esc(f.nama) + ' <span class="sa-badge sa-badge-blue" style="margin-left:4px;">' + esc(f.target) + '</span></div>';
+          ch += '      <div style="font-size:11.5px; color:#94a3b8; margin-top:2px;">' + esc(f.desc) + '</div>';
+          ch += '    </div>';
+          ch += '  </div>';
+          ch += '  <div style="flex-shrink:0;">';
+          if (isOn) {
+            ch += '    <button type="button" class="btn btn-outline btn-xs" onclick="cabutFiturDariSekolah(\'' + esc(s.id) + '\', \'' + esc(f.key) + '\')" style="border-color:#10b981; color:#34d399; font-weight:700;">✅ Aktif • Cabut</button>';
+          } else {
+            ch += '    <button type="button" class="btn btn-primary btn-xs" onclick="tambahFiturKeSekolah(\'' + esc(s.id) + '\', \'' + esc(f.key) + '\')" style="font-weight:700;">➕ Tambahkan</button>';
+          }
+          ch += '  </div>';
+          ch += '</div>';
+        });
+        catCont.innerHTML = ch;
+      }
+
+      var customCont = $(prefix + 'CustomFiturList');
+      if (customCont) {
+        if (!customList.length) {
+          customCont.innerHTML = '<div style="font-size:12px; color:#94a3b8; padding:10px; border:1px dashed rgba(148,163,184,0.3); border-radius:10px; text-align:center;">Belum ada fitur custom tambahan untuk sekolah ini. Isi form di atas lalu klik <b>➕ Tambahkan</b>.</div>';
+        } else {
+          var xh = '';
+          customList.forEach(function (c) {
+            xh += '<div class="sa-feature-row active">';
+            xh += '  <div style="display:flex; align-items:flex-start; gap:10px; flex:1; min-width:200px;">';
+            xh += '    <span style="font-size:20px;">' + esc(c.ikon || '🌟') + '</span>';
+            xh += '    <div>';
+            xh += '      <div style="font-size:13px; font-weight:700; color:#f8fafc;">' + esc(c.nama) + ' <span class="sa-badge sa-badge-amber">' + esc(c.target) + '</span></div>';
+            if (c.desc) xh += '<div style="font-size:11.5px; color:#94a3b8;">' + esc(c.desc) + '</div>';
+            if (c.tautan) xh += '<div style="font-size:11px; color:#38bdf8; word-break:break-all;">🔗 ' + esc(c.tautan) + '</div>';
+            xh += '    </div>';
+            xh += '  </div>';
+            xh += '  <button type="button" class="btn btn-outline btn-xs" onclick="hapusFiturCustomSekolah(\'' + esc(s.id) + '\', \'' + esc(c.id) + '\')" style="border-color:#ef4444; color:#f87171;">🗑️ Hapus</button>';
+            xh += '</div>';
+          });
+          customCont.innerHTML = xh;
+        }
+      }
+    }
+
+    function segarkanTampilanFiturSuperAdmin(schoolId) {
+      if ($('modalFiturTambahanSekolah') && !$('modalFiturTambahanSekolah').classList.contains('hidden')) {
+        renderIsiFiturSekolah(schoolId, 'saModal');
+      }
+      if ($('saTabContentFitur') && !$('saTabContentFitur').classList.contains('hidden')) {
+        renderIsiFiturSekolah(schoolId, 'saTab');
+      }
+      renderDaftarSekolahSuperAdmin();
+      if (getSekolahAktifId() === schoolId) terapkanFiturSekolahKeUI();
+    }
+
+    function tambahFiturKeSekolah(schoolId, key) {
+      var s = findSekolahById(schoolId);
+      if (!s) return;
+      s.fitur_tambahan = getFiturSekolahAktif(s).slice();
+      if (s.fitur_tambahan.indexOf(key) === -1) s.fitur_tambahan.push(key);
+      simpanDaftarSekolahStorage();
+      simpanFiturSekolahKeCloud(s);
+      segarkanTampilanFiturSuperAdmin(schoolId);
+      var meta = getCatalogFiturByKey(key);
+      toast('✅ Fitur "' + (meta ? meta.nama : key) + '" ditambahkan ke ' + s.nama + '!', 'ok');
+    }
+
+    function cabutFiturDariSekolah(schoolId, key) {
+      var s = findSekolahById(schoolId);
+      if (!s) return;
+      s.fitur_tambahan = getFiturSekolahAktif(s).filter(function (k) { return k !== key; });
+      simpanDaftarSekolahStorage();
+      simpanFiturSekolahKeCloud(s);
+      segarkanTampilanFiturSuperAdmin(schoolId);
+      var meta = getCatalogFiturByKey(key);
+      toast('Fitur "' + (meta ? meta.nama : key) + '" dicabut dari ' + s.nama + '.', 'info');
+    }
+
+    function aktifkanSemuaFiturSekolah(schoolId) {
+      var s = findSekolahById(schoolId || _saActiveFiturSchoolId);
+      if (!s) return;
+      s.fitur_tambahan = CATALOG_FITUR_TAMBAHAN.map(function (f) { return f.key; });
+      simpanDaftarSekolahStorage();
+      simpanFiturSekolahKeCloud(s);
+      segarkanTampilanFiturSuperAdmin(s.id);
+      toast('✅ Seluruh fitur tambahan diaktifkan untuk ' + s.nama + '!', 'ok');
+    }
+
+    function resetFiturDasarSekolah(schoolId) {
+      var s = findSekolahById(schoolId || _saActiveFiturSchoolId);
+      if (!s) return;
+      s.fitur_tambahan = [];
+      simpanDaftarSekolahStorage();
+      simpanFiturSekolahKeCloud(s);
+      segarkanTampilanFiturSuperAdmin(s.id);
+      toast(s.nama + ' dikembalikan ke Fitur Dasar saja.', 'info');
+    }
+
+    function tambahFiturCustomKeSekolah(schoolId, prefix) {
+      var s = findSekolahById(schoolId || _saActiveFiturSchoolId);
+      if (!s) return;
+      var p = prefix || 'saModal';
+      var nama = ($(p + 'CustomNama') && $(p + 'CustomNama').value.trim()) || '';
+      var ikon = ($(p + 'CustomIkon') && $(p + 'CustomIkon').value) || '🌟';
+      var target = ($(p + 'CustomTarget') && $(p + 'CustomTarget').value) || 'siswa';
+      var desc = ($(p + 'CustomDesc') && $(p + 'CustomDesc').value.trim()) || '';
+      var tautan = ($(p + 'CustomLink') && $(p + 'CustomLink').value.trim()) || '';
+
+      if (!nama) return toast('Masukkan nama fitur tambahan terlebih dahulu!', 'err');
+
+      if (!Array.isArray(s.fitur_custom)) s.fitur_custom = [];
+      s.fitur_custom.push({
+        id: 'CF_' + Date.now().toString(36).toUpperCase(),
+        nama: nama,
+        ikon: ikon,
+        target: target,
+        desc: desc,
+        tautan: tautan
+      });
+
+      if ($(p + 'CustomNama')) $(p + 'CustomNama').value = '';
+      if ($(p + 'CustomDesc')) $(p + 'CustomDesc').value = '';
+      if ($(p + 'CustomLink')) $(p + 'CustomLink').value = '';
+
+      simpanDaftarSekolahStorage();
+      simpanFiturSekolahKeCloud(s);
+      segarkanTampilanFiturSuperAdmin(s.id);
+      toast('✅ Fitur "' + nama + '" langsung ditambahkan ke ' + s.nama + '!', 'ok');
+    }
+
+    function hapusFiturCustomSekolah(schoolId, fid) {
+      var s = findSekolahById(schoolId);
+      if (!s || !Array.isArray(s.fitur_custom)) return;
+      s.fitur_custom = s.fitur_custom.filter(function (c) { return c.id !== fid; });
+      simpanDaftarSekolahStorage();
+      simpanFiturSekolahKeCloud(s);
+      segarkanTampilanFiturSuperAdmin(schoolId);
+      toast('Fitur custom dihapus dari ' + s.nama + '.', 'info');
     }
 
     // =====================================================================
@@ -17780,12 +18356,13 @@
     }
 
     function gantiTabSuperAdmin(tabName) {
-      ['sekolah', 'stat', 'admin', 'setting'].forEach(function (t) {
+      ['sekolah', 'fitur', 'stat', 'admin', 'setting'].forEach(function (t) {
         var btn = $('saNavBtn' + t.charAt(0).toUpperCase() + t.slice(1));
         var content = $('saTabContent' + t.charAt(0).toUpperCase() + t.slice(1));
         if (btn) btn.classList.toggle('active', t === tabName);
         if (content) content.classList.toggle('hidden', t !== tabName);
       });
+      if (tabName === 'fitur') renderTabFiturSuperAdmin();
       if (tabName === 'stat') renderStatistikSuperAdmin();
       if (tabName === 'admin') renderAkunAdminSuperAdmin();
     }
@@ -17886,6 +18463,9 @@
         var statusClass = s.status === 'Aktif' ? 'sa-badge-green' : 'sa-badge-amber';
         var st = LocalMultiSchoolDB.getSchoolStats(s.id);
         var schoolLink = getSchoolAccessLink(s.id);
+        var aktifFit = getFiturSekolahAktif(s);
+        var customFit = getFiturCustomSekolah(s);
+        var totalFit = aktifFit.length + customFit.length;
         h += '<div class="sa-school-card">';
         h += '  <div class="sa-school-card-inner">';
         h += '    <div class="sa-school-card-left">';
@@ -17906,12 +18486,30 @@
         h += '          <span style="color:#64748b;">|</span>';
         h += '          <span style="font-size:11px; color:#94a3b8; word-break:break-all;">🔗 ' + esc(schoolLink) + '</span>';
         h += '        </div>';
+        h += '        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px;">';
+        h += '          <span style="font-size:11px; color:#94a3b8; font-weight:700;">🧩 Fitur Tambahan (' + totalFit + '):</span>';
+        if (totalFit === 0) {
+          h += '          <span class="sa-badge sa-badge-amber">Fitur Dasar Saja</span>';
+        } else {
+          aktifFit.slice(0, 4).forEach(function (k) {
+            var fm = getCatalogFiturByKey(k);
+            if (fm) h += '          <span class="sa-badge sa-badge-green">' + esc(fm.ikon) + ' ' + esc(fm.nama.split(' ')[0]) + '</span>';
+          });
+          customFit.slice(0, 2).forEach(function (cf) {
+            h += '          <span class="sa-badge sa-badge-blue">' + esc(cf.ikon || '🌟') + ' ' + esc(cf.nama) + '</span>';
+          });
+          if (totalFit > 4) h += '          <span class="sa-badge sa-badge-blue">+' + (totalFit - Math.min(aktifFit.length, 4)) + ' lainnya</span>';
+        }
+        h += '        </div>';
         h += '      </div>';
         h += '    </div>';
 
         h += '    <div class="sa-school-card-actions">';
         h += '      <button type="button" class="btn btn-primary btn-sm" onclick="masukSebagaiAdminSekolah(\'' + esc(s.id) + '\')" style="font-weight:700;">';
         h += '        <span>🚀 Kelola Sekolah Ini</span>';
+        h += '      </button>';
+        h += '      <button type="button" class="btn btn-outline btn-sm" onclick="bukaModalFiturSekolah(\'' + esc(s.id) + '\')" style="border-color:#10b981; color:#34d399; font-weight:700;">';
+        h += '        <span>🧩 + Fitur Tambahan</span>';
         h += '      </button>';
         h += '      <button type="button" class="btn btn-outline btn-sm" onclick="salinLinkSekolah(\'' + esc(s.id) + '\')" style="border-color:#38bdf8; color:#38bdf8;">';
         h += '        <span>🔗 Salin Link</span>';
@@ -18110,6 +18708,8 @@
         wajib_radius: wajib,
         sb_url: sbUrl,
         sb_key: sbKey,
+        fitur_tambahan: [],
+        fitur_custom: [],
         tanggal_daftar: new Date().toISOString().slice(0, 10)
       };
 
@@ -18248,6 +18848,7 @@
       try { gantiTabLaporan('harian'); } catch (e) { console.error(e); }
       try { muatSiswaAdmin(); } catch (e) { console.error(e); }
       try { muatPengaturan(); } catch (e) { console.error(e); }
+      try { terapkanFiturSekolahKeUI(); } catch (e) { console.error(e); }
 
       toast('Masuk ke Panel Admin ' + s.nama + ' (Database Terisolasi)', 'ok');
       window.scrollTo(0, 0);
@@ -18358,6 +18959,9 @@
       <button type="button" class="sa-nav-btn active" id="saNavBtnSekolah" onclick="gantiTabSuperAdmin('sekolah')">
         🏛️ Manajemen Sekolah
       </button>
+      <button type="button" class="sa-nav-btn" id="saNavBtnFitur" onclick="gantiTabSuperAdmin('fitur')">
+        🧩 Fitur Tambahan Sekolah
+      </button>
       <button type="button" class="sa-nav-btn" id="saNavBtnStat" onclick="gantiTabSuperAdmin('stat')">
         📊 Statistik Multi-Sekolah
       </button>
@@ -18424,6 +19028,70 @@
         <!-- LIST SEKOLAH -->
         <div id="saListSekolahContainer">
           <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- TAB 1B: FITUR TAMBAHAN PER-SEKOLAH (1-KLIK TAMBAHKAN) -->
+      <div id="saTabContentFitur" class="hidden">
+        <div class="card" style="margin-top:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0; font-size:17px;">🧩 Akses Fitur Tambahan Per-Sekolah</h3>
+              <p class="hint" style="margin:4px 0 0;">Pilih sekolah tujuan, lalu klik <b>➕ Tambahkan</b> untuk langsung mengaktifkan fitur sesuai permintaan sekolah tersebut.</p>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <select id="saFiturPilihSekolah" onchange="_saActiveFiturSchoolId=this.value; renderIsiFiturSekolah(this.value, 'saTab');" style="padding:8px 12px; border-radius:10px; min-width:240px;"></select>
+              <button type="button" class="btn btn-primary btn-xs" onclick="aktifkanSemuaFiturSekolah(_saActiveFiturSchoolId)">✅ Aktifkan Semua</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetFiturDasarSekolah(_saActiveFiturSchoolId)">🔒 Reset Dasar</button>
+            </div>
+          </div>
+
+          <div style="font-size:12.5px; font-weight:800; color:#38bdf8; margin-bottom:8px;">📦 Katalog Fitur Tambahan Siap Pakai (Klik 1x Langsung Aktif)</div>
+          <div id="saTabCatalogFiturList"></div>
+
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12);">
+            <div style="font-size:12.5px; font-weight:800; color:#fbbf24; margin-bottom:8px;">✨ Tambah Request Fitur Khusus untuk Sekolah Ini</div>
+            <div class="form-grid">
+              <div>
+                <label>Nama Fitur Request *</label>
+                <input type="text" id="saTabCustomNama" placeholder="Contoh: Setoran Tahfidz Harian">
+              </div>
+              <div>
+                <label>Ikon</label>
+                <select id="saTabCustomIkon">
+                  <option value="🌟">🌟 Unggulan</option>
+                  <option value="📘">📘 Buku / Tahfidz</option>
+                  <option value="🕌">🕌 Kegiatan Masjid</option>
+                  <option value="📝">📝 Catatan / Tugas</option>
+                  <option value="🏆">🏆 Prestasi</option>
+                  <option value="🔔">🔔 Pengumuman</option>
+                  <option value="🔗">🔗 Link Layanan</option>
+                </select>
+              </div>
+              <div>
+                <label>Ditampilkan di Panel</label>
+                <select id="saTabCustomTarget">
+                  <option value="siswa">Siswa Saja</option>
+                  <option value="admin">Admin Sekolah Saja</option>
+                  <option value="keduanya">Siswa &amp; Admin</option>
+                </select>
+              </div>
+              <div>
+                <label>Tautan URL (Opsional)</label>
+                <input type="text" id="saTabCustomLink" placeholder="https://... (kosongkan untuk checklist otomatis)">
+              </div>
+              <div class="fg-full">
+                <label>Keterangan Singkat Fitur</label>
+                <input type="text" id="saTabCustomDesc" placeholder="Deskripsi singkat manfaat fitur bagi sekolah...">
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="tambahFiturCustomKeSekolah(_saActiveFiturSchoolId, 'saTab')" style="margin-top:10px; font-weight:700;">
+              ➕ Tambahkan ke Sekolah Ini
+            </button>
+
+            <div style="font-size:12px; font-weight:700; color:#cbd5e1; margin:14px 0 8px;">Daftar Fitur Request Khusus Aktif:</div>
+            <div id="saTabCustomFiturList"></div>
+          </div>
         </div>
       </div>
 
@@ -18640,6 +19308,9 @@
         <button type="button" class="btn btn-primary" onclick="salinInfoKredensialSekolahBaru()" style="flex:1; font-weight:700;">
           📋 Salin Akun &amp; Link
         </button>
+        <button type="button" class="btn btn-outline" onclick="tutupModalKredensialSekolahBaru(); if(_lastCreatedSchoolObj) bukaModalFiturSekolah(_lastCreatedSchoolObj.id);" style="border-color:#10b981; color:#34d399; font-weight:700;">
+          🧩 + Fitur Tambahan
+        </button>
         <button type="button" class="btn btn-outline" onclick="tutupModalKredensialSekolahBaru(); if(_lastCreatedSchoolObj) masukSebagaiAdminSekolah(_lastCreatedSchoolObj.id);" style="border-color:#38bdf8; color:#38bdf8;">
           🚀 Kelola Sekolah
         </button>
@@ -18712,6 +19383,75 @@
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
         <button type="button" class="btn btn-outline" onclick="tutupModalEditSekolah()">Batal</button>
         <button type="button" class="btn btn-primary" onclick="simpanPerubahanSekolah()">💾 Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL FITUR TAMBAHAN PER-SEKOLAH ================= -->
+  <div id="modalFiturTambahanSekolah" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
+    <div class="modal-box sa-dark-modal" style="max-width:660px; width:100%; border:1px solid rgba(16, 185, 129, 0.5); max-height:90vh; overflow-y:auto; background:#0f172a; border-radius:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0; font-size:18px; font-weight:800; color:#34d399;">🧩 Fitur Tambahan Sekolah</h3>
+          <div id="fiturModalNamaSekolah" style="font-size:14px; font-weight:700; color:#f8fafc; margin-top:3px;">-</div>
+          <div id="fiturModalNpsnSekolah" style="font-size:11.5px; color:#94a3b8;">-</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-xs" onclick="aktifkanSemuaFiturSekolah(_saActiveFiturSchoolId)">✅ Aktifkan Semua</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="resetFiturDasarSekolah(_saActiveFiturSchoolId)">🔒 Reset Dasar</button>
+          <button type="button" class="close-x" onclick="tutupModalFiturSekolah()">&times;</button>
+        </div>
+      </div>
+
+      <div style="font-size:12.5px; font-weight:800; color:#38bdf8; margin-bottom:8px;">📦 Katalog Fitur Tambahan (Klik Tambahkan untuk Aktifkan 1-Klik)</div>
+      <div id="saModalCatalogFiturList"></div>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12);">
+        <div style="font-size:12.5px; font-weight:800; color:#fbbf24; margin-bottom:8px;">✨ Tambah Request Fitur Khusus Sekolah Ini</div>
+        <div class="form-grid">
+          <div>
+            <label>Nama Fitur Request *</label>
+            <input type="text" id="saModalCustomNama" placeholder="Contoh: Buku Penghubung Ortu">
+          </div>
+          <div>
+            <label>Ikon</label>
+            <select id="saModalCustomIkon">
+              <option value="🌟">🌟 Unggulan</option>
+              <option value="📘">📘 Buku / Tahfidz</option>
+              <option value="🕌">🕌 Kegiatan Masjid</option>
+              <option value="📝">📝 Catatan / Tugas</option>
+              <option value="🏆">🏆 Prestasi</option>
+              <option value="🔔">🔔 Pengumuman</option>
+              <option value="🔗">🔗 Link Layanan</option>
+            </select>
+          </div>
+          <div>
+            <label>Target Panel</label>
+            <select id="saModalCustomTarget">
+              <option value="siswa">Siswa Saja</option>
+              <option value="admin">Admin Sekolah Saja</option>
+              <option value="keduanya">Siswa &amp; Admin</option>
+            </select>
+          </div>
+          <div>
+            <label>Tautan URL (Opsional)</label>
+            <input type="text" id="saModalCustomLink" placeholder="https://... (kosongkan = checklist)">
+          </div>
+          <div class="fg-full">
+            <label>Keterangan Singkat</label>
+            <input type="text" id="saModalCustomDesc" placeholder="Deskripsi singkat kegunaan fitur untuk sekolah ini...">
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="tambahFiturCustomKeSekolah(_saActiveFiturSchoolId, 'saModal')" style="margin-top:10px; font-weight:700;">
+          ➕ Tambahkan ke Sekolah Ini
+        </button>
+
+        <div style="font-size:12px; font-weight:700; color:#cbd5e1; margin:14px 0 8px;">Fitur Request Khusus Aktif:</div>
+        <div id="saModalCustomFiturList"></div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+        <button type="button" class="btn btn-outline" onclick="tutupModalFiturSekolah()">Selesai</button>
       </div>
     </div>
   </div>
