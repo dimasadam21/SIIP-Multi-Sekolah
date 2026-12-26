@@ -38,13 +38,11 @@ window.klonStorage = {
 };
 
 window.APP_CONFIG = {
-  // SUPABASE PROJECT CONFIGURATION
-  // Anda dapat menggunakan project Supabase yang sama (dengan tabel terpisah ber-prefix 'multi_')
-  // atau membuat project Supabase baru khusus untuk multi-sekolah.
-  SUPABASE_URL: "https://pkjnbuzfknbcakmtfkif.supabase.co",
+  // SUPABASE PROJECT CONFIGURATION (KHUSUS S I I P MULTI-SEKOLAH)
+  SUPABASE_URL: "https://iifsrpgbwawonqezqyjm.supabase.co",
 
-  // Supabase Public Anon Key
-  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBram5idXpma25iY2FrbXRma2lmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExODI5OTAsImV4cCI6MjEwNjc1ODk5MH0.xdDDnoYJ05_Uq0m5IVz1H1rc-Fpon5ERXjUqrKfpmpY",
+  // Supabase Public Publishable / Anon Key (Proyek: SIIP multi)
+  SUPABASE_ANON_KEY: "sb_publishable_avA5fyO_frmOu58SEEYMiA_kSt0f-Q7",
 
   // PREFIX TABEL KHUSUS MULTI-SEKOLAH (ISOLASI LENGKAP)
   // Menghasilkan tabel terpisah:

@@ -7912,30 +7912,30 @@
               <div
                 style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;font-size:12.5px;color:#166534;line-height:1.6;">
                 ✅ <b>Status: Database Supabase Mandiri (Data Terpisah 100%)</b><br>
-                Endpoint Aktif: <code id="dispSupabaseUrl">https://pkjnbuzfknbcakmtfkif.supabase.co</code><br>
+                Endpoint Aktif: <code id="dispSupabaseUrl">https://iifsrpgbwawonqezqyjm.supabase.co</code><br>
                 Prefix Tabel Terpisah: <code id="dispSupabasePrefix"
-                  style="background:#dcfce7;color:#15803d;padding:2px 6px;border-radius:4px;font-weight:700;">kloning_</code>
-                <span style="font-size:11.5px;color:#166534;">(Tabel: kloning_siswa, kloning_absen_sholat,
-                  kloning_pengaturan)</span><br>
-                Storage Bucket: <code id="dispSupabaseBucket">foto_absen</code> (Publik)<br>
+                  style="background:#dcfce7;color:#15803d;padding:2px 6px;border-radius:4px;font-weight:700;">multi_</code>
+                <span style="font-size:11.5px;color:#166534;">(Tabel: multi_sekolah, multi_siswa, multi_absen_sholat,
+                  multi_pengaturan)</span><br>
+                Storage Bucket: <code id="dispSupabaseBucket">foto_absen_multi</code> (Publik)<br>
                 Sumber Konfigurasi: <span id="dispSupabaseSource" style="font-weight:600;">Default / config.js</span>
               </div>
             </div>
             <div class="fg-full" style="margin-top:6px;">
               <label>Supabase Project URL</label>
-              <input type="text" id="setSbUrl" placeholder="https://pkjnbuzfknbcakmtfkif.supabase.co">
+              <input type="text" id="setSbUrl" placeholder="https://iifsrpgbwawonqezqyjm.supabase.co">
             </div>
             <div class="fg-full">
-              <label>Supabase Public Anon Key</label>
-              <input type="text" id="setSbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+              <label>Supabase Public Publishable / Anon Key</label>
+              <input type="text" id="setSbKey" placeholder="sb_publishable_...">
             </div>
             <div>
               <label>Prefix Tabel Database (Pemisah Data)</label>
-              <input type="text" id="setSbPrefix" placeholder="kloning_">
+              <input type="text" id="setSbPrefix" placeholder="multi_">
             </div>
             <div>
               <label>Nama Storage Bucket Foto</label>
-              <input type="text" id="setSbBucket" placeholder="foto_absen">
+              <input type="text" id="setSbBucket" placeholder="foto_absen_multi">
             </div>
           </div>
           <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
@@ -10582,8 +10582,8 @@
 
     // ================= NATIVE SUPABASE BACKEND ADAPTER (MULTI-SEKOLAH TERISOLASI) =================
     var CFG = (window.APP_CONFIG || {});
-    var DEFAULT_SUPABASE_URL = 'https://pkjnbuzfknbcakmtfkif.supabase.co';
-    var DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBram5idXpma25iY2FrbXRma2lmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExODI5OTAsImV4cCI6MjEwNjc1ODk5MH0.xdDDnoYJ05_Uq0m5IVz1H1rc-Fpon5ERXjUqrKfpmpY';
+    var DEFAULT_SUPABASE_URL = 'https://iifsrpgbwawonqezqyjm.supabase.co';
+    var DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_avA5fyO_frmOu58SEEYMiA_kSt0f-Q7';
     var DEFAULT_SUPABASE_STORAGE_BUCKET = 'foto_absen_multi';
     var DEFAULT_TABLE_PREFIX = 'multi_';
     var MULTI_CLOUD_STATUS = 'checking'; // 'checking' | 'cloud' | 'local_isolated'
@@ -10593,6 +10593,10 @@
       return v.indexOf('your-new-project-id') !== -1 || v.indexOf('your-new-anon-key') !== -1;
     }
 
+    if (klonStorage.getItem('sb_custom_url') && klonStorage.getItem('sb_custom_url').indexOf('pkjnbuzfknbcakmtfkif') !== -1) {
+      klonStorage.removeItem('sb_custom_url');
+      klonStorage.removeItem('sb_custom_key');
+    }
     var SUPABASE_URL = (klonStorage.getItem('sb_custom_url') || (!isSbPlaceholder(CFG.SUPABASE_URL) ? CFG.SUPABASE_URL : DEFAULT_SUPABASE_URL)).trim();
     var SUPABASE_ANON_KEY = (klonStorage.getItem('sb_custom_key') || (!isSbPlaceholder(CFG.SUPABASE_ANON_KEY) ? CFG.SUPABASE_ANON_KEY : DEFAULT_SUPABASE_ANON_KEY)).trim();
     var TABLE_PREFIX = (klonStorage.getItem('sb_custom_prefix') !== null ? klonStorage.getItem('sb_custom_prefix') : (CFG.TABLE_PREFIX !== undefined ? CFG.TABLE_PREFIX : DEFAULT_TABLE_PREFIX)).trim();
