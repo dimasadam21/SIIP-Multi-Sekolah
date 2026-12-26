@@ -6338,8 +6338,9 @@
       box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
     }
 
-    /* ================= SILUET ALAM & ISLAMI BERANIMASI (SIANG & MALAM) ================= */
-    .celestial-sun {
+    /* ================= SILUET MASJID AGUNG MEGAH, ORNAMEN DINDING ISLAMI & LANGIT CERAH BERCAHAYA ================= */
+    .celestial-sun,
+    .sun-god-rays {
       display: none;
     }
 
@@ -6348,10 +6349,10 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: clamp(240px, 44vh, 430px);
+      height: clamp(320px, 56vh, 520px);
       pointer-events: none;
       overflow: hidden;
-      z-index: 1;
+      z-index: 2;
     }
 
     .silhouette-panorama {
@@ -6362,13 +6363,13 @@
 
     .nature-clouds {
       position: absolute;
-      top: 6%;
+      top: 4%;
       left: -25%;
       width: 150%;
       height: 36%;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.22;
+      opacity: 0.2;
     }
 
     .nature-cloud-band {
@@ -6383,10 +6384,10 @@
     .nature-birds {
       display: none;
       position: absolute;
-      top: 15%;
+      top: 14%;
       left: -15%;
-      width: 160px;
-      height: 60px;
+      width: 180px;
+      height: 64px;
       pointer-events: none;
       z-index: 1;
       animation: birdFlightAcross 36s linear infinite;
@@ -6408,20 +6409,37 @@
     }
 
     .mosque-win-glow {
-      fill: #fde047;
-      opacity: 0.62;
+      fill: url(#sanctuaryGoldGlow);
+      opacity: 0.85;
       animation: mosqueGlowBreathe 4.2s ease-in-out infinite;
     }
 
-    /* Warna Siluet Default (Mode Gelap / Malam Islami) */
-    .hill-far { fill: #071f24; opacity: 0.85; }
-    .hill-mid { fill: #052e2b; opacity: 0.94; }
-    .hill-near { fill: #021c19; }
-    .mosque-body { fill: #042521; }
-    .mosque-dome { fill: #06352e; }
-    .mosque-accent { fill: rgba(253, 224, 71, 0.75); }
+    .mosque-lattice-panel {
+      fill: url(#islamicWallLattice);
+      opacity: 0.72;
+    }
+
+    .mosque-carved-trim {
+      fill: rgba(253, 224, 71, 0.52);
+    }
+
+    .mosque-rosette {
+      fill: none;
+      stroke: rgba(253, 224, 71, 0.62);
+      stroke-width: 1.5;
+    }
+
+    /* Warna Siluet Default (Mode Gelap / Malam Islami Bercahaya) */
+    .hill-far { fill: #071b24; opacity: 0.82; }
+    .hill-mid { fill: #052826; opacity: 0.94; }
+    .hill-near { fill: #021815; }
+    .mosque-body { fill: #03221f; }
+    .mosque-portal { fill: #05322c; }
+    .mosque-dome { fill: #063d35; }
+    .mosque-dome-rib { fill: none; stroke: rgba(167, 243, 208, 0.24); stroke-width: 1.4; }
+    .mosque-accent { fill: #facc15; }
     .mist-fill { fill: url(#mistGradDark); }
-    .cloud-fill { fill: rgba(148, 163, 184, 0.22); }
+    .cloud-fill { fill: rgba(148, 163, 184, 0.2); }
 
     @keyframes cloudDriftSlow {
       0% { transform: translate3d(-12%, 0, 0); }
@@ -6435,13 +6453,19 @@
     }
 
     @keyframes palmBreezeSway {
-      0% { transform: rotate(-2.4deg) skewX(-0.8deg); }
-      100% { transform: rotate(2.6deg) skewX(0.9deg); }
+      0% { transform: rotate(-2.2deg) skewX(-0.7deg); }
+      100% { transform: rotate(2.4deg) skewX(0.8deg); }
     }
 
     @keyframes mosqueGlowBreathe {
-      0%, 100% { opacity: 0.48; }
-      50% { opacity: 0.92; }
+      0%, 100% { opacity: 0.64; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes sunRaysRotate {
+      0% { transform: translate(-50%, -42%) rotate(0deg); opacity: 0.68; }
+      50% { transform: translate(-50%, -42%) rotate(14deg); opacity: 0.92; }
+      100% { transform: translate(-50%, -42%) rotate(0deg); opacity: 0.68; }
     }
 
     @keyframes birdFlightAcross {
@@ -6458,50 +6482,74 @@
     }
 
     body.theme-light {
-      --bg: #eef7f4;
-      --card: rgba(255, 255, 255, 0.88);
+      --bg: #ecfdf5;
+      --card: rgba(255, 255, 255, 0.84);
       --card-solid: #ffffff;
       --text: #0f172a;
       --muted: #475569;
-      --border: rgba(6, 95, 70, 0.12);
-      background: #eef7f4;
+      --border: rgba(6, 95, 70, 0.14);
+      background: #ecfdf5;
       color: #0f172a;
     }
 
     body.theme-light .celestial-sky {
       background:
-        radial-gradient(ellipse 70% 50% at 84% 12%, rgba(253, 224, 71, 0.45) 0%, transparent 60%),
-        radial-gradient(ellipse 80% 55% at 50% 100%, rgba(16, 185, 129, 0.28) 0%, transparent 65%),
-        linear-gradient(180deg, #bae6fd 0%, #e0f2fe 26%, #ecfdf5 62%, #fef3c7 100%) !important;
+        radial-gradient(circle at 50% 54%, rgba(255, 255, 255, 0.94) 0%, rgba(254, 240, 138, 0.62) 26%, rgba(167, 243, 208, 0.36) 52%, transparent 76%),
+        radial-gradient(circle at 82% 16%, rgba(255, 251, 235, 0.95) 0%, rgba(253, 224, 71, 0.42) 30%, transparent 62%),
+        linear-gradient(180deg, #38bdf8 0%, #7dd3fc 22%, #bae6fd 44%, #d1fae5 72%, #fef9c3 100%) !important;
     }
 
     body.theme-light .celestial-sky::after {
       display: none !important;
     }
 
-    /* Warna Siluet Mode Terang / Alam Pegunungan & Masjid Pagi */
-    body.theme-light .hill-far { fill: #6ee7b7; opacity: 0.72; }
-    body.theme-light .hill-mid { fill: #10b981; opacity: 0.78; }
-    body.theme-light .hill-near { fill: #065f46; opacity: 0.94; }
-    body.theme-light .mosque-body { fill: #047857; }
-    body.theme-light .mosque-dome { fill: #065f46; }
-    body.theme-light .mosque-accent { fill: #f59e0b; }
-    body.theme-light .mosque-win-glow { fill: #fef08a; opacity: 0.85; }
+    body.theme-light .sun-god-rays {
+      display: block !important;
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: min(1500px, 190vw);
+      height: min(1500px, 190vw);
+      pointer-events: none;
+      z-index: 1;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.24) 0deg 8deg,
+        rgba(254, 240, 138, 0.04) 8deg 20deg
+      );
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 8%, rgba(0, 0, 0, 0.45) 42%, transparent 72%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 8%, rgba(0, 0, 0, 0.45) 42%, transparent 72%);
+      animation: sunRaysRotate 22s ease-in-out infinite;
+    }
+
+    /* Warna Siluet Mode Terang: Masjid Emerald Klasik + Ornamen Emas Cerah Bercahaya */
+    body.theme-light .hill-far { fill: #5eead4; opacity: 0.55; }
+    body.theme-light .hill-mid { fill: #10b981; opacity: 0.68; }
+    body.theme-light .hill-near { fill: #064e3b; opacity: 0.94; }
+    body.theme-light .mosque-body { fill: #065f46; }
+    body.theme-light .mosque-portal { fill: #047857; }
+    body.theme-light .mosque-dome { fill: #064e3b; }
+    body.theme-light .mosque-dome-rib { stroke: rgba(254, 240, 138, 0.42); }
+    body.theme-light .mosque-accent { fill: #fbbf24; }
+    body.theme-light .mosque-lattice-panel { fill: url(#islamicWallLatticeLight); opacity: 0.9; }
+    body.theme-light .mosque-carved-trim { fill: rgba(254, 243, 199, 0.72); }
+    body.theme-light .mosque-rosette { stroke: rgba(254, 240, 138, 0.85); }
+    body.theme-light .mosque-win-glow { fill: url(#sanctuarySunGlow); opacity: 0.95; }
     body.theme-light .mist-fill { fill: url(#mistGradLight); }
-    body.theme-light .cloud-fill { fill: rgba(255, 255, 255, 0.78); }
-    body.theme-light .nature-clouds { opacity: 0.9; }
+    body.theme-light .cloud-fill { fill: rgba(255, 255, 255, 0.86); }
+    body.theme-light .nature-clouds { opacity: 0.95; }
     body.theme-light .nature-birds { display: block !important; }
 
     body.theme-light .celestial-sun {
       display: block !important;
       position: absolute;
-      top: 5%;
-      right: 8%;
-      width: 152px;
-      height: 152px;
+      top: 4%;
+      right: 9%;
+      width: 175px;
+      height: 175px;
       pointer-events: none;
       animation: planetGentleDrift 16s ease-in-out infinite alternate;
-      filter: drop-shadow(0 0 36px rgba(245, 158, 11, 0.5));
+      filter: drop-shadow(0 0 42px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 26px rgba(251, 191, 36, 0.65));
       z-index: 1;
     }
 
@@ -6513,25 +6561,27 @@
     }
 
     body.theme-light .aurora-emerald {
-      opacity: 0.7;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+      opacity: 0.75;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 70%);
     }
 
     body.theme-light .aurora-sapphire {
-      opacity: 0.65;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      opacity: 0.75;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.34) 0%, transparent 70%);
     }
 
     body.theme-light .aurora-gold {
-      opacity: 0.75;
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.25) 0%, transparent 70%);
+      opacity: 0.92;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, transparent 70%);
     }
 
     body.theme-light .app-header {
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 32%, #0d9488 70%, #047857 100%) !important;
-      box-shadow: 0 22px 48px -14px rgba(6, 78, 59, 0.38), inset 0 -2px 0 rgba(251, 191, 36, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-      border-bottom: 1.5px solid rgba(253, 224, 71, 0.45) !important;
-      border-radius: 0 0 34px 34px;
+      padding: 18px 18px 20px;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.9) 0%, rgba(6, 95, 70, 0.88) 36%, rgba(13, 148, 136, 0.88) 100%) !important;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 40px -12px rgba(6, 78, 59, 0.32), inset 0 -2px 0 rgba(251, 191, 36, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+      border-bottom: 1.5px solid rgba(253, 224, 71, 0.48) !important;
+      border-radius: 0 0 30px 30px;
     }
 
     body.theme-light .app-header::before {
@@ -6966,13 +7016,14 @@
 
 <body>
 
-  <!-- SILUET ALAM & ISLAMI BERANIMASI (SIANG & MALAM) -->
+  <!-- SILUET MASJID AGUNG MEGAH, ORNAMEN DINDING ISLAMI & LANGIT CERAH BERCAHAYA -->
   <div id="celestialSky" class="celestial-sky" aria-hidden="true">
     <div class="sky-aurora aurora-emerald"></div>
     <div class="sky-aurora aurora-sapphire"></div>
     <div class="sky-aurora aurora-gold"></div>
+    <div class="sun-god-rays" aria-hidden="true"></div>
 
-    <!-- Awan Pagi / Kabut Langit Bergerak Halus -->
+    <!-- Awan Pagi Cerah / Kabut Langit Bergerak Halus -->
     <div class="nature-clouds" aria-hidden="true">
       <svg viewBox="0 0 1200 220" width="100%" height="100%" preserveAspectRatio="none">
         <g class="nature-cloud-band">
@@ -6989,113 +7040,263 @@
 
     <!-- Burung Terbang Pelan (Mode Siang) -->
     <div class="nature-birds" aria-hidden="true">
-      <svg viewBox="0 0 160 60" width="100%" height="100%" fill="none">
-        <path d="M18 28 Q26 18 34 26 Q42 18 50 28" stroke="rgba(6, 95, 70, 0.55)" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M64 18 Q71 10 78 16 Q85 10 92 18" stroke="rgba(6, 95, 70, 0.45)" stroke-width="1.9" stroke-linecap="round" />
-        <path d="M108 34 Q114 27 120 32 Q126 27 132 34" stroke="rgba(6, 95, 70, 0.4)" stroke-width="1.7" stroke-linecap="round" />
+      <svg viewBox="0 0 180 64" width="100%" height="100%" fill="none">
+        <path d="M18 28 Q26 18 34 26 Q42 18 50 28" stroke="rgba(6, 78, 59, 0.55)" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M68 18 Q75 10 82 16 Q89 10 96 18" stroke="rgba(6, 78, 59, 0.45)" stroke-width="1.9" stroke-linecap="round" />
+        <path d="M118 34 Q124 27 130 32 Q136 27 142 34" stroke="rgba(6, 78, 59, 0.4)" stroke-width="1.7" stroke-linecap="round" />
       </svg>
     </div>
 
-    <!-- Panorama Pegunungan, Bukit Hijau, Pohon Kurma & Siluet Masjid Agung -->
+    <!-- Panorama Siluet Masjid Agung Megah + Ornamen Dinding Jali/Arabesque + Alam -->
     <div class="nature-panorama-wrap" aria-hidden="true">
-      <svg id="natureIslamicPanorama" class="silhouette-panorama" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <svg id="natureIslamicPanorama" class="silhouette-panorama" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="mistGradLight" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-            <stop offset="55%" stop-color="#ecfdf5" stop-opacity="0.65" />
-            <stop offset="100%" stop-color="#d1fae5" stop-opacity="0.92" />
+            <stop offset="55%" stop-color="#ecfdf5" stop-opacity="0.62" />
+            <stop offset="100%" stop-color="#d1fae5" stop-opacity="0.9" />
           </linearGradient>
           <linearGradient id="mistGradDark" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#064e3b" stop-opacity="0" />
-            <stop offset="60%" stop-color="#064e3b" stop-opacity="0.32" />
+            <stop offset="60%" stop-color="#064e3b" stop-opacity="0.3" />
             <stop offset="100%" stop-color="#022c22" stop-opacity="0.65" />
           </linearGradient>
+          <linearGradient id="sanctuaryGoldGlow" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#fef9c3" />
+            <stop offset="50%" stop-color="#fde047" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+          <linearGradient id="sanctuarySunGlow" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="45%" stop-color="#fef08a" />
+            <stop offset="100%" stop-color="#fbbf24" />
+          </linearGradient>
+
+          <!-- Pola Ornamen Dinding Mashrabiya / Jali Bintang 8 Khas Islami (Mode Gelap) -->
+          <pattern id="islamicWallLattice" width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect width="24" height="24" fill="none" />
+            <rect x="4" y="4" width="16" height="16" fill="none" stroke="rgba(253, 224, 71, 0.36)" stroke-width="1" />
+            <rect x="4" y="4" width="16" height="16" fill="none" stroke="rgba(253, 224, 71, 0.36)" stroke-width="1" transform="rotate(45 12 12)" />
+            <circle cx="12" cy="12" r="2.2" fill="rgba(253, 224, 71, 0.48)" />
+          </pattern>
+
+          <!-- Pola Ornamen Dinding Mashrabiya Khas Islami (Mode Cerah) -->
+          <pattern id="islamicWallLatticeLight" width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect width="24" height="24" fill="none" />
+            <rect x="4" y="4" width="16" height="16" fill="none" stroke="rgba(254, 240, 138, 0.52)" stroke-width="1.15" />
+            <rect x="4" y="4" width="16" height="16" fill="none" stroke="rgba(254, 240, 138, 0.52)" stroke-width="1.15" transform="rotate(45 12 12)" />
+            <circle cx="12" cy="12" r="2.3" fill="rgba(255, 255, 255, 0.65)" />
+          </pattern>
+
+          <!-- Pola Lengkungan Puncak Dinding (Crenellation / Taj Merlon Islami) -->
+          <pattern id="islamicBattlement" width="20" height="14" patternUnits="userSpaceOnUse">
+            <path d="M0 14 L0 7 Q5 0 10 0 Q15 0 20 7 L20 14 Z" fill="rgba(251, 191, 36, 0.55)" />
+            <circle cx="10" cy="7" r="2.2" fill="rgba(6, 78, 59, 0.85)" />
+          </pattern>
         </defs>
 
-        <!-- Layer 1: Pegunungan Jauh -->
-        <path class="hill-far" d="M0 400 L0 235 L130 165 L260 225 L415 135 L560 215 L720 150 L875 215 L1035 128 L1190 205 L1325 148 L1440 200 L1440 400 Z" />
+        <!-- Layer 1: Pegunungan Alam Halus di Kejauhan -->
+        <path class="hill-far" d="M0 460 L0 265 L125 190 L270 250 L425 160 L585 245 L720 185 L865 245 L1025 155 L1185 235 L1335 178 L1440 232 L1440 460 Z" />
+        <rect class="valley-mist mist-fill" x="-30" y="235" width="1500" height="140" />
+        <path class="hill-mid" d="M0 460 L0 322 Q185 268 380 315 T720 312 T1060 315 Q1255 268 1440 318 L1440 460 Z" />
 
-        <!-- Layer 2: Lembah Kabut Halus -->
-        <rect class="valley-mist mist-fill" x="-30" y="210" width="1500" height="120" />
-
-        <!-- Layer 3: Perbukitan Mengalun -->
-        <path class="hill-mid" d="M0 400 L0 285 Q180 225 360 278 T720 272 T1080 280 Q1260 232 1440 275 L1440 400 Z" />
-
-        <!-- Layer 4: Siluet Masjid Agung (Kubah & Menara Kembar di Pusat Panorama) -->
+        <!-- Layer 2: SILUET MASJID AGUNG MEGAH DENGAN ORNAMEN DINDING KHAS ISLAMI -->
         <g class="mosque-group">
-          <!-- Menara Kiri -->
-          <rect class="mosque-body" x="556" y="168" width="22" height="162" />
-          <rect class="mosque-body" x="550" y="198" width="34" height="7" rx="3" />
-          <rect class="mosque-body" x="552" y="164" width="30" height="7" rx="3" />
-          <path class="mosque-dome" d="M555 164 C555 144 567 132 567 132 C567 132 579 144 579 164 Z" />
-          <rect class="mosque-accent" x="566" y="118" width="2" height="15" />
-          <circle class="mosque-accent" cx="567" cy="117" r="3.2" />
 
-          <!-- Menara Kanan -->
-          <rect class="mosque-body" x="862" y="168" width="22" height="162" />
-          <rect class="mosque-body" x="856" y="198" width="34" height="7" rx="3" />
-          <rect class="mosque-body" x="858" y="164" width="30" height="7" rx="3" />
-          <path class="mosque-dome" d="M861 164 C861 144 873 132 873 132 C873 132 885 144 885 164 Z" />
-          <rect class="mosque-accent" x="872" y="118" width="2" height="15" />
-          <circle class="mosque-accent" cx="873" cy="117" r="3.2" />
+          <!-- Sayap Pelataran / Riwaq Lengkung Samping Kiri & Kanan (Tampak di Layar Lebar) -->
+          <g class="mosque-side-wings">
+            <rect class="mosque-body" x="150" y="328" width="175" height="86" />
+            <rect x="150" y="316" width="175" height="12" fill="url(#islamicBattlement)" />
+            <rect class="mosque-lattice-panel" x="164" y="336" width="146" height="22" rx="3" />
+            <path class="mosque-win-glow" d="M174 414 L174 374 C174 364 196 364 196 374 L196 414 Z" />
+            <path class="mosque-win-glow" d="M214 414 L214 374 C214 364 236 364 236 374 L236 414 Z" />
+            <path class="mosque-win-glow" d="M254 414 L254 374 C254 364 276 364 276 374 L276 414 Z" />
+            <path class="mosque-win-glow" d="M292 414 L292 374 C292 364 312 364 312 374 L312 414 Z" />
 
-          <!-- Kubah Pendamping Kiri & Kanan -->
-          <path class="mosque-dome" d="M598 250 C598 214 632 198 632 198 C632 198 666 214 666 250 Z" />
-          <rect class="mosque-accent" x="631" y="187" width="2" height="12" />
-          <path class="mosque-dome" d="M774 250 C774 214 808 198 808 198 C808 198 842 214 842 250 Z" />
-          <rect class="mosque-accent" x="807" y="187" width="2" height="12" />
+            <rect class="mosque-body" x="1115" y="328" width="175" height="86" />
+            <rect x="1115" y="316" width="175" height="12" fill="url(#islamicBattlement)" />
+            <rect class="mosque-lattice-panel" x="1130" y="336" width="146" height="22" rx="3" />
+            <path class="mosque-win-glow" d="M1128 414 L1128 374 C1128 364 1148 364 1148 374 L1148 414 Z" />
+            <path class="mosque-win-glow" d="M1164 414 L1164 374 C1164 364 1186 364 1186 374 L1186 414 Z" />
+            <path class="mosque-win-glow" d="M1204 414 L1204 374 C1204 364 1226 364 1226 374 L1226 414 Z" />
+            <path class="mosque-win-glow" d="M1244 414 L1244 374 C1244 364 1266 364 1266 374 L1266 414 Z" />
+          </g>
 
-          <!-- Kubah Utama Masjid + Hilal -->
-          <path class="mosque-dome" d="M652 246 C652 178 720 144 720 144 C720 144 788 178 788 246 Z" />
-          <rect class="mosque-accent" x="718.5" y="120" width="3" height="26" />
-          <path class="mosque-accent" d="M720 106 A10 10 0 1 0 728 122 A8 8 0 1 1 720 106 Z" />
+          <!-- Menara Agung Luar Kiri & Kanan (x=312 & x=1100) -->
+          <g class="outer-minaret-left">
+            <rect class="mosque-portal" x="308" y="176" width="28" height="238" />
+            <rect class="mosque-lattice-panel" x="312" y="218" width="20" height="84" />
+            <rect class="mosque-accent" x="302" y="206" width="40" height="6" rx="2" />
+            <rect class="mosque-accent" x="304" y="170" width="36" height="6" rx="2" />
+            <rect class="mosque-body" x="313" y="142" width="18" height="28" />
+            <path class="mosque-win-glow" d="M318 168 L318 152 C318 147 326 147 326 152 L326 168 Z" />
+            <path class="mosque-dome" d="M310 142 C310 116 322 102 322 102 C322 102 334 116 334 142 Z" />
+            <rect class="mosque-accent" x="321" y="84" width="2.2" height="19" />
+            <path class="mosque-accent" d="M322 74 A7 7 0 1 0 328 85 A5.5 5.5 0 1 1 322 74 Z" />
+          </g>
 
-          <!-- Badan Utama & Serambi Lengkungan Islami -->
-          <rect class="mosque-body" x="582" y="244" width="276" height="90" rx="4" />
-          <rect class="mosque-accent" x="582" y="244" width="276" height="3" opacity="0.7" />
-          <path class="mosque-win-glow" d="M622 308 L622 276 C622 266 642 266 642 276 L642 308 Z" />
-          <path class="mosque-win-glow" d="M664 308 L664 274 C664 262 686 262 686 274 L686 308 Z" />
-          <path class="mosque-win-glow" d="M705 314 L705 268 C705 253 735 253 735 268 L735 314 Z" />
-          <path class="mosque-win-glow" d="M754 308 L754 274 C754 262 776 262 776 274 L776 308 Z" />
-          <path class="mosque-win-glow" d="M798 308 L798 276 C798 266 818 266 818 276 L818 308 Z" />
+          <g class="outer-minaret-right">
+            <rect class="mosque-portal" x="1104" y="176" width="28" height="238" />
+            <rect class="mosque-lattice-panel" x="1108" y="218" width="20" height="84" />
+            <rect class="mosque-accent" x="1098" y="206" width="40" height="6" rx="2" />
+            <rect class="mosque-accent" x="1100" y="170" width="36" height="6" rx="2" />
+            <rect class="mosque-body" x="1109" y="142" width="18" height="28" />
+            <path class="mosque-win-glow" d="M1114 168 L1114 152 C1114 147 1122 147 1122 152 L1122 168 Z" />
+            <path class="mosque-dome" d="M1106 142 C1106 116 1118 102 1118 102 C1118 102 1130 116 1130 142 Z" />
+            <rect class="mosque-accent" x="1117" y="84" width="2.2" height="19" />
+            <path class="mosque-accent" d="M1118 74 A7 7 0 1 0 1124 85 A5.5 5.5 0 1 1 1118 74 Z" />
+          </g>
+
+          <!-- Menara Utama Kembar Menjulang (Tampak Gagah di HP & Desktop: x=546 & x=862) -->
+          <g class="inner-minaret-left">
+            <rect class="mosque-portal" x="544" y="132" width="34" height="282" />
+            <rect class="mosque-lattice-panel" x="549" y="190" width="24" height="118" />
+            <path class="mosque-win-glow" d="M555 248 L555 224 C555 216 567 216 567 224 L567 248 Z" />
+            <path class="mosque-win-glow" d="M555 310 L555 286 C555 278 567 278 567 286 L567 310 Z" />
+            <!-- Balkon Sherefe 3 Tingkat -->
+            <path class="mosque-accent" d="M535 204 L587 204 L582 212 L540 212 Z" />
+            <path class="mosque-accent" d="M537 166 L585 166 L580 174 L542 174 Z" />
+            <path class="mosque-accent" d="M539 128 L583 128 L578 134 L544 134 Z" />
+            <!-- Lentera Puncak Menara -->
+            <rect class="mosque-body" x="549" y="96" width="24" height="32" />
+            <path class="mosque-win-glow" d="M554 126 L554 106 C554 100 568 100 568 106 L568 126 Z" />
+            <path class="mosque-dome" d="M546 96 C546 66 561 48 561 48 C561 48 576 66 576 96 Z" />
+            <rect class="mosque-accent" x="559.7" y="28" width="2.6" height="21" />
+            <path class="mosque-accent" d="M561 18 A8.5 8.5 0 1 0 568 31 A6.8 6.8 0 1 1 561 18 Z" />
+          </g>
+
+          <g class="inner-minaret-right">
+            <rect class="mosque-portal" x="862" y="132" width="34" height="282" />
+            <rect class="mosque-lattice-panel" x="867" y="190" width="24" height="118" />
+            <path class="mosque-win-glow" d="M873 248 L873 224 C873 216 885 216 885 224 L885 248 Z" />
+            <path class="mosque-win-glow" d="M873 310 L873 286 C873 278 885 278 885 286 L885 310 Z" />
+            <path class="mosque-accent" d="M853 204 L905 204 L900 212 L858 212 Z" />
+            <path class="mosque-accent" d="M855 166 L903 166 L898 174 L860 174 Z" />
+            <path class="mosque-accent" d="M857 128 L901 128 L896 134 L862 134 Z" />
+            <rect class="mosque-body" x="867" y="96" width="24" height="32" />
+            <path class="mosque-win-glow" d="M872 126 L872 106 C872 100 886 100 886 106 L886 126 Z" />
+            <path class="mosque-dome" d="M864 96 C864 66 879 48 879 48 C879 48 894 66 894 96 Z" />
+            <rect class="mosque-accent" x="877.7" y="28" width="2.6" height="21" />
+            <path class="mosque-accent" d="M879 18 A8.5 8.5 0 1 0 886 31 A6.8 6.8 0 1 1 879 18 Z" />
+          </g>
+
+          <!-- Sayap Kiri & Kanan Utama Masjid dengan Ornamen Dinding Geometris (x=338..544 & x=896..1102) -->
+          <rect class="mosque-body" x="336" y="268" width="210" height="146" />
+          <rect x="336" y="255" width="210" height="13" fill="url(#islamicBattlement)" />
+          <rect class="mosque-carved-trim" x="336" y="268" width="210" height="3.5" />
+          <!-- Kubah Sayap Kiri + Chhatri -->
+          <path class="mosque-dome" d="M402 258 C402 206 446 184 446 184 C446 184 490 206 490 258 Z" />
+          <path class="mosque-dome-rib" d="M446 184 Q422 218 424 256 M446 184 Q470 218 468 256" />
+          <rect class="mosque-accent" x="444.8" y="164" width="2.4" height="21" />
+          <circle class="mosque-accent" cx="446" cy="162" r="3.5" />
+          <!-- Panel Ornamen Mashrabiya & Lengkungan Sayap Kiri -->
+          <rect class="mosque-lattice-panel" x="350" y="280" width="182" height="36" rx="4" />
+          <circle class="mosque-rosette" cx="378" cy="336" r="11" />
+          <circle class="mosque-rosette" cx="446" cy="336" r="11" />
+          <circle class="mosque-rosette" cx="514" cy="336" r="11" />
+          <path class="mosque-win-glow" d="M362 414 L362 356 C362 340 394 340 394 356 L394 414 Z" />
+          <path class="mosque-win-glow" d="M430 414 L430 356 C430 340 462 340 462 356 L462 414 Z" />
+          <path class="mosque-win-glow" d="M498 414 L498 356 C498 340 530 340 530 356 L530 414 Z" />
+
+          <rect class="mosque-body" x="894" y="268" width="210" height="146" />
+          <rect x="894" y="255" width="210" height="13" fill="url(#islamicBattlement)" />
+          <rect class="mosque-carved-trim" x="894" y="268" width="210" height="3.5" />
+          <!-- Kubah Sayap Kanan -->
+          <path class="mosque-dome" d="M950 258 C950 206 994 184 994 184 C994 184 1038 206 1038 258 Z" />
+          <path class="mosque-dome-rib" d="M994 184 Q970 218 972 256 M994 184 Q1018 218 1016 256" />
+          <rect class="mosque-accent" x="992.8" y="164" width="2.4" height="21" />
+          <circle class="mosque-accent" cx="994" cy="162" r="3.5" />
+          <!-- Panel Ornamen Mashrabiya & Lengkungan Sayap Kanan -->
+          <rect class="mosque-lattice-panel" x="908" y="280" width="182" height="36" rx="4" />
+          <circle class="mosque-rosette" cx="926" cy="336" r="11" />
+          <circle class="mosque-rosette" cx="994" cy="336" r="11" />
+          <circle class="mosque-rosette" cx="1062" cy="336" r="11" />
+          <path class="mosque-win-glow" d="M910 414 L910 356 C910 340 942 340 942 356 L942 414 Z" />
+          <path class="mosque-win-glow" d="M978 414 L978 356 C978 340 1010 340 1010 356 L1010 414 Z" />
+          <path class="mosque-win-glow" d="M1046 414 L1046 356 C1046 340 1078 340 1078 356 L1078 414 Z" />
+
+          <!-- Drum Kubah Utama + Galeri Jendela -->
+          <rect class="mosque-portal" x="624" y="196" width="192" height="38" />
+          <rect class="mosque-carved-trim" x="620" y="194" width="200" height="4" />
+          <path class="mosque-win-glow" d="M636 226 L636 210 C636 204 648 204 648 210 L648 226 Z" />
+          <path class="mosque-win-glow" d="M662 226 L662 210 C662 204 674 204 674 210 L674 226 Z" />
+          <path class="mosque-win-glow" d="M688 226 L688 210 C688 204 700 204 700 210 L700 226 Z" />
+          <path class="mosque-win-glow" d="M714 226 L714 210 C714 204 726 204 726 210 L726 226 Z" />
+          <path class="mosque-win-glow" d="M740 226 L740 210 C740 204 752 204 752 210 L752 226 Z" />
+          <path class="mosque-win-glow" d="M766 226 L766 210 C766 204 778 204 778 210 L778 226 Z" />
+          <path class="mosque-win-glow" d="M792 226 L792 210 C792 204 804 204 804 210 L804 226 Z" />
+
+          <!-- Kubah Agung Tengah (Bentuk Bawang Klasik Berulir + Puncak Emas Hilal) -->
+          <path class="mosque-dome" d="M614 196 C606 144 652 94 720 74 C788 94 834 144 826 196 Z" />
+          <path class="mosque-dome-rib" d="M720 76 L720 194 M720 76 C688 106 664 148 666 194 M720 76 C752 106 776 148 774 194 M720 76 C658 110 634 150 638 194 M720 76 C782 110 806 150 802 194" />
+          <rect class="mosque-accent" x="717.8" y="42" width="4.4" height="34" />
+          <ellipse class="mosque-accent" cx="720" cy="64" rx="8" ry="4" />
+          <ellipse class="mosque-accent" cx="720" cy="54" rx="6" ry="3" />
+          <path class="mosque-accent" d="M720 20 A12 12 0 1 0 730 39 A9.5 9.5 0 1 1 720 20 Z" />
+
+          <!-- Fasad Portal Utama (Pishtaq Monumental dengan Ornamen Dinding Jali & Medallion) -->
+          <rect class="mosque-portal" x="582" y="232" width="276" height="182" rx="3" />
+          <rect x="582" y="218" width="276" height="14" fill="url(#islamicBattlement)" />
+          <rect class="mosque-carved-trim" x="582" y="232" width="276" height="4" />
+
+          <!-- Frame Pishtaq Kiri, Tengah & Kanan beserta Ornamen Dinding Jali -->
+          <rect class="mosque-lattice-panel" x="594" y="246" width="54" height="156" rx="4" />
+          <rect class="mosque-lattice-panel" x="792" y="246" width="54" height="156" rx="4" />
+          <path class="mosque-win-glow" d="M605 322 L605 288 C605 276 637 276 637 288 L637 322 Z" />
+          <path class="mosque-win-glow" d="M605 392 L605 352 C605 338 637 338 637 352 L637 392 Z" />
+          <path class="mosque-win-glow" d="M803 322 L803 288 C803 276 835 276 835 288 L835 322 Z" />
+          <path class="mosque-win-glow" d="M803 392 L803 352 C803 338 835 338 835 352 L835 392 Z" />
+
+          <!-- Iwan Portal Agung Tengah + Rosette Kaligrafi/Geometris di Spandrel -->
+          <rect x="658" y="244" width="124" height="170" fill="none" stroke="rgba(251, 191, 36, 0.58)" stroke-width="2" />
+          <rect class="mosque-lattice-panel" x="662" y="248" width="116" height="40" rx="3" />
+          <circle class="mosque-rosette" cx="680" cy="272" r="13" />
+          <circle class="mosque-rosette" cx="760" cy="272" r="13" />
+          <circle class="mosque-accent" cx="680" cy="272" r="4" opacity="0.85" />
+          <circle class="mosque-accent" cx="760" cy="272" r="4" opacity="0.85" />
+
+          <!-- Gerbang Lengkungan Utama Masjid (Pointed Arch Megah Bercahaya) -->
+          <path class="mosque-win-glow" d="M674 414 L674 328 C674 282 720 264 720 264 C720 264 766 282 766 328 L766 414 Z" />
+          <path d="M674 414 L674 328 C674 282 720 264 720 264 C720 282 720 282 720 264 C720 264 766 282 766 328 L766 414" fill="none" stroke="rgba(251, 191, 36, 0.85)" stroke-width="2.5" />
+          <!-- Pilar Penyangga Halus Gerbang -->
+          <rect class="mosque-lattice-panel" x="690" y="314" width="60" height="30" opacity="0.45" />
+          <path class="mosque-portal" d="M694 414 L694 358 C694 342 714 342 714 358 L714 414 Z" opacity="0.28" />
+          <path class="mosque-portal" d="M726 414 L726 358 C726 342 746 342 746 358 L746 414 Z" opacity="0.28" />
         </g>
 
-        <!-- Layer 5: Bukit Depan & Siluet Pohon Kurma / Pepohonan Alam -->
-        <path class="hill-near" d="M0 400 L0 336 Q240 295 495 330 Q720 352 945 330 Q1200 295 1440 336 L1440 400 Z" />
+        <!-- Layer 3: Pelataran Masjid, Bukit Hijau & Pohon Kurma / Cemara -->
+        <rect class="mosque-body" x="140" y="412" width="1160" height="10" opacity="0.92" />
+        <rect class="mosque-carved-trim" x="140" y="412" width="1160" height="2.5" />
+        <path class="hill-near" d="M0 460 L0 416 Q260 398 520 418 Q720 430 920 418 Q1180 398 1440 416 L1440 460 Z" />
 
-        <!-- Pohon Kurma Kiri (Tengah - Terlihat di HP & Desktop) -->
+        <!-- Pohon Kurma Mengapit Kompleks Masjid -->
         <g class="palm-sway">
-          <path class="hill-near" d="M518 340 Q522 288 512 246 L517 246 Q529 288 525 340 Z" />
-          <path class="hill-near" d="M514 247 Q488 232 472 246 Q492 244 514 250 Z" />
-          <path class="hill-near" d="M515 246 Q492 216 476 222 Q497 228 515 248 Z" />
-          <path class="hill-near" d="M516 245 Q512 212 528 214 Q520 228 517 247 Z" />
-          <path class="hill-near" d="M517 247 Q544 222 556 238 Q536 236 517 250 Z" />
-          <path class="hill-near" d="M516 249 Q540 248 548 264 Q530 256 516 251 Z" />
+          <path class="hill-near" d="M474 418 Q479 360 468 314 L473 314 Q485 360 481 418 Z" />
+          <path class="hill-near" d="M470 315 Q444 300 428 314 Q448 312 470 318 Z" />
+          <path class="hill-near" d="M471 314 Q448 284 432 290 Q453 296 471 316 Z" />
+          <path class="hill-near" d="M472 313 Q468 280 484 282 Q476 296 473 315 Z" />
+          <path class="hill-near" d="M473 315 Q500 290 512 306 Q492 304 473 318 Z" />
         </g>
-
-        <!-- Pohon Kurma Kanan (Tengah - Terlihat di HP & Desktop) -->
         <g class="palm-sway palm-sway-delay">
-          <path class="hill-near" d="M922 340 Q918 292 928 252 L923 252 Q911 292 915 340 Z" />
-          <path class="hill-near" d="M926 253 Q952 238 968 252 Q948 250 926 256 Z" />
-          <path class="hill-near" d="M925 252 Q948 222 964 228 Q943 234 925 254 Z" />
-          <path class="hill-near" d="M924 251 Q928 218 912 220 Q920 234 923 253 Z" />
-          <path class="hill-near" d="M923 253 Q896 228 884 244 Q904 242 923 256 Z" />
+          <path class="hill-near" d="M966 418 Q961 360 972 314 L967 314 Q955 360 959 418 Z" />
+          <path class="hill-near" d="M970 315 Q996 300 1012 314 Q992 312 970 318 Z" />
+          <path class="hill-near" d="M969 314 Q992 284 1008 290 Q987 296 969 316 Z" />
+          <path class="hill-near" d="M968 313 Q972 280 956 282 Q964 296 967 315 Z" />
+          <path class="hill-near" d="M967 315 Q940 290 928 306 Q948 304 967 318 Z" />
         </g>
-
-        <!-- Pohon Samping Kiri & Kanan (Tampak di Layar Lebar) -->
         <g class="palm-sway palm-sway-delay">
-          <path class="hill-near" d="M180 342 Q186 286 172 236 L178 236 Q194 286 188 342 Z" />
-          <path class="hill-near" d="M175 237 Q145 220 128 235 Q150 234 175 240 Z" />
-          <path class="hill-near" d="M176 236 Q152 204 134 210 Q158 216 176 238 Z" />
-          <path class="hill-near" d="M177 235 Q182 200 202 204 Q188 220 178 237 Z" />
-          <path class="hill-near" d="M178 237 Q208 214 222 230 Q200 228 178 240 Z" />
+          <path class="hill-near" d="M128 422 Q134 366 120 316 L126 316 Q142 366 136 422 Z" />
+          <path class="hill-near" d="M123 317 Q93 300 76 315 Q98 314 123 320 Z" />
+          <path class="hill-near" d="M124 316 Q100 284 82 290 Q106 296 124 318 Z" />
+          <path class="hill-near" d="M125 315 Q130 280 150 284 Q136 300 126 317 Z" />
+          <path class="hill-near" d="M126 317 Q156 294 170 310 Q148 308 126 320 Z" />
         </g>
         <g class="palm-sway">
-          <path class="hill-near" d="M1260 342 Q1254 286 1268 236 L1262 236 Q1246 286 1252 342 Z" />
-          <path class="hill-near" d="M1265 237 Q1295 220 1312 235 Q1290 234 1265 240 Z" />
-          <path class="hill-near" d="M1264 236 Q1288 204 1306 210 Q1282 216 1264 238 Z" />
-          <path class="hill-near" d="M1263 235 Q1258 200 1238 204 Q1252 220 1262 237 Z" />
-          <path class="hill-near" d="M1262 237 Q1232 214 1218 230 Q1240 228 1262 240 Z" />
+          <path class="hill-near" d="M1312 422 Q1306 366 1320 316 L1314 316 Q1298 366 1304 422 Z" />
+          <path class="hill-near" d="M1317 317 Q1347 300 1364 315 Q1342 314 1317 320 Z" />
+          <path class="hill-near" d="M1316 316 Q1340 284 1358 290 Q1334 296 1316 318 Z" />
+          <path class="hill-near" d="M1315 315 Q1310 280 1290 284 Q1304 300 1314 317 Z" />
+          <path class="hill-near" d="M1314 317 Q1284 294 1270 310 Q1292 308 1314 320 Z" />
         </g>
       </svg>
     </div>
