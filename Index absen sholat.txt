@@ -601,9 +601,10 @@
 
     #loginView,
     #appView,
-    #adminView {
+    #adminView,
+    #superAdminView {
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     /* ================= HEADER DINAMIS ================= */
@@ -5781,10 +5782,18 @@
 
     /* ================= SUPER ADMIN VIEW STYLING ================= */
     #superAdminView {
+      position: relative;
+      z-index: 2;
       min-height: 100vh;
-      background: #060b17;
+      background: transparent;
       color: #f1f5f9;
       padding-bottom: 60px;
+    }
+
+    #superAdminView .card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
     }
 
     .sa-header {
@@ -5921,13 +5930,44 @@
     }
 
     .sa-school-card {
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.32);
       border-radius: 16px;
       padding: 18px 20px;
       margin-bottom: 16px;
       transition: all 0.25s ease;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .sa-cred-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      border-radius: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .sa-db-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 12.5px;
+      color: #e2e8f0;
     }
 
     .sa-school-card:hover {
@@ -9682,13 +9722,47 @@
   <div id="toast"></div>
 
   <script>
-    // ================= STORAGE ISOLATION (EDISI KLONING MANDIRI) =================
+    // ================= STORAGE ISOLATION (MULTI-SEKOLAH MANDIRI) =================
     var klonStorage = window.klonStorage || {
-      _prefix: 'kloning_',
-      getItem: function (k) { try { return klonStorage.getItem(this._prefix + k); } catch (e) { return null; } },
-      setItem: function (k, v) { try { klonStorage.setItem(this._prefix + k, v); } catch (e) { } },
-      removeItem: function (k) { try { klonStorage.removeItem(this._prefix + k); } catch (e) { } }
+      _prefix: 'siip_multi_',
+      getItem: function (k) { try { return localStorage.getItem(this._prefix + k); } catch (e) { return null; } },
+      setItem: function (k, v) { try { localStorage.setItem(this._prefix + k, v); } catch (e) { } },
+      removeItem: function (k) { try { localStorage.removeItem(this._prefix + k); } catch (e) { } }
     };
+
+    function getSekolahAktifId() {
+      if (typeof SEKOLAH_AKTIF_ID !== 'undefined' && SEKOLAH_AKTIF_ID) return SEKOLAH_AKTIF_ID;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qId = params.get('sekolah') || params.get('school') || params.get('kode') || '';
+        if (qId) return qId.trim();
+      } catch (e) { }
+      return klonStorage.getItem('sekolah_terpilih') || 'SCH_001';
+    }
+
+    var schoolStorage = {
+      _key: function (k) { return 'school_' + getSekolahAktifId() + '_' + k; },
+      getItem: function (k) { return klonStorage.getItem(this._key(k)); },
+      setItem: function (k, v) { klonStorage.setItem(this._key(k), v); },
+      removeItem: function (k) { klonStorage.removeItem(this._key(k)); }
+    };
+    window.schoolStorage = schoolStorage;
+
+    // Bersihkan sisa cache lama yang belum terisolasi per sekolah
+    (function cleanLegacyMultiCache() {
+      try {
+        if (!klonStorage.getItem('v3_isolation_migrated')) {
+          ['daftar_siswa_cache', 'info_publik_cache', 'siswa_sess', 'siswa_data', 'riwayat_hari_ini', 'admin_sess', 'admin_active_pass', 'supabase_admin_token'].forEach(function (k) {
+            klonStorage.removeItem(k);
+          });
+          var oldPref = klonStorage.getItem('sb_custom_prefix');
+          if (oldPref === 'kloning_' || oldPref === '') klonStorage.removeItem('sb_custom_prefix');
+          var oldBuck = klonStorage.getItem('sb_custom_bucket');
+          if (oldBuck === 'foto_absen' || oldBuck === 'foto_absen_kloning') klonStorage.removeItem('sb_custom_bucket');
+          klonStorage.setItem('v3_isolation_migrated', '1');
+        }
+      } catch (e) { }
+    })();
 
     // ================= OFFLINE MOCK SHIM UNTUK TESTING LOKAL =================
     if (typeof google === 'undefined' || !google.script || !google.script.run) {
@@ -9723,39 +9797,16 @@
               setTimeout(function () {
                 if (self._ok) self._ok({
                   success: true,
-                  data: [
-                    { nis: '2024001', nama: 'Muhammad Farhan', kelas: 'X RPL' },
-                    { nis: '2024002', nama: 'Aisyah Putri', kelas: 'X RPL' },
-                    { nis: '2024003', nama: 'Ahmad Zaki', kelas: 'XI TKJ' },
-                    { nis: '2024004', nama: 'Siti Fatimah', kelas: 'XI TKJ' }
-                  ]
+                  data: []
                 });
               }, 60);
             },
             loginSiswa: function (nis, pass) {
               var self = this;
               setTimeout(function () {
-                var isP = (nis === '2024002' || nis === '2024004');
-                var defP = isP ? '123456' : '12345';
-                var isDef = (pass === defP || pass === '12345' || pass === '123456');
                 if (self._ok) self._ok({
-                  success: true,
-                  siswa: { nis: nis, nama: isP ? 'Aisyah Putri' : 'Muhammad Farhan', kelas: 'X', jurusan: 'RPL', jk: isP ? 'P' : 'L', isPerempuan: isP, passwordDefault: isDef },
-                  namaSekolah: 'SMKN 1 Magelang', logoSekolah: '',
-                  judulAplikasi: 'Presensi Sholat & Ibadah', temaWarna: '#0d9488',
-                  ukuranLogo: '46', ukuranJudul: '19', posisiHeader: 'center', tataLetakHeader: 'stacked',
-                  sholatSaatIni: 'Dhuha',
-                  jendelaSholat: {
-                    Subuh: { mulai: '04:00', selesai: '05:45' },
-                    Dhuha: { mulai: '07:00', selesai: '11:00' },
-                    Dzuhur: { mulai: '11:45', selesai: '15:00' },
-                    Ashar: { mulai: '15:00', selesai: '17:45' },
-                    Maghrib: { mulai: '17:45', selesai: '19:00' },
-                    Isya: { mulai: '19:00', selesai: '23:59' }
-                  },
-                  riwayatHariIni: {
-                    Subuh: { status: 'Hadir', jam: '04:32:00', keterangan: 'Jarak 12 m', fotoUrl: '' }
-                  }
+                  success: false,
+                  message: 'Belum ada data siswa di sekolah ini. Silakan login Admin untuk menambahkan siswa.'
                 });
               }, 100);
             },
@@ -9805,14 +9856,11 @@
               setTimeout(function () {
                 if (self._ok) self._ok({
                   success: true,
-                  message: 'Sinkronisasi berhasil: 2 siswa terverifikasi (2 memiliki No HP).',
-                  totalSiswa: 2,
-                  totalBerHp: 2,
+                  message: 'Sinkronisasi berhasil: 0 siswa terdaftar.',
+                  totalSiswa: 0,
+                  totalBerHp: 0,
                   diperbaruiCount: 0,
-                  dataSiswa: [
-                    { siswaId: 'SIS001', nis: '2024001', nama: 'Muhammad Farhan', kelas: 'X', jurusan: 'RPL', jk: 'L', status: 'Aktif', hasPassword: true, noHp: '081234567890', hp: '081234567890' },
-                    { siswaId: 'SIS002', nis: '2024002', nama: 'Aisyah Putri', kelas: 'X', jurusan: 'RPL', jk: 'P', status: 'Aktif', hasPassword: true, noHp: '081234567891', hp: '081234567891' }
-                  ],
+                  dataSiswa: [],
                   pengaturan: PENGATURAN || {}
                 });
               }, 100);
@@ -9823,19 +9871,16 @@
                 if (self._ok) self._ok({
                   success: true, tanggal: tgl,
                   sholatList: ['Subuh', 'Dhuha', 'Dzuhur', 'Ashar', 'Maghrib', 'Isya'],
-                  daftarKelas: ['X RPL', 'XI TKJ'],
-                  siswaList: [
-                    { nis: '2024001', nama: 'Muhammad Farhan', kelas: 'X RPL', jk: 'L', sholat: { Subuh: { status: 'Hadir', jam: '04:30' }, Dhuha: { status: 'Hadir', jam: '07:15' }, Dzuhur: { status: 'Belum' }, Ashar: { status: 'Belum' }, Maghrib: { status: 'Belum' }, Isya: { status: 'Belum' } } },
-                    { nis: '2024002', nama: 'Aisyah Putri', kelas: 'X RPL', jk: 'P', sholat: { Subuh: { status: 'Hadir', jam: '04:35' }, Dhuha: { status: 'Halangan', jam: '07:10' }, Dzuhur: { status: 'Belum' }, Ashar: { status: 'Belum' }, Maghrib: { status: 'Belum' }, Isya: { status: 'Belum' } } }
-                  ],
-                  ringkasan: { Hadir: 3, Terlambat: 0, Halangan: 1, Belum: 8 },
+                  daftarKelas: [],
+                  siswaList: [],
+                  ringkasan: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 0 },
                   perSholat: {
-                    Subuh: { Hadir: 2, Terlambat: 0, Halangan: 0, Belum: 0 },
-                    Dhuha: { Hadir: 1, Terlambat: 0, Halangan: 1, Belum: 0 },
-                    Dzuhur: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 2 },
-                    Ashar: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 2 },
-                    Maghrib: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 2 },
-                    Isya: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 2 }
+                    Subuh: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 0 },
+                    Dhuha: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 0 },
+                    Dzuhur: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 0 },
+                    Ashar: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 0 },
+                    Maghrib: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 0 },
+                    Isya: { Hadir: 0, Terlambat: 0, Halangan: 0, Belum: 0 }
                   }
                 });
               }, 60);
@@ -9845,10 +9890,7 @@
               setTimeout(function () {
                 if (self._ok) self._ok({
                   success: true,
-                  data: [
-                    { siswaId: 'SIS001', nis: '2024001', nama: 'Muhammad Farhan', kelas: 'X', jurusan: 'RPL', jk: 'L', status: 'Aktif', hasPassword: true, noHp: '081234567890' },
-                    { siswaId: 'SIS002', nis: '2024002', nama: 'Aisyah Putri', kelas: 'X', jurusan: 'RPL', jk: 'P', status: 'Aktif', hasPassword: true, noHp: '081234567891' }
-                  ]
+                  data: []
                 });
               }, 60);
             },
@@ -9888,18 +9930,13 @@
             resetPasswordGlobal: function (tok, p) {
               var self = this;
               setTimeout(function () {
-                var count = 2;
-                var hasil = [
-                  { nis: '2024001', nama: 'Muhammad Farhan', kelas: 'X RPL', jk: 'L', passwordBaru: p.mode === 'nis' ? '2024001' : (p.passL || '12345') },
-                  { nis: '2024002', nama: 'Aisyah Putri', kelas: 'X RPL', jk: 'P', passwordBaru: p.mode === 'nis' ? '2024002' : (p.passP || '123456') }
-                ];
                 if (self._ok) self._ok({
                   success: true,
-                  total: count,
+                  total: 0,
                   scopeKelas: p.scopeKelas || '',
                   mode: p.mode,
-                  message: 'Berhasil mereset password untuk ' + count + ' siswa (Simulasi Offline).',
-                  hasil: hasil
+                  message: 'Belum ada data siswa di sekolah ini.',
+                  hasil: []
                 });
               }, 120);
             },
@@ -9912,8 +9949,7 @@
             resetPasswordSiswa: function (tok, siswaId, pass) {
               var self = this;
               setTimeout(function () {
-                var finalPass = pass || (siswaId === 'SIS002' ? '123456' : '12345');
-                if (self._ok) self._ok({ success: true, message: 'Password berhasil direset.', passwordBaru: finalPass, nis: '2024001', nama: 'Muhammad Farhan' });
+                if (self._ok) self._ok({ success: false, message: 'Data siswa tidak ditemukan.' });
               }, 100);
             },
             resetSemuaPasswordDefaultGender: function (tok) {
@@ -9921,10 +9957,10 @@
               setTimeout(function () {
                 if (self._ok) self._ok({
                   success: true,
-                  total: 4,
-                  totalL: 2,
-                  totalP: 2,
-                  message: 'Berhasil mereset semua password siswa ke default gender (L: 12345, P: 123456) (Simulasi Offline).'
+                  total: 0,
+                  totalL: 0,
+                  totalP: 0,
+                  message: 'Belum ada data siswa di sekolah ini.'
                 });
               }, 120);
             }
@@ -9946,7 +9982,7 @@
     };
     var WINDOWS = (function () {
       try {
-        var saved = klonStorage.getItem('jendela_sholat');
+        var saved = schoolStorage.getItem('jendela_sholat');
         if (saved) return Object.assign({}, DEFAULT_WINDOWS, JSON.parse(saved));
       } catch (e) { }
       return Object.assign({}, DEFAULT_WINDOWS);
@@ -9976,7 +10012,7 @@
         }
       });
       try {
-        klonStorage.setItem('jendela_sholat', JSON.stringify(WINDOWS));
+        schoolStorage.setItem('jendela_sholat', JSON.stringify(WINDOWS));
       } catch (e) { }
       if (SISWA && typeof renderGrid === 'function' && !$('tabAbsen').classList.contains('hidden')) {
         renderGrid();
@@ -9989,12 +10025,13 @@
     function toast(msg, type) { var t = $('toast'); t.textContent = msg; t.className = 'show ' + (type || ''); setTimeout(function () { t.className = t.className.replace('show', ''); }, 3400); }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-    // ================= NATIVE SUPABASE BACKEND ADAPTER (KLONING MANDIRI) =================
+    // ================= NATIVE SUPABASE BACKEND ADAPTER (MULTI-SEKOLAH TERISOLASI) =================
     var CFG = (window.APP_CONFIG || {});
     var DEFAULT_SUPABASE_URL = 'https://pkjnbuzfknbcakmtfkif.supabase.co';
     var DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBram5idXpma25iY2FrbXRma2lmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExODI5OTAsImV4cCI6MjEwNjc1ODk5MH0.xdDDnoYJ05_Uq0m5IVz1H1rc-Fpon5ERXjUqrKfpmpY';
-    var DEFAULT_SUPABASE_STORAGE_BUCKET = 'foto_absen';
-    var DEFAULT_TABLE_PREFIX = 'kloning_';
+    var DEFAULT_SUPABASE_STORAGE_BUCKET = 'foto_absen_multi';
+    var DEFAULT_TABLE_PREFIX = 'multi_';
+    var MULTI_CLOUD_STATUS = 'checking'; // 'checking' | 'cloud' | 'local_isolated'
 
     function isSbPlaceholder(v) {
       if (!v || typeof v !== 'string') return true;
@@ -10004,18 +10041,31 @@
     var SUPABASE_URL = (klonStorage.getItem('sb_custom_url') || (!isSbPlaceholder(CFG.SUPABASE_URL) ? CFG.SUPABASE_URL : DEFAULT_SUPABASE_URL)).trim();
     var SUPABASE_ANON_KEY = (klonStorage.getItem('sb_custom_key') || (!isSbPlaceholder(CFG.SUPABASE_ANON_KEY) ? CFG.SUPABASE_ANON_KEY : DEFAULT_SUPABASE_ANON_KEY)).trim();
     var TABLE_PREFIX = (klonStorage.getItem('sb_custom_prefix') !== null ? klonStorage.getItem('sb_custom_prefix') : (CFG.TABLE_PREFIX !== undefined ? CFG.TABLE_PREFIX : DEFAULT_TABLE_PREFIX)).trim();
-
-    // Auto-heal bucket jika sebelumnya tersimpan 'foto_absen_kloning' pada database yang hanya memiliki 'foto_absen'
-    if (klonStorage.getItem('sb_custom_bucket') === 'foto_absen_kloning' && !TABLE_PREFIX) {
-      try { klonStorage.removeItem('sb_custom_bucket'); } catch (e) { }
-    }
+    if (!TABLE_PREFIX || TABLE_PREFIX === 'kloning_') TABLE_PREFIX = 'multi_';
     var SUPABASE_STORAGE_BUCKET = (klonStorage.getItem('sb_custom_bucket') || CFG.SUPABASE_STORAGE_BUCKET || DEFAULT_SUPABASE_STORAGE_BUCKET).trim();
+    if (SUPABASE_STORAGE_BUCKET === 'foto_absen' || SUPABASE_STORAGE_BUCKET === 'foto_absen_kloning') {
+      SUPABASE_STORAGE_BUCKET = 'foto_absen_multi';
+    }
 
-    function applyTablePrefix(path) {
+    function getActiveSbConfig() {
+      var sid = getSekolahAktifId();
+      var sObj = (typeof findSekolahById === 'function') ? findSekolahById(sid) : null;
+      var hasCustomSchoolSb = sObj && sObj.sb_url && sObj.sb_key;
+      return {
+        sekolahId: sid,
+        url: (hasCustomSchoolSb ? sObj.sb_url : SUPABASE_URL).trim(),
+        key: (hasCustomSchoolSb ? sObj.sb_key : SUPABASE_ANON_KEY).trim(),
+        prefix: hasCustomSchoolSb ? (sObj.sb_prefix || '') : TABLE_PREFIX,
+        bucket: (hasCustomSchoolSb ? (sObj.sb_bucket || 'foto_absen') : SUPABASE_STORAGE_BUCKET).trim(),
+        scopedBySchoolId: !hasCustomSchoolSb
+      };
+    }
+
+    function applyTablePrefix(path, customPrefix) {
       if (!path || path.startsWith('http')) return path;
-      var prefix = TABLE_PREFIX || '';
+      var prefix = customPrefix !== undefined ? customPrefix : (TABLE_PREFIX || '');
       if (!prefix) return path;
-      var knownTables = ['siswa', 'absen_sholat', 'pengaturan', 'log_notif_wa', 'ramadhan_kegiatan', 'ramadhan_siswa'];
+      var knownTables = ['sekolah', 'siswa', 'absen_sholat', 'pengaturan', 'log_notif_wa', 'ramadhan_kegiatan', 'ramadhan_siswa'];
       for (var i = 0; i < knownTables.length; i++) {
         var t = knownTables[i];
         if (path === t || path.startsWith(t + '?') || path.startsWith(t + '/')) {
@@ -10023,6 +10073,175 @@
         }
       }
       return path;
+    }
+
+    // ================= ISOLATED LOCAL MULTI-SCHOOL DATABASE =================
+    var LocalMultiSchoolDB = {
+      _key: function (sid, table) { return 'db_' + sid + '_' + table; },
+      _getDefaultPengaturan: function (sid) {
+        var sObj = (typeof findSekolahById === 'function') ? findSekolahById(sid) : null;
+        return [
+          { parameter: 'nama_sekolah', nilai: (sObj && sObj.nama) || 'Sistem Informasi Ibadah Pelajar' },
+          { parameter: 'judul_aplikasi', nilai: 'S I I P' },
+          { parameter: 'admin_user', nilai: (sObj && sObj.admin_user) || 'admin' },
+          { parameter: 'admin_pass', nilai: (sObj && sObj.admin_pass) || '123' },
+          { parameter: 'radius_meter', nilai: String((sObj && sObj.radius_meter) || 150) },
+          { parameter: 'lat_sekolah', nilai: String((sObj && sObj.titik_lat) || '-7.4725') },
+          { parameter: 'lng_sekolah', nilai: String((sObj && sObj.titik_lng) || '110.2198') },
+          { parameter: 'wajib_dalam_radius', nilai: (sObj && sObj.wajib_radius) || 'TIDAK' },
+          { parameter: 'logo_sekolah', nilai: (sObj && sObj.logo) || '' },
+          { parameter: 'subuh_mulai', nilai: '04:00' }, { parameter: 'subuh_selesai', nilai: '05:45' },
+          { parameter: 'dhuha_mulai', nilai: '07:00' }, { parameter: 'dhuha_selesai', nilai: '11:00' },
+          { parameter: 'dzuhur_mulai', nilai: '11:45' }, { parameter: 'dzuhur_selesai', nilai: '15:00' },
+          { parameter: 'ashar_mulai', nilai: '15:00' }, { parameter: 'ashar_selesai', nilai: '17:45' },
+          { parameter: 'maghrib_mulai', nilai: '17:45' }, { parameter: 'maghrib_selesai', nilai: '19:00' },
+          { parameter: 'isya_mulai', nilai: '19:00' }, { parameter: 'isya_selesai', nilai: '23:59' }
+        ];
+      },
+      readTable: function (sid, table) {
+        try {
+          var raw = klonStorage.getItem(this._key(sid, table));
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) { }
+        if (table === 'pengaturan') return this._getDefaultPengaturan(sid);
+        return [];
+      },
+      writeTable: function (sid, table, rows) {
+        try {
+          klonStorage.setItem(this._key(sid, table), JSON.stringify(rows || []));
+        } catch (e) { }
+      },
+      getSchoolStats: function (sid) {
+        var s = this.readTable(sid, 'siswa');
+        var a = this.readTable(sid, 'absen_sholat');
+        return { totalSiswa: s.length, totalAbsen: a.length };
+      },
+      clearSchoolData: function (sid) {
+        ['siswa', 'absen_sholat', 'pengaturan', 'ramadhan_kegiatan', 'ramadhan_siswa', 'log_notif_wa'].forEach(function (t) {
+          klonStorage.removeItem('db_' + sid + '_' + t);
+        });
+      }
+    };
+
+    function _matchCondition(row, field, expr) {
+      var val = row[field] == null ? '' : String(row[field]);
+      if (expr.indexOf('eq.') === 0) return val === expr.slice(3);
+      if (expr.indexOf('ilike.') === 0) {
+        var pat = expr.slice(6).replace(/%/g, '').toLowerCase();
+        return val.toLowerCase() === pat || val.toLowerCase().indexOf(pat) !== -1;
+      }
+      if (expr.indexOf('gte.') === 0) return val >= expr.slice(4);
+      if (expr.indexOf('lte.') === 0) return val <= expr.slice(4);
+      return true;
+    }
+
+    function _filterLocalRows(rows, qs) {
+      if (!qs) return rows.slice();
+      var params = qs.split('&');
+      var limit = null, offset = 0, orderSpec = null;
+      var filtered = rows.slice();
+      params.forEach(function (part) {
+        var eqIdx = part.indexOf('=');
+        if (eqIdx === -1) return;
+        var k = decodeURIComponent(part.slice(0, eqIdx));
+        var v = decodeURIComponent(part.slice(eqIdx + 1));
+        if (k === 'select' || k === 'on_conflict' || k === 'sekolah_id') return;
+        if (k === 'limit') { limit = parseInt(v, 10); return; }
+        if (k === 'offset') { offset = parseInt(v, 10) || 0; return; }
+        if (k === 'order') { orderSpec = v; return; }
+        if (k === 'or' && v.charAt(0) === '(' && v.charAt(v.length - 1) === ')') {
+          var subConds = v.slice(1, -1).split(',');
+          filtered = filtered.filter(function (row) {
+            return subConds.some(function (sc) {
+              var dot1 = sc.indexOf('.');
+              if (dot1 === -1) return false;
+              return _matchCondition(row, sc.slice(0, dot1), sc.slice(dot1 + 1));
+            });
+          });
+          return;
+        }
+        filtered = filtered.filter(function (row) {
+          return _matchCondition(row, k, v);
+        });
+      });
+      if (orderSpec) {
+        var orders = orderSpec.split(',').map(function (o) {
+          var seg = o.split('.');
+          return { col: seg[0], desc: seg[1] === 'desc' };
+        });
+        filtered.sort(function (a, b) {
+          for (var i = 0; i < orders.length; i++) {
+            var c = orders[i].col;
+            var va = a[c] == null ? '' : String(a[c]);
+            var vb = b[c] == null ? '' : String(b[c]);
+            if (va < vb) return orders[i].desc ? 1 : -1;
+            if (va > vb) return orders[i].desc ? -1 : 1;
+          }
+          return 0;
+        });
+      }
+      if (offset > 0) filtered = filtered.slice(offset);
+      if (limit !== null && !isNaN(limit)) filtered = filtered.slice(0, limit);
+      return filtered;
+    }
+
+    function localTableFetch(baseTable, qs, opts, sid) {
+      sid = sid || getSekolahAktifId();
+      opts = opts || {};
+      var method = String(opts.method || 'GET').toUpperCase();
+      var rows = LocalMultiSchoolDB.readTable(sid, baseTable);
+      var result = [];
+
+      if (method === 'GET') {
+        result = _filterLocalRows(rows, qs);
+      } else if (method === 'POST') {
+        var bodyData = opts.body ? JSON.parse(opts.body) : [];
+        var items = Array.isArray(bodyData) ? bodyData : [bodyData];
+        var isUpsert = opts.headers && String(opts.headers['Prefer'] || '').indexOf('merge-duplicates') !== -1;
+        items.forEach(function (item) {
+          var rec = Object.assign({ sekolah_id: sid }, item);
+          var matchIdx = -1;
+          if (isUpsert) {
+            if (baseTable === 'pengaturan') matchIdx = rows.findIndex(function (r) { return r.parameter === rec.parameter; });
+            else if (baseTable === 'siswa') matchIdx = rows.findIndex(function (r) { return r.nis === rec.nis; });
+            else if (baseTable === 'absen_sholat') matchIdx = rows.findIndex(function (r) { return (r.absen_id && r.absen_id === rec.absen_id) || (r.nis === rec.nis && r.tanggal === rec.tanggal && r.sholat === rec.sholat); });
+            else if (baseTable === 'ramadhan_kegiatan') matchIdx = rows.findIndex(function (r) { return String(r.hari_ke) === String(rec.hari_ke); });
+            else if (baseTable === 'ramadhan_siswa') matchIdx = rows.findIndex(function (r) { return r.nis === rec.nis && String(r.hari_ke) === String(rec.hari_ke); });
+          }
+          if (matchIdx > -1) {
+            rows[matchIdx] = Object.assign({}, rows[matchIdx], rec);
+          } else {
+            if (baseTable === 'ramadhan_siswa' && !rec.id) rec.id = 'MRMD_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+            rows.push(rec);
+          }
+          result.push(rec);
+        });
+        LocalMultiSchoolDB.writeTable(sid, baseTable, rows);
+      } else if (method === 'PATCH') {
+        var patchObj = opts.body ? JSON.parse(opts.body) : {};
+        var matched = _filterLocalRows(rows, qs);
+        matched.forEach(function (m) {
+          Object.assign(m, patchObj);
+        });
+        LocalMultiSchoolDB.writeTable(sid, baseTable, rows);
+        result = matched;
+      } else if (method === 'DELETE') {
+        var toDel = _filterLocalRows(rows, qs);
+        var delSet = new Set(toDel);
+        rows = rows.filter(function (r) { return !delSet.has(r); });
+        LocalMultiSchoolDB.writeTable(sid, baseTable, rows);
+        result = toDel;
+      }
+
+      return {
+        ok: true,
+        status: 200,
+        json: async function () { return result; },
+        text: async function () { return JSON.stringify(result); }
+      };
     }
 
     // Pure JS SHA-256 for universal, fast, synchronous hashing in any browser
@@ -10076,43 +10295,87 @@
       return result;
     }
 
-    function getSbHeaders(extra) {
+    function getSbHeaders(extra, customKey) {
+      var k = customKey || getActiveSbConfig().key;
       var h = {
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'apikey': k,
+        'Authorization': 'Bearer ' + k,
         'Content-Type': 'application/json'
       };
-      if (extra) { for (var k in extra) h[k] = extra[k]; }
+      if (extra) { for (var key in extra) h[key] = extra[key]; }
       return h;
     }
 
     async function sbFetch(path, opts) {
       opts = opts || {};
-      var resolvedPath = applyTablePrefix(path);
-      var url = resolvedPath.startsWith('http') ? resolvedPath : (SUPABASE_URL + '/rest/v1/' + resolvedPath);
-      opts.headers = getSbHeaders(opts.headers);
-      var res = await fetch(url, opts);
+      var sbCfg = getActiveSbConfig();
+      var sid = sbCfg.sekolahId;
+      var qIdx = path.indexOf('?');
+      var baseTable = qIdx === -1 ? path : path.slice(0, qIdx);
+      var qs = qIdx === -1 ? '' : path.slice(qIdx + 1);
+      var method = String(opts.method || 'GET').toUpperCase();
+      var schoolScopedTables = ['siswa', 'absen_sholat', 'pengaturan', 'log_notif_wa', 'ramadhan_kegiatan', 'ramadhan_siswa'];
+      var needsSchoolScope = sbCfg.scopedBySchoolId && schoolScopedTables.indexOf(baseTable) !== -1;
+
+      // Jika sudah terdeteksi tabel multi_ belum ada di Supabase, gunakan DB Lokal terisolasi per sekolah
+      if (MULTI_CLOUD_STATUS === 'local_isolated' && sbCfg.scopedBySchoolId && baseTable !== 'sekolah') {
+        return localTableFetch(baseTable, qs, opts, sid);
+      }
+
+      var finalPath = path;
+      var finalOpts = Object.assign({}, opts);
+      finalOpts.headers = getSbHeaders(opts.headers, sbCfg.key);
+
+      if (needsSchoolScope) {
+        if (method === 'GET' || method === 'PATCH' || method === 'DELETE') {
+          if (finalPath.indexOf('sekolah_id=') === -1) {
+            finalPath += (finalPath.indexOf('?') === -1 ? '?' : '&') + 'sekolah_id=eq.' + encodeURIComponent(sid);
+          }
+        } else if (method === 'POST' && finalOpts.body) {
+          try {
+            var parsedBody = JSON.parse(finalOpts.body);
+            if (Array.isArray(parsedBody)) {
+              parsedBody = parsedBody.map(function (row) { return Object.assign({}, row, { sekolah_id: sid }); });
+            } else if (parsedBody && typeof parsedBody === 'object') {
+              parsedBody = Object.assign({}, parsedBody, { sekolah_id: sid });
+            }
+            finalOpts.body = JSON.stringify(parsedBody);
+          } catch (e) { }
+          var preferStr = String((finalOpts.headers && finalOpts.headers['Prefer']) || '');
+          if (preferStr.indexOf('merge-duplicates') !== -1 && finalPath.indexOf('on_conflict=') === -1) {
+            var conflictCols = '';
+            if (baseTable === 'pengaturan') conflictCols = 'sekolah_id,parameter';
+            else if (baseTable === 'siswa') conflictCols = 'sekolah_id,nis';
+            else if (baseTable === 'ramadhan_siswa') conflictCols = 'sekolah_id,nis,hari_ke';
+            if (conflictCols) {
+              finalPath += (finalPath.indexOf('?') === -1 ? '?' : '&') + 'on_conflict=' + conflictCols;
+            }
+          }
+        }
+      }
+
+      var resolvedPath = applyTablePrefix(finalPath, sbCfg.prefix);
+      var url = resolvedPath.startsWith('http') ? resolvedPath : (sbCfg.url + '/rest/v1/' + resolvedPath);
+      var res = await fetch(url, finalOpts);
       if (!res.ok) {
         var errBody;
         try { errBody = await res.json(); } catch (e) { errBody = { message: res.statusText }; }
         var errMsg = (errBody && (errBody.message || errBody.error)) || ('HTTP Error ' + res.status);
         var isTableNotFound = res.status === 404 && (errMsg.indexOf('Could not find the table') !== -1 || (errBody && errBody.code === 'PGRST205'));
 
-        // Auto-fallback cerdas: Jika tabel kloning ber-prefix belum dibuat di Supabase, coba fallback ke tabel utama tanpa prefix
-        if (isTableNotFound && resolvedPath !== path) {
-          console.warn('[Supabase Fallback] Tabel kloning "' + (resolvedPath.split('?')[0]) + '" belum ada di database. Fallback ke tabel dasar "' + (path.split('?')[0]) + '"...');
-          var fallbackUrl = path.startsWith('http') ? path : (SUPABASE_URL + '/rest/v1/' + path);
-          var resFallback = await fetch(fallbackUrl, opts);
-          if (resFallback.ok) {
-            return resFallback;
-          }
+        // JANGAN PERNAH fallback ke tabel kloningan sebelumnya!
+        // Jika tabel multi_ belum dijalankan di Supabase, isolasi otomatis di penyimpanan per-sekolah lokal
+        if (isTableNotFound && sbCfg.scopedBySchoolId && baseTable !== 'sekolah') {
+          MULTI_CLOUD_STATUS = 'local_isolated';
+          return localTableFetch(baseTable, qs, opts, sid);
         }
 
         if (isTableNotFound) {
-          errMsg = 'Tabel database kloning ("' + (resolvedPath.split('?')[0]) + '") belum dibuat di Supabase.\nSilakan jalankan file SQL "setup_database_kloning_terpisah.sql" di SQL Editor Supabase agar database terpisah aktif sempurna.';
+          errMsg = 'Tabel database multi-sekolah ("' + (resolvedPath.split('?')[0]) + '") belum dibuat di Supabase.\nSilakan jalankan file SQL "setup_database_multi_sekolah.sql" di SQL Editor Supabase.';
         }
         throw new Error(errMsg);
       }
+      if (sbCfg.scopedBySchoolId && baseTable !== 'sekolah') MULTI_CLOUD_STATUS = 'cloud';
       return res;
     }
 
@@ -10201,43 +10464,31 @@
       var mime = match[1], b64 = match[2];
       var blob = base64ToBlobLocal(b64, mime);
 
-      // List candidate bucket: bucket aktif saat ini, fallback ke 'foto_absen' atau 'foto_absen_kloning'
-      var candidateBuckets = [SUPABASE_STORAGE_BUCKET];
-      if (SUPABASE_STORAGE_BUCKET !== 'foto_absen') candidateBuckets.push('foto_absen');
-      if (SUPABASE_STORAGE_BUCKET !== 'foto_absen_kloning') candidateBuckets.push('foto_absen_kloning');
-      var tried = [];
-      var lastErr = '';
+      var sbCfg = getActiveSbConfig();
+      var sid = sbCfg.sekolahId;
+      var curBucket = sbCfg.bucket || 'foto_absen_multi';
+      var objectPath = sid + '/' + fileName;
+      var uploadUrl = sbCfg.url + '/storage/v1/object/' + curBucket + '/' + objectPath;
 
-      for (var bIdx = 0; bIdx < candidateBuckets.length; bIdx++) {
-        var curBucket = (candidateBuckets[bIdx] || '').trim();
-        if (!curBucket || tried.indexOf(curBucket) !== -1) continue;
-        tried.push(curBucket);
-
-        var uploadUrl = SUPABASE_URL + '/storage/v1/object/' + curBucket + '/' + fileName;
-        try {
-          var res = await fetch(uploadUrl, {
-            method: 'POST',
-            headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': mime },
-            body: blob
-          });
-          if (res.ok) {
-            if (SUPABASE_STORAGE_BUCKET !== curBucket) {
-              console.log('Storage bucket dialihkan otomatis ke:', curBucket);
-              SUPABASE_STORAGE_BUCKET = curBucket;
-              try { klonStorage.setItem('sb_custom_bucket', curBucket); } catch (e) { }
-            }
-            return SUPABASE_URL + '/storage/v1/object/public/' + curBucket + '/' + fileName;
-          }
-          var err = await res.text();
-          lastErr = err;
-          if (res.status !== 404 && err.indexOf('NoSuchBucket') === -1 && err.indexOf('Bucket not found') === -1) {
-            break;
-          }
-        } catch (fetchErr) {
-          lastErr = fetchErr.message;
+      try {
+        var res = await fetch(uploadUrl, {
+          method: 'POST',
+          headers: { 'apikey': sbCfg.key, 'Authorization': 'Bearer ' + sbCfg.key, 'Content-Type': mime },
+          body: blob
+        });
+        if (res.ok) {
+          return sbCfg.url + '/storage/v1/object/public/' + curBucket + '/' + objectPath;
         }
+        var err = await res.text();
+        if (MULTI_CLOUD_STATUS === 'local_isolated' || res.status === 404 || err.indexOf('NoSuchBucket') !== -1 || err.indexOf('Bucket not found') !== -1) {
+          // Jangan pernah fallback ke bucket kloningan lama! Gunakan data terkompresi lokal per sekolah jika bucket multi belum dibuat
+          return base64Url;
+        }
+        throw new Error(err);
+      } catch (fetchErr) {
+        if (MULTI_CLOUD_STATUS === 'local_isolated') return base64Url;
+        throw new Error('Gagal mengunggah foto: ' + fetchErr.message);
       }
-      throw new Error('Gagal mengunggah foto: ' + lastErr);
     }
 
     var SB_PENGATURAN_CACHE = null;
@@ -10245,22 +10496,35 @@
 
     async function getSbPengaturanMap(forceFresh) {
       if (!forceFresh && SB_PENGATURAN_CACHE && (Date.now() - SB_PENGATURAN_TS < 60000)) return SB_PENGATURAN_CACHE;
+      var sid = getSekolahAktifId();
+      var sObj = (typeof findSekolahById === 'function') ? findSekolahById(sid) : null;
+      var baseDefaults = {
+        nama_sekolah: (sObj && sObj.nama) || 'Sistem Informasi Ibadah Pelajar',
+        judul_aplikasi: 'S I I P',
+        admin_user: (sObj && sObj.admin_user) || 'admin',
+        admin_pass: (sObj && sObj.admin_pass) || '123',
+        radius_meter: String((sObj && sObj.radius_meter) || 150),
+        lat_sekolah: String((sObj && sObj.titik_lat) || '-7.4725'),
+        lng_sekolah: String((sObj && sObj.titik_lng) || '110.2198'),
+        wajib_dalam_radius: (sObj && sObj.wajib_radius) || 'TIDAK',
+        logo_sekolah: (sObj && sObj.logo) || ''
+      };
       try {
         var res = await sbFetch('pengaturan?select=parameter,nilai');
         var rows = await res.json();
-        var map = {};
+        var map = Object.assign({}, baseDefaults);
         if (Array.isArray(rows)) {
           rows.forEach(function (r) { map[r.parameter] = r.nilai; });
         }
         SB_PENGATURAN_CACHE = map;
         SB_PENGATURAN_TS = Date.now();
         if (map.admin_pass) {
-          try { klonStorage.setItem('admin_active_pass', String(map.admin_pass).trim()); } catch (e) { }
+          try { schoolStorage.setItem('admin_active_pass', String(map.admin_pass).trim()); } catch (e) { }
         }
         return map;
       } catch (e) {
-        console.warn('Gagal membaca pengaturan dari Supabase, gunakan default/cache:', e);
-        return SB_PENGATURAN_CACHE || {};
+        console.warn('Gagal membaca pengaturan, gunakan default sekolah:', e);
+        return SB_PENGATURAN_CACHE || baseDefaults;
       }
     }
 
@@ -10313,7 +10577,7 @@
           sholatSaatIni: sholatNow,
           daftarSholatAktif: aktifList,
           wajibDalamRadius: pengMap.wajib_dalam_radius || 'TIDAK',
-          adminPass: pengMap.admin_pass || klonStorage.getItem('admin_active_pass') || '123',
+          adminPass: pengMap.admin_pass || schoolStorage.getItem('admin_active_pass') || '123',
           suaraMaskot: pengMap.suara_maskot || 'ipin',
           statusSuaraMaskot: pengMap.status_suara_maskot || 'aktif',
           autoPlaySuara: pengMap.auto_play_suara || 'ya',
@@ -10481,7 +10745,7 @@
         }
 
         var newRecord = {
-          absen_id: 'ABS' + Date.now(),
+          absen_id: getSekolahAktifId() + '_ABS_' + Date.now(),
           nis: nis,
           nama: student.nama,
           kelas: student.kelas,
@@ -10561,7 +10825,7 @@
 
         var insertRecords = sisaSholat.map(function (s, idx) {
           return {
-            absen_id: 'ABS' + Date.now() + '_' + idx,
+            absen_id: getSekolahAktifId() + '_ABS_' + Date.now() + '_' + idx,
             nis: nis,
             nama: student.nama,
             kelas: student.kelas,
@@ -10599,13 +10863,15 @@
       adminLogin: async function (user, pass) {
         var pengMap = {};
         try {
-          // Selalu ambil pengaturan fresh dari Supabase agar sinkron langsung dengan password baru
+          // Selalu ambil pengaturan fresh agar sinkron langsung dengan sekolah aktif & password baru
           pengMap = await getSbPengaturanMap(true);
         } catch (e) {
           console.warn('Gagal membaca pengaturan dari Supabase, gunakan default:', e);
         }
-        var u = String((pengMap && pengMap.admin_user) || 'admin').trim();
-        var p = String((pengMap && pengMap.admin_pass) || klonStorage.getItem('admin_active_pass') || '123').trim();
+        var sid = getSekolahAktifId();
+        var sObj = (typeof findSekolahById === 'function') ? findSekolahById(sid) : null;
+        var u = String((pengMap && pengMap.admin_user) || (sObj && sObj.admin_user) || 'admin').trim();
+        var p = String((pengMap && pengMap.admin_pass) || (sObj && sObj.admin_pass) || schoolStorage.getItem('admin_active_pass') || '123').trim();
 
         var userIn = String(user || '').trim().toLowerCase();
         var passIn = String(pass || '').trim();
@@ -10614,15 +10880,16 @@
         if (userIn !== u.toLowerCase() || passIn !== p) {
           return { success: false, message: 'Username atau password admin salah.' };
         }
-        try { klonStorage.setItem('admin_active_pass', p); } catch (e) { }
-        var token = 'admTok_' + Date.now() + '_' + Math.random().toString(36).substring(2);
-        try { klonStorage.setItem('supabase_admin_token', token); } catch (e) { }
+        try { schoolStorage.setItem('admin_active_pass', p); } catch (e) { }
+        var token = 'admTok_' + sid + '_' + Date.now() + '_' + Math.random().toString(36).substring(2);
+        try { schoolStorage.setItem('supabase_admin_token', token); } catch (e) { }
 
         return {
           success: true,
           token: token,
-          namaSekolah: (pengMap && pengMap.nama_sekolah) || 'Sistem Informasi Ibadah Pelajar',
-          logoSekolah: (pengMap && pengMap.logo_sekolah) || ''
+          sekolahId: sid,
+          namaSekolah: (pengMap && pengMap.nama_sekolah) || (sObj && sObj.nama) || 'Sistem Informasi Ibadah Pelajar',
+          logoSekolah: (pengMap && pengMap.logo_sekolah) || (sObj && sObj.logo) || ''
         };
       },
 
@@ -10649,7 +10916,7 @@
         }
         if (payload.admin_pass && String(payload.admin_pass).trim()) {
           map['admin_pass'] = String(payload.admin_pass).trim();
-          try { klonStorage.setItem('admin_active_pass', map['admin_pass']); } catch (e) { }
+          try { schoolStorage.setItem('admin_active_pass', map['admin_pass']); } catch (e) { }
         } else if (map.hasOwnProperty('admin_pass') && !map['admin_pass']) {
           // Jangan simpan admin_pass jika nilainya kosong (agar password lama tidak terhapus)
           delete map['admin_pass'];
@@ -10671,7 +10938,7 @@
         SB_PENGATURAN_TS = 0;
         var newMap = await getSbPengaturanMap(true);
         if (newMap && newMap.admin_pass) {
-          try { klonStorage.setItem('admin_active_pass', newMap.admin_pass); } catch (e) { }
+          try { schoolStorage.setItem('admin_active_pass', newMap.admin_pass); } catch (e) { }
         }
         return {
           success: true,
@@ -10931,7 +11198,7 @@
 
         var finalPass = (passwordBaru && passwordBaru.length >= 4) ? passwordBaru : nis;
         var newStudent = {
-          siswa_id: 'SIS' + Date.now(),
+          siswa_id: getSekolahAktifId() + '_SIS_' + Date.now(),
           nis: nis,
           nama: nama,
           kelas: String(payload.kelas || '').trim(),
@@ -10976,7 +11243,7 @@
           else if (passMode === 'excel' && r.password) finalPass = String(r.password).trim();
 
           insertRows.push({
-            siswa_id: 'SIS' + Date.now() + k,
+            siswa_id: getSekolahAktifId() + '_SIS_' + Date.now() + '_' + k,
             nis: nis,
             nama: nama,
             kelas: String(r.kelas || '').trim(),
@@ -11210,7 +11477,7 @@
         var sRows = await sbFetchAll('siswa?select=nis');
         return {
           success: true,
-          message: 'Database Supabase tersinkronisasi sempurna (' + (sRows.length || 182) + ' siswa aktif).'
+          message: 'Database sekolah (' + getSekolahAktifId() + ') tersinkronisasi sempurna (' + sRows.length + ' siswa aktif).'
         };
       }
     };
@@ -11871,12 +12138,13 @@
 
     function getActiveAdminPass() {
       var local = '';
-      try { local = klonStorage.getItem('admin_active_pass'); } catch (e) { }
+      try { local = schoolStorage.getItem('admin_active_pass'); } catch (e) { }
       if (local && local.trim()) return local.trim();
       if (window.SB_PENGATURAN_CACHE && window.SB_PENGATURAN_CACHE.admin_pass) {
         return String(window.SB_PENGATURAN_CACHE.admin_pass).trim();
       }
-      return '123';
+      var sObj = (typeof findSekolahById === 'function') ? findSekolahById(getSekolahAktifId()) : null;
+      return (sObj && sObj.admin_pass) ? String(sObj.admin_pass).trim() : '123';
     }
 
     function updateAdminPassHintUI(pass) {
@@ -11895,20 +12163,20 @@
       terapkanUI(res);
       if (res.jendelaSholat) updateJendelaSholat(res.jendelaSholat);
       if (res.adminPass) {
-        try { klonStorage.setItem('admin_active_pass', res.adminPass); } catch (e) { }
+        try { schoolStorage.setItem('admin_active_pass', res.adminPass); } catch (e) { }
         updateAdminPassHintUI(res.adminPass);
       }
       terapkanPengaturanSuaraUI(res);
     }
 
     function muatDaftarSiswaJikaPerlu(skipJikaSudahLogin) {
-      var admSess = klonStorage.getItem('admin_sess');
+      var admSess = schoolStorage.getItem('admin_sess');
       if (skipJikaSudahLogin || admSess) {
         return; // Menghemat kuota GAS bagi siswa/admin yang sudah login
       }
       // Baca dari cache localStorage terlebih dahulu (instant autocomplete)
       try {
-        var cached = klonStorage.getItem('daftar_siswa_cache');
+        var cached = schoolStorage.getItem('daftar_siswa_cache');
         if (cached) {
           var cObj = JSON.parse(cached);
           if (cObj && cObj.data && cObj.data.length) {
@@ -11923,7 +12191,7 @@
         if (res && res.success && res.data) {
           DAFTAR = res.data;
           try {
-            klonStorage.setItem('daftar_siswa_cache', JSON.stringify({ data: res.data, ts: Date.now() }));
+            schoolStorage.setItem('daftar_siswa_cache', JSON.stringify({ data: res.data, ts: Date.now() }));
           } catch (e) { }
         }
       }).withFailureHandler(function () { }).getDaftarSiswa();
@@ -11936,7 +12204,7 @@
 
       // 1. Terapkan Info Publik dari cache lokal instan (0 milidetik - tanpa layar kosong)
       try {
-        var savedInfo = klonStorage.getItem('info_publik_cache');
+        var savedInfo = schoolStorage.getItem('info_publik_cache');
         if (savedInfo) {
           var parsedInfo = JSON.parse(savedInfo);
           if (parsedInfo && parsedInfo.success) terapkanInfoPublikKeUI(parsedInfo);
@@ -11946,14 +12214,14 @@
       // 2. Pemulihan sesi instan (Anti-lempar ke login saat kamera HP reload)
       var pulihSiswa = false;
       try {
-        var sData = klonStorage.getItem('siswa_data');
+        var sData = schoolStorage.getItem('siswa_data');
         if (sData) {
           var sObj = JSON.parse(sData);
           if (sObj && sObj.nis) {
             SISWA = sObj;
             tampilApp();
             pulihSiswa = true;
-            var rSaved = klonStorage.getItem('riwayat_hari_ini');
+            var rSaved = schoolStorage.getItem('riwayat_hari_ini');
             if (rSaved) { try { RIWAYAT = JSON.parse(rSaved); renderRiwayat(); renderGrid(); } catch (ex) { } }
           }
         }
@@ -11963,7 +12231,7 @@
       gas().withSuccessHandler(function (res) {
         if (res && res.success) {
           terapkanInfoPublikKeUI(res);
-          try { klonStorage.setItem('info_publik_cache', JSON.stringify(res)); } catch (e) { }
+          try { schoolStorage.setItem('info_publik_cache', JSON.stringify(res)); } catch (e) { }
         }
       }).withFailureHandler(function () { }).getInfoPublik();
 
@@ -11989,7 +12257,7 @@
       cekDeteksiWhatsApp();
 
       setTimeout(function () {
-        var admSess = klonStorage.getItem('admin_sess');
+        var admSess = schoolStorage.getItem('admin_sess');
         if (admSess) {
           try { var as = JSON.parse(admSess); $('admUser').value = as.u; $('admPass').value = as.p; doAdminLogin(); } catch (e) { }
         } else {
@@ -11998,13 +12266,13 @@
             gas().withSuccessHandler(function (res) {
               if (res && res.success) {
                 RIWAYAT = res.riwayatHariIni || {};
-                try { klonStorage.setItem('riwayat_hari_ini', JSON.stringify(RIWAYAT)); } catch (ex) { }
+                try { schoolStorage.setItem('riwayat_hari_ini', JSON.stringify(RIWAYAT)); } catch (ex) { }
                 renderRiwayat();
                 renderGrid();
               }
             }).getRiwayatSholat(SISWA.nis);
           } else {
-            var sSess = klonStorage.getItem('siswa_sess');
+            var sSess = schoolStorage.getItem('siswa_sess');
             if (sSess) {
               try { var ss = JSON.parse(sSess); $('nisInput').value = ss.n; $('passInput').value = ss.p; doLogin(); } catch (e) { }
             }
@@ -12131,7 +12399,7 @@
           }
           ADMIN_TOKEN = res.token;
           $('adminSchool').textContent = res.namaSekolah || 'Panel Admin';
-          klonStorage.setItem('admin_sess', JSON.stringify({ u: nis, p: pass }));
+          schoolStorage.setItem('admin_sess', JSON.stringify({ u: nis, p: pass }));
           if (res.logoSekolah !== undefined) terapkanLogoUI(res.logoSekolah);
           terapkanUI(res);
           tutupAdminLogin();
@@ -12165,9 +12433,9 @@
         btn.disabled = false; btn.innerHTML = '<span>Masuk</span>';
         if (!res || !res.success) { toast((res && res.message) || 'Login gagal.', 'err'); return; }
         try {
-          klonStorage.setItem('siswa_sess', JSON.stringify({ n: res.siswa.nis, p: pass }));
-          klonStorage.setItem('siswa_data', JSON.stringify(res.siswa));
-          if (res.riwayatHariIni) klonStorage.setItem('riwayat_hari_ini', JSON.stringify(res.riwayatHariIni));
+          schoolStorage.setItem('siswa_sess', JSON.stringify({ n: res.siswa.nis, p: pass }));
+          schoolStorage.setItem('siswa_data', JSON.stringify(res.siswa));
+          if (res.riwayatHariIni) schoolStorage.setItem('riwayat_hari_ini', JSON.stringify(res.riwayatHariIni));
         } catch (e) { }
         SISWA = res.siswa; RIWAYAT = res.riwayatHariIni || {}; SHOLAT_NOW = res.sholatSaatIni || '';
         if (res.jendelaSholat) updateJendelaSholat(res.jendelaSholat);
@@ -12187,9 +12455,9 @@
     }
     function logout() {
       try {
-        klonStorage.removeItem('siswa_sess');
-        klonStorage.removeItem('siswa_data');
-        klonStorage.removeItem('riwayat_hari_ini');
+        schoolStorage.removeItem('siswa_sess');
+        schoolStorage.removeItem('siswa_data');
+        schoolStorage.removeItem('riwayat_hari_ini');
       } catch (e) { }
       SISWA = null;
       if (gridTimer) { clearInterval(gridTimer); gridTimer = null; }
@@ -12883,7 +13151,7 @@
           return;
         }
         RIWAYAT = res.riwayatHariIni || RIWAYAT;
-        try { klonStorage.setItem('riwayat_hari_ini', JSON.stringify(RIWAYAT)); } catch (e) { }
+        try { schoolStorage.setItem('riwayat_hari_ini', JSON.stringify(RIWAYAT)); } catch (e) { }
         tutupModal();
         renderGrid();
         if (isSemua) {
@@ -12961,7 +13229,7 @@
 
         // Update session localStorage agar auto login berikutnya tetap valid
         try {
-          klonStorage.setItem('siswa_sess', JSON.stringify({ n: SISWA.nis, p: baru }));
+          schoolStorage.setItem('siswa_sess', JSON.stringify({ n: SISWA.nis, p: baru }));
         } catch (e) { }
 
         SISWA.passwordDefault = false;
@@ -12988,7 +13256,7 @@
       gas().withSuccessHandler(function (res) {
         btn.disabled = false; btn.innerHTML = old;
         if (!res || !res.success) { toast((res && res.message) || 'Gagal mengganti password.', 'err'); return; }
-        try { klonStorage.setItem('siswa_sess', JSON.stringify({ n: SISWA.nis, p: baru })); } catch (e) { }
+        try { schoolStorage.setItem('siswa_sess', JSON.stringify({ n: SISWA.nis, p: baru })); } catch (e) { }
         SISWA.passwordDefault = false;
         renderPassStatusBox();
         tutupGantiPassword(); toast('Password berhasil diganti.', 'ok');
@@ -13014,7 +13282,7 @@
       if (typeof getSbPengaturanMap === 'function') {
         getSbPengaturanMap().then(function (pengMap) {
           if (pengMap && pengMap.admin_pass) {
-            try { klonStorage.setItem('admin_active_pass', pengMap.admin_pass); } catch (e) { }
+            try { schoolStorage.setItem('admin_active_pass', pengMap.admin_pass); } catch (e) { }
             updateAdminPassHintUI(pengMap.admin_pass);
           }
         }).catch(function () { });
@@ -13058,6 +13326,22 @@
         if ($('admPass')) $('admPass').focus();
         return;
       }
+
+      // Routing otomatis ke sekolah yang cocok dengan username & password admin
+      if (typeof DAFTAR_SEKOLAH !== 'undefined' && Array.isArray(DAFTAR_SEKOLAH)) {
+        var curId = getSekolahAktifId();
+        var curSchool = findSekolahById(curId);
+        var curMatch = curSchool && String(curSchool.admin_user || '').toLowerCase() === u.toLowerCase() && String(curSchool.admin_pass || '') === p;
+        if (!curMatch) {
+          var matchedSchool = DAFTAR_SEKOLAH.find(function (s) {
+            return String(s.admin_user || '').toLowerCase() === u.toLowerCase() && String(s.admin_pass || '') === p;
+          });
+          if (matchedSchool && typeof switchSekolahAktif === 'function') {
+            switchSekolahAktif(matchedSchool.id);
+          }
+        }
+      }
+
       var btn = $('admLoginBtn'), old = btn ? btn.innerHTML : '';
       if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span><span>Masuk...</span>'; }
       gas().withSuccessHandler(function (res) {
@@ -13068,8 +13352,8 @@
         }
         ADMIN_TOKEN = res.token;
         if ($('adminSchool')) $('adminSchool').textContent = res.namaSekolah || 'Panel Admin';
-        try { klonStorage.setItem('admin_sess', JSON.stringify({ u: u, p: p })); } catch (e) { }
-        try { klonStorage.setItem('admin_active_pass', p); } catch (e) { }
+        try { schoolStorage.setItem('admin_sess', JSON.stringify({ u: u, p: p })); } catch (e) { }
+        try { schoolStorage.setItem('admin_active_pass', p); } catch (e) { }
         updateAdminPassHintUI(p);
         if (res.logoSekolah !== undefined) {
           try { terapkanLogoUI(res.logoSekolah); } catch (e) { }
@@ -13085,14 +13369,15 @@
         toast('Berhasil masuk ke Panel Admin!', 'ok');
       }).withFailureHandler(function (err) {
         if (btn) { btn.disabled = false; btn.innerHTML = old; }
-        // Fallback darurat jika ada kendala koneksi atau offline: HANYA terima active password yang sah
         var uLower = u.toLowerCase();
+        var sObj = (typeof findSekolahById === 'function') ? findSekolahById(getSekolahAktifId()) : null;
+        var expectedUser = String((sObj && sObj.admin_user) || 'admin').toLowerCase();
         var activePass = getActiveAdminPass();
-        var isDefaultMatch = (uLower === 'admin' && p === activePass);
+        var isDefaultMatch = (uLower === expectedUser && p === activePass);
         if (isDefaultMatch) {
-          ADMIN_TOKEN = 'admTok_offline_' + Date.now();
-          try { klonStorage.setItem('admin_sess', JSON.stringify({ u: u, p: p })); } catch (e) { }
-          try { klonStorage.setItem('admin_active_pass', p); } catch (e) { }
+          ADMIN_TOKEN = 'admTok_offline_' + getSekolahAktifId() + '_' + Date.now();
+          try { schoolStorage.setItem('admin_sess', JSON.stringify({ u: u, p: p })); } catch (e) { }
+          try { schoolStorage.setItem('admin_active_pass', p); } catch (e) { }
           tutupAdminLogin();
           if ($('loginView')) $('loginView').classList.add('hidden');
           if ($('appView')) $('appView').classList.add('hidden');
@@ -13106,7 +13391,13 @@
         toast('Gagal terhubung: ' + (err.message || err), 'err');
       }).adminLogin(u, p);
     }
-    function logoutAdmin() { klonStorage.removeItem('admin_sess'); ADMIN_TOKEN = null; LAPORAN = null; LAPORAN_HARIAN = null; SISWA_ADMIN = []; PENGATURAN = null; $('adminView').classList.add('hidden'); $('loginView').classList.remove('hidden'); }
+    function logoutAdmin() {
+      schoolStorage.removeItem('admin_sess');
+      ADMIN_TOKEN = null; LAPORAN = null; LAPORAN_HARIAN = null; SISWA_ADMIN = []; PENGATURAN = null;
+      if ($('bannerImpersonateSuperAdmin')) $('bannerImpersonateSuperAdmin').classList.add('hidden');
+      $('adminView').classList.add('hidden');
+      $('loginView').classList.remove('hidden');
+    }
     function gotoAdminPage(page) {
       $('pageLaporan').classList.toggle('hidden', page !== 'Laporan');
       $('pageSiswa').classList.toggle('hidden', page !== 'Siswa');
@@ -13347,7 +13638,7 @@
         });
         if ($('setAdminPass')) $('setAdminPass').value = '';
         if (PENGATURAN && PENGATURAN.admin_pass) {
-          try { klonStorage.setItem('admin_active_pass', PENGATURAN.admin_pass); } catch (e) { }
+          try { schoolStorage.setItem('admin_active_pass', PENGATURAN.admin_pass); } catch (e) { }
           updateAdminPassHintUI(PENGATURAN.admin_pass);
         }
         if ($('setNamaSub') && $('setNama')) $('setNamaSub').value = $('setNama').value;
@@ -13414,13 +13705,13 @@
         updateJendelaSholat(newWindows);
         if ($('setAdminPass')) $('setAdminPass').value = '';
         if (pass) {
-          try { klonStorage.setItem('admin_active_pass', pass); } catch (e) { }
+          try { schoolStorage.setItem('admin_active_pass', pass); } catch (e) { }
           try {
-            var as = klonStorage.getItem('admin_sess');
+            var as = schoolStorage.getItem('admin_sess');
             if (as) {
               var asObj = JSON.parse(as);
               asObj.p = pass;
-              klonStorage.setItem('admin_sess', JSON.stringify(asObj));
+              schoolStorage.setItem('admin_sess', JSON.stringify(asObj));
             }
           } catch (e) { }
           updateAdminPassHintUI(pass);
@@ -17068,7 +17359,7 @@
         alamat: 'Jl. Cempaka No. 1, Magelang, Jawa Tengah',
         logo: 'icon-192.png',
         admin_user: 'admin_sman1',
-        admin_pass: '123',
+        admin_pass: 'SIIP-2026A',
         status: 'Aktif',
         radius_meter: 200,
         titik_lat: -7.4812,
@@ -17084,7 +17375,7 @@
         alamat: 'Jl. Pahlawan No. 5, Magelang, Jawa Tengah',
         logo: 'icon-192.png',
         admin_user: 'admin_smpn1',
-        admin_pass: '123',
+        admin_pass: 'SIIP-2026B',
         status: 'Aktif',
         radius_meter: 150,
         titik_lat: -7.4689,
@@ -17102,6 +17393,127 @@
       username: 'superadmin',
       password: 'superadmin2026'
     };
+
+    function getSchoolAccessLink(schoolId) {
+      try {
+        var base = window.location.origin + window.location.pathname;
+        if (!window.location.origin || window.location.origin === 'null' || window.location.protocol === 'file:') {
+          base = 'https://siip-multi-sekolah.vercel.app/';
+        }
+        return base + '?sekolah=' + encodeURIComponent(schoolId);
+      } catch (e) {
+        return 'https://siip-multi-sekolah.vercel.app/?sekolah=' + encodeURIComponent(schoolId);
+      }
+    }
+
+    function switchSekolahAktif(sekolahId) {
+      var s = findSekolahById(sekolahId);
+      if (!s) return false;
+      SEKOLAH_AKTIF_ID = s.id;
+      try { klonStorage.setItem('sekolah_terpilih', s.id); } catch (e) { }
+
+      // Reset seluruh state memori agar data antar sekolah 100% terpisah
+      SISWA = null;
+      DAFTAR = [];
+      RIWAYAT = {};
+      SISWA_ADMIN = [];
+      LAPORAN = null;
+      LAPORAN_HARIAN = null;
+      PENGATURAN = null;
+      SB_PENGATURAN_CACHE = null;
+      SB_PENGATURAN_TS = 0;
+
+      try {
+        var savedWin = schoolStorage.getItem('jendela_sholat');
+        WINDOWS = savedWin ? Object.assign({}, DEFAULT_WINDOWS, JSON.parse(savedWin)) : Object.assign({}, DEFAULT_WINDOWS);
+      } catch (e) {
+        WINDOWS = Object.assign({}, DEFAULT_WINDOWS);
+      }
+
+      terapkanSekolahAktifKeUI();
+      return true;
+    }
+
+    async function syncDaftarSekolahDariCloud() {
+      try {
+        var res = await fetch(SUPABASE_URL + '/rest/v1/' + TABLE_PREFIX + 'sekolah?select=*&order=created_at.asc', {
+          headers: getSbHeaders(null, SUPABASE_ANON_KEY)
+        });
+        if (!res.ok) {
+          if (res.status === 404) MULTI_CLOUD_STATUS = 'local_isolated';
+          return;
+        }
+        MULTI_CLOUD_STATUS = 'cloud';
+        var rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          DAFTAR_SEKOLAH = rows.map(function (r) {
+            return {
+              id: r.sekolah_id,
+              npsn: r.npsn || '',
+              nama: r.nama || '',
+              jenjang: r.jenjang || 'SMK',
+              alamat: r.alamat || '',
+              logo: r.logo || 'icon-192.png',
+              admin_user: r.admin_user || 'admin',
+              admin_pass: r.admin_pass || '123',
+              status: r.status || 'Aktif',
+              radius_meter: r.radius_meter || 150,
+              titik_lat: r.latitude || -7.4725,
+              titik_lng: r.longitude || 110.2198,
+              wajib_radius: r.wajib_radius || 'TIDAK',
+              tanggal_daftar: (r.created_at || '').slice(0, 10) || '2026-01-10'
+            };
+          });
+          simpanDaftarSekolahStorage();
+          if (!findSekolahById(SEKOLAH_AKTIF_ID) && DAFTAR_SEKOLAH.length) {
+            SEKOLAH_AKTIF_ID = DAFTAR_SEKOLAH[0].id;
+          }
+          terapkanSekolahAktifKeUI();
+          if (IS_SUPER_ADMIN) renderSuperAdminDashboard();
+        }
+      } catch (e) { }
+    }
+
+    async function simpanSekolahKeCloud(obj, isUpdate) {
+      if (MULTI_CLOUD_STATUS === 'local_isolated') return;
+      try {
+        var dbRow = {
+          sekolah_id: obj.id,
+          npsn: obj.npsn,
+          nama: obj.nama,
+          jenjang: obj.jenjang,
+          alamat: obj.alamat || '',
+          logo: obj.logo || 'icon-192.png',
+          admin_user: obj.admin_user,
+          admin_pass: obj.admin_pass,
+          radius_meter: obj.radius_meter || 150,
+          latitude: obj.titik_lat || -7.4725,
+          longitude: obj.titik_lng || 110.2198,
+          wajib_radius: obj.wajib_radius || 'TIDAK',
+          status: obj.status || 'Aktif'
+        };
+        var url = SUPABASE_URL + '/rest/v1/' + TABLE_PREFIX + 'sekolah';
+        var method = 'POST';
+        var headers = getSbHeaders({ 'Prefer': 'resolution=merge-duplicates' }, SUPABASE_ANON_KEY);
+        if (isUpdate) {
+          url += '?sekolah_id=eq.' + encodeURIComponent(obj.id);
+          method = 'PATCH';
+          delete headers['Prefer'];
+        }
+        var res = await fetch(url, { method: method, headers: headers, body: JSON.stringify(dbRow) });
+        if (res.ok) MULTI_CLOUD_STATUS = 'cloud';
+      } catch (e) { }
+    }
+
+    async function hapusSekolahDariCloud(id) {
+      if (MULTI_CLOUD_STATUS === 'local_isolated') return;
+      try {
+        await fetch(SUPABASE_URL + '/rest/v1/' + TABLE_PREFIX + 'sekolah?sekolah_id=eq.' + encodeURIComponent(id), {
+          method: 'DELETE',
+          headers: getSbHeaders(null, SUPABASE_ANON_KEY)
+        });
+      } catch (e) { }
+    }
 
     function initMultiSekolah() {
       // 1. Muat kredensial super admin tersimpan
@@ -17123,20 +17535,42 @@
       } catch (e) { }
 
       if (!Array.isArray(DAFTAR_SEKOLAH) || !DAFTAR_SEKOLAH.length) {
-        DAFTAR_SEKOLAH = DEFAULT_DAFTAR_SEKOLAH;
+        DAFTAR_SEKOLAH = DEFAULT_DAFTAR_SEKOLAH.slice();
         simpanDaftarSekolahStorage();
       }
 
-      // 3. Muat preferensi sekolah terakhir
+      // 3. Cek parameter URL (?sekolah=SCH_XXX atau ?npsn=XXXX)
+      var urlApplied = false;
       try {
-        var lastId = klonStorage.getItem('sekolah_terpilih');
-        if (lastId && findSekolahById(lastId)) {
-          SEKOLAH_AKTIF_ID = lastId;
+        var params = new URLSearchParams(window.location.search);
+        var qSekolah = (params.get('sekolah') || params.get('school') || params.get('kode') || '').trim();
+        if (qSekolah) {
+          var byId = findSekolahById(qSekolah);
+          var byNpsn = DAFTAR_SEKOLAH.find(function (s) { return String(s.npsn || '').trim() === qSekolah; });
+          var target = byId || byNpsn;
+          if (target) {
+            SEKOLAH_AKTIF_ID = target.id;
+            klonStorage.setItem('sekolah_terpilih', target.id);
+            urlApplied = true;
+          }
         }
       } catch (e) { }
 
+      // 4. Muat preferensi sekolah terakhir jika tidak ada parameter URL
+      if (!urlApplied) {
+        try {
+          var lastId = klonStorage.getItem('sekolah_terpilih');
+          if (lastId && findSekolahById(lastId)) {
+            SEKOLAH_AKTIF_ID = lastId;
+          } else if (DAFTAR_SEKOLAH.length) {
+            SEKOLAH_AKTIF_ID = DAFTAR_SEKOLAH[0].id;
+          }
+        } catch (e) { }
+      }
+
       renderPilihanSekolahLogin();
       terapkanSekolahAktifKeUI();
+      syncDaftarSekolahDariCloud();
     }
 
     function simpanDaftarSekolahStorage() {
@@ -17170,9 +17604,7 @@
     function gantiSekolahLogin(sekolahId) {
       var s = findSekolahById(sekolahId);
       if (!s) return;
-      SEKOLAH_AKTIF_ID = sekolahId;
-      try { klonStorage.setItem('sekolah_terpilih', sekolahId); } catch (e) { }
-      terapkanSekolahAktifKeUI();
+      switchSekolahAktif(sekolahId);
       toast('Sekolah aktif dialihkan ke ' + s.nama, 'ok');
     }
 
@@ -17192,6 +17624,11 @@
       // Update input pengaturan nama sekolah
       if ($('setNama')) $('setNama').value = s.nama;
       if ($('setNamaSub')) $('setNamaSub').value = s.nama;
+      if ($('setAdminUser')) $('setAdminUser').value = s.admin_user || 'admin';
+
+      if (typeof updateSupabaseConfigDisplay === 'function') {
+        try { updateSupabaseConfigDisplay(); } catch (e) { }
+      }
 
       // Update konfigurasi default admin
       if (PENGATURAN) {
@@ -17209,7 +17646,8 @@
       var m = $('superAdminLoginModal');
       if (!m) return;
       m.classList.remove('hidden');
-      m.style.display = 'flex';
+      m.style.setProperty('display', 'flex', 'important');
+      m.style.setProperty('z-index', '99999', 'important');
       setTimeout(function () {
         if ($('saLoginPass')) $('saLoginPass').focus();
       }, 100);
@@ -17269,13 +17707,78 @@
       if (tabName === 'admin') renderAkunAdminSuperAdmin();
     }
 
-    function renderSuperAdminDashboard() {
-      // Update metrics
+    async function renderSuperAdminDashboard() {
       if ($('saMetricTotalSekolah')) $('saMetricTotalSekolah').textContent = DAFTAR_SEKOLAH.length;
       var aktifCount = DAFTAR_SEKOLAH.filter(function (s) { return s.status === 'Aktif'; }).length;
       if ($('saMetricSekolahAktif')) $('saMetricSekolahAktif').textContent = aktifCount;
 
+      var totalSiswaAll = 0;
+      var totalAbsenAll = 0;
+      DAFTAR_SEKOLAH.forEach(function (s) {
+        var st = LocalMultiSchoolDB.getSchoolStats(s.id);
+        totalSiswaAll += st.totalSiswa;
+        totalAbsenAll += st.totalAbsen;
+      });
+      if ($('saMetricTotalSiswa')) $('saMetricTotalSiswa').textContent = totalSiswaAll;
+      if ($('saMetricTotalPresensi')) $('saMetricTotalPresensi').textContent = totalAbsenAll;
+
+      updateSaDbStatusBanner();
       renderDaftarSekolahSuperAdmin();
+
+      // Jika mode cloud multi_* aktif, hitung metrik live lintas sekolah dari Supabase
+      if (MULTI_CLOUD_STATUS !== 'local_isolated') {
+        try {
+          var sRes = await fetch(SUPABASE_URL + '/rest/v1/' + TABLE_PREFIX + 'siswa?select=sekolah_id', {
+            headers: getSbHeaders(null, SUPABASE_ANON_KEY)
+          });
+          if (sRes.ok) {
+            MULTI_CLOUD_STATUS = 'cloud';
+            var sRows = await sRes.json();
+            var aRes = await fetch(SUPABASE_URL + '/rest/v1/' + TABLE_PREFIX + 'absen_sholat?select=sekolah_id', {
+              headers: getSbHeaders(null, SUPABASE_ANON_KEY)
+            });
+            var aRows = aRes.ok ? await aRes.json() : [];
+            if ($('saMetricTotalSiswa')) $('saMetricTotalSiswa').textContent = Array.isArray(sRows) ? sRows.length : 0;
+            if ($('saMetricTotalPresensi')) $('saMetricTotalPresensi').textContent = Array.isArray(aRows) ? aRows.length : 0;
+            updateSaDbStatusBanner();
+          } else if (sRes.status === 404) {
+            MULTI_CLOUD_STATUS = 'local_isolated';
+            updateSaDbStatusBanner();
+          }
+        } catch (e) { }
+      }
+    }
+
+    function updateSaDbStatusBanner() {
+      var el = $('saDbStatusBanner');
+      if (!el) return;
+      if (MULTI_CLOUD_STATUS === 'cloud') {
+        el.innerHTML = '<div><b style="color:#34d399;">☁️ Database Cloud Multi-Sekolah Terisolasi Aktif</b><div style="font-size:11.5px; color:#94a3b8; margin-top:2px;">Menggunakan tabel mandiri <code>multi_*</code> dengan pemisahan total per <code>sekolah_id</code> &amp; bebas dari kloningan lama.</div></div><span class="sa-badge sa-badge-green">● Terpisah 100%</span>';
+      } else {
+        el.innerHTML = '<div><b style="color:#38bdf8;">🛡️ Penyimpanan Terisolasi Per-Sekolah Aktif (0 Siswa Bawaan)</b><div style="font-size:11.5px; color:#94a3b8; margin-top:2px;">Database 100% terpisah dari SIIP lama &amp; antar-sekolah tidak bercampur. Jalankan SQL <code>setup_database_multi_sekolah.sql</code> di Supabase untuk sinkronisasi cloud lintas perangkat.</div></div><button type="button" class="btn btn-outline btn-xs" onclick="salinSqlMultiSekolah()" style="border-color:#38bdf8; color:#38bdf8;">📋 Salin SQL Setup Cloud</button>';
+      }
+    }
+
+    function salinSqlMultiSekolah() {
+      var sqlHint = '-- Jalankan file setup_database_multi_sekolah.sql di Supabase SQL Editor\n-- URL: https://supabase.com/dashboard\n-- Membuat tabel multi_sekolah, multi_siswa, multi_absen_sholat, multi_pengaturan, multi_ramadhan_kegiatan, multi_ramadhan_siswa';
+      try {
+        navigator.clipboard.writeText(sqlHint);
+        toast('Info file SQL disalin! Buka file setup_database_multi_sekolah.sql lalu Run di SQL Editor Supabase.', 'ok');
+      } catch (e) {
+        toast('Silakan buka file setup_database_multi_sekolah.sql di folder project lalu jalankan di SQL Editor Supabase.', 'info');
+      }
+    }
+
+    function salinLinkSekolah(id) {
+      var s = findSekolahById(id);
+      if (!s) return;
+      var link = getSchoolAccessLink(s.id);
+      try {
+        navigator.clipboard.writeText(link);
+        toast('Link khusus ' + s.nama + ' berhasil disalin!', 'ok');
+      } catch (e) {
+        prompt('Salin link khusus sekolah ini:', link);
+      }
     }
 
     function renderDaftarSekolahSuperAdmin() {
@@ -17291,13 +17794,15 @@
       });
 
       if (!list.length) {
-        cont.innerHTML = '<div class="card" style="text-align:center; padding:30px; color:#94a3b8;">Tidak ada sekolah yang cocok dengan pencarian.</div>';
+        cont.innerHTML = '<div class="card" style="text-align:center; padding:30px; color:#94a3b8;">Belum ada sekolah yang cocok. Klik tombol <b>+ Tambah Sekolah Baru</b> untuk mendaftarkan sekolah.</div>';
         return;
       }
 
       var h = '';
       list.forEach(function (s) {
         var statusClass = s.status === 'Aktif' ? 'sa-badge-green' : 'sa-badge-amber';
+        var st = LocalMultiSchoolDB.getSchoolStats(s.id);
+        var schoolLink = getSchoolAccessLink(s.id);
         h += '<div class="sa-school-card">';
         h += '  <div class="sa-school-card-inner">';
         h += '    <div class="sa-school-card-left">';
@@ -17310,6 +17815,13 @@
         h += '          <span class="sa-badge sa-badge-blue">' + esc(s.jenjang) + '</span>';
         h += '          <span class="sa-badge ' + statusClass + '">● ' + esc(s.status) + '</span>';
         h += '          <span class="sa-badge sa-badge-blue">Radius: ' + (s.radius_meter || 150) + 'm</span>';
+        h += '          <span class="sa-badge sa-badge-green">👥 ' + st.totalSiswa + ' Siswa</span>';
+        h += '        </div>';
+        h += '        <div class="sa-cred-strip">';
+        h += '          <span>👤 Admin: <b style="color:#38bdf8; font-family:monospace;">' + esc(s.admin_user || 'admin') + '</b></span>';
+        h += '          <span>🔑 Pass: <b style="color:#fde047; font-family:monospace;">' + esc(s.admin_pass || '-') + '</b></span>';
+        h += '          <span style="color:#64748b;">|</span>';
+        h += '          <span style="font-size:11px; color:#94a3b8; word-break:break-all;">🔗 ' + esc(schoolLink) + '</span>';
         h += '        </div>';
         h += '      </div>';
         h += '    </div>';
@@ -17317,6 +17829,9 @@
         h += '    <div class="sa-school-card-actions">';
         h += '      <button type="button" class="btn btn-primary btn-sm" onclick="masukSebagaiAdminSekolah(\'' + esc(s.id) + '\')" style="font-weight:700;">';
         h += '        <span>🚀 Kelola Sekolah Ini</span>';
+        h += '      </button>';
+        h += '      <button type="button" class="btn btn-outline btn-sm" onclick="salinLinkSekolah(\'' + esc(s.id) + '\')" style="border-color:#38bdf8; color:#38bdf8;">';
+        h += '        <span>🔗 Salin Link</span>';
         h += '      </button>';
         h += '      <button type="button" class="btn btn-outline btn-sm" onclick="bukaModalEditSekolah(\'' + esc(s.id) + '\')">';
         h += '        <span>✏️ Edit</span>';
@@ -17337,12 +17852,14 @@
       if (!tbody) return;
       var h = '';
       DAFTAR_SEKOLAH.forEach(function (s) {
+        var st = LocalMultiSchoolDB.getSchoolStats(s.id);
         h += '<tr style="border-bottom:1px solid rgba(255,255,255,0.06);">';
         h += '  <td style="padding:10px; font-weight:700;">' + esc(s.nama) + '</td>';
         h += '  <td style="padding:10px;">' + esc(s.npsn || '-') + '</td>';
         h += '  <td style="padding:10px;"><span class="sa-badge sa-badge-blue">' + esc(s.jenjang) + '</span></td>';
         h += '  <td style="padding:10px; color:#94a3b8;">' + esc(s.alamat || '-') + '</td>';
         h += '  <td style="padding:10px; font-family:monospace; color:#38bdf8;">' + esc(s.admin_user || 'admin') + '</td>';
+        h += '  <td style="padding:10px;"><span class="sa-badge sa-badge-green">' + st.totalSiswa + ' Siswa</span></td>';
         h += '  <td style="padding:10px;"><span class="sa-badge ' + (s.status === 'Aktif' ? 'sa-badge-green' : 'sa-badge-amber') + '">' + esc(s.status) + '</span></td>';
         h += '</tr>';
       });
@@ -17354,12 +17871,13 @@
       if (!cont) return;
       var h = '';
       DAFTAR_SEKOLAH.forEach(function (s) {
-        h += '<div style="background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:12px 16px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">';
+        h += '<div style="background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px 16px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">';
         h += '  <div>';
         h += '    <div style="font-weight:700; color:#f8fafc; font-size:14px;">' + esc(s.nama) + '</div>';
-        h += '    <div style="font-size:12px; color:#94a3b8; margin-top:2px;">Username Admin: <b style="color:#38bdf8;">' + esc(s.admin_user || 'admin') + '</b> • Password: <b style="color:#fde047;">' + esc(s.admin_pass || '123') + '</b></div>';
+        h += '    <div style="font-size:12px; color:#94a3b8; margin-top:2px;">Username Admin: <b style="color:#38bdf8; font-family:monospace;">' + esc(s.admin_user || 'admin') + '</b> • Password: <b style="color:#fde047; font-family:monospace;">' + esc(s.admin_pass || '-') + '</b></div>';
         h += '  </div>';
-        h += '  <div style="display:flex; gap:8px;">';
+        h += '  <div style="display:flex; gap:8px; flex-wrap:wrap;">';
+        h += '    <button type="button" class="btn btn-outline btn-xs" onclick="salinLinkSekolah(\'' + esc(s.id) + '\')">🔗 Salin Link</button>';
         h += '    <button type="button" class="btn btn-outline btn-xs" onclick="resetPasswordAdminSekolah(\'' + esc(s.id) + '\')">🔑 Reset Password</button>';
         h += '    <button type="button" class="btn btn-outline btn-xs" onclick="masukSebagaiAdminSekolah(\'' + esc(s.id) + '\')">🚀 Masuk Panel</button>';
         h += '  </div>';
@@ -17369,18 +17887,68 @@
     }
 
     // =====================================================================
-    // CRUD SEKOLAH (SUPER ADMIN)
+    // GENERATOR OTOMATIS KREDENSIAL & CRUD SEKOLAH (SUPER ADMIN)
     // =====================================================================
+    function generateAdminUsername(nama, npsn) {
+      var slug = String(nama || '').toLowerCase()
+        .replace(/negeri/g, 'n')
+        .replace(/[^a-z0-9]+/g, '')
+        .slice(0, 10);
+      if (!slug && npsn) slug = String(npsn).replace(/[^a-z0-9]/gi, '').slice(-6);
+      if (!slug) slug = 'sch' + Math.floor(100 + Math.random() * 900);
+      var base = 'admin_' + slug;
+      var candidate = base;
+      var n = 2;
+      while (DAFTAR_SEKOLAH.some(function (s) { return String(s.admin_user || '').toLowerCase() === candidate; })) {
+        candidate = base + n;
+        n++;
+      }
+      return candidate;
+    }
+
+    function generateAdminPassword() {
+      var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var code = '';
+      for (var i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return 'SIIP-' + code;
+    }
+
+    var _tbhUserManualEdited = false;
+
+    function autoIsiKredensialSekolah(force) {
+      var nama = ($('tbhNamaSekolah') && $('tbhNamaSekolah').value) || '';
+      var npsn = ($('tbhNpsnSekolah') && $('tbhNpsnSekolah').value) || '';
+      if (force || !_tbhUserManualEdited) {
+        if ($('tbhAdminUser')) $('tbhAdminUser').value = generateAdminUsername(nama, npsn);
+      }
+      if (force || !($('tbhAdminPass') && $('tbhAdminPass').value.trim())) {
+        if ($('tbhAdminPass')) $('tbhAdminPass').value = generateAdminPassword();
+      }
+    }
+
+    function regenerateKredensialSekolah() {
+      _tbhUserManualEdited = false;
+      autoIsiKredensialSekolah(true);
+      toast('Username & Password Admin otomatis diperbarui!', 'ok');
+    }
+
     function bukaModalTambahSekolah() {
       var m = $('modalTambahSekolah');
       if (!m) return;
+      _tbhUserManualEdited = false;
       $('tbhNamaSekolah').value = '';
       $('tbhNpsnSekolah').value = '';
       $('tbhAlamatSekolah').value = '';
-      $('tbhAdminUser').value = '';
-      $('tbhAdminPass').value = '123';
+      $('tbhAdminUser').value = generateAdminUsername('', '');
+      $('tbhAdminPass').value = generateAdminPassword();
+      if ($('tbhSbUrl')) $('tbhSbUrl').value = '';
+      if ($('tbhSbKey')) $('tbhSbKey').value = '';
       m.classList.remove('hidden');
-      m.style.display = 'flex';
+      m.style.setProperty('display', 'flex', 'important');
+      m.style.setProperty('z-index', '99999', 'important');
+      setTimeout(function () { if ($('tbhNamaSekolah')) $('tbhNamaSekolah').focus(); }, 100);
     }
 
     function tutupModalTambahSekolah() {
@@ -17388,15 +17956,56 @@
       if (m) { m.classList.add('hidden'); m.style.display = 'none'; }
     }
 
+    var _lastCreatedSchoolObj = null;
+
+    function bukaModalKredensialSekolahBaru(obj) {
+      _lastCreatedSchoolObj = obj;
+      var m = $('modalKredensialSekolahBaru');
+      if (!m) return;
+      var link = getSchoolAccessLink(obj.id);
+      if ($('resSekolahNama')) $('resSekolahNama').textContent = obj.nama + ' (' + obj.jenjang + ')';
+      if ($('resSekolahNpsn')) $('resSekolahNpsn').textContent = 'NPSN: ' + (obj.npsn || '-') + ' • Database Terpisah (0 Siswa)';
+      if ($('resSekolahUser')) $('resSekolahUser').textContent = obj.admin_user;
+      if ($('resSekolahPass')) $('resSekolahPass').textContent = obj.admin_pass;
+      if ($('resSekolahLink')) $('resSekolahLink').textContent = link;
+      m.classList.remove('hidden');
+      m.style.setProperty('display', 'flex', 'important');
+      m.style.setProperty('z-index', '99999', 'important');
+    }
+
+    function tutupModalKredensialSekolahBaru() {
+      var m = $('modalKredensialSekolahBaru');
+      if (m) { m.classList.add('hidden'); m.style.display = 'none'; }
+    }
+
+    function salinInfoKredensialSekolahBaru() {
+      if (!_lastCreatedSchoolObj) return;
+      var o = _lastCreatedSchoolObj;
+      var link = getSchoolAccessLink(o.id);
+      var txt = '🏫 *AKUN ADMIN S I I P - ' + o.nama + '*\n' +
+        '🔗 Link Aplikasi: ' + link + '\n' +
+        '👤 Username Admin: ' + o.admin_user + '\n' +
+        '🔑 Password Admin: ' + o.admin_pass + '\n' +
+        '📌 Database sekolah sudah terisolasi (kosong & siap digunakan).';
+      try {
+        navigator.clipboard.writeText(txt);
+        toast('Info login & link sekolah berhasil disalin!', 'ok');
+      } catch (e) {
+        prompt('Salin info login sekolah berikut:', txt);
+      }
+    }
+
     function simpanSekolahBaru() {
       var nama = ($('tbhNamaSekolah').value || '').trim();
       var npsn = ($('tbhNpsnSekolah').value || '').trim();
       var jenjang = $('tbhJenjangSekolah').value || 'SMK';
       var alamat = ($('tbhAlamatSekolah').value || '').trim();
-      var u = ($('tbhAdminUser').value || '').trim() || ('admin_' + npsn);
-      var p = ($('tbhAdminPass').value || '').trim() || '123';
+      var u = ($('tbhAdminUser').value || '').trim() || generateAdminUsername(nama, npsn);
+      var p = ($('tbhAdminPass').value || '').trim() || generateAdminPassword();
       var radius = parseInt($('tbhRadius').value, 10) || 150;
       var wajib = $('tbhWajibRadius').value || 'TIDAK';
+      var sbUrl = ($('tbhSbUrl') && $('tbhSbUrl').value.trim()) || '';
+      var sbKey = ($('tbhSbKey') && $('tbhSbKey').value.trim()) || '';
 
       if (!nama) return toast('Nama sekolah wajib diisi!', 'err');
       if (!npsn) return toast('NPSN / Kode sekolah wajib diisi!', 'err');
@@ -17416,15 +18025,22 @@
         titik_lat: -7.4725,
         titik_lng: 110.2198,
         wajib_radius: wajib,
+        sb_url: sbUrl,
+        sb_key: sbKey,
         tanggal_daftar: new Date().toISOString().slice(0, 10)
       };
 
+      // Pastikan database lokal sekolah baru kosong total (0 siswa, 0 absen)
+      LocalMultiSchoolDB.clearSchoolData(newId);
+
       DAFTAR_SEKOLAH.push(obj);
       simpanDaftarSekolahStorage();
+      simpanSekolahKeCloud(obj, false);
       tutupModalTambahSekolah();
       renderSuperAdminDashboard();
       renderPilihanSekolahLogin();
       toast('Sekolah ' + nama + ' berhasil didaftarkan!', 'ok');
+      bukaModalKredensialSekolahBaru(obj);
     }
 
     function bukaModalEditSekolah(id) {
@@ -17439,9 +18055,15 @@
       $('edtAdminPass').value = s.admin_pass || '';
       $('edtStatusSekolah').value = s.status || 'Aktif';
       $('edtRadius').value = s.radius_meter || 150;
+      if ($('edtSbUrl')) $('edtSbUrl').value = s.sb_url || '';
+      if ($('edtSbKey')) $('edtSbKey').value = s.sb_key || '';
 
       var m = $('modalEditSekolah');
-      if (m) { m.classList.remove('hidden'); m.style.display = 'flex'; }
+      if (m) {
+        m.classList.remove('hidden');
+        m.style.setProperty('display', 'flex', 'important');
+        m.style.setProperty('z-index', '99999', 'important');
+      }
     }
 
     function tutupModalEditSekolah() {
@@ -17466,8 +18088,11 @@
       s.admin_pass = ($('edtAdminPass').value || '').trim() || s.admin_pass;
       s.status = $('edtStatusSekolah').value;
       s.radius_meter = parseInt($('edtRadius').value, 10) || 150;
+      if ($('edtSbUrl')) s.sb_url = $('edtSbUrl').value.trim();
+      if ($('edtSbKey')) s.sb_key = $('edtSbKey').value.trim();
 
       simpanDaftarSekolahStorage();
+      simpanSekolahKeCloud(s, true);
       tutupModalEditSekolah();
       renderSuperAdminDashboard();
       renderPilihanSekolahLogin();
@@ -17481,13 +18106,15 @@
       if (DAFTAR_SEKOLAH.length <= 1) {
         return toast('Minimal harus tersisa 1 sekolah di sistem!', 'err');
       }
-      if (!confirm('Apakah Anda yakin ingin menghapus sekolah ' + s.nama + '?')) return;
+      if (!confirm('Apakah Anda yakin ingin menghapus sekolah ' + s.nama + ' beserta seluruh datanya?')) return;
 
+      LocalMultiSchoolDB.clearSchoolData(id);
       DAFTAR_SEKOLAH = DAFTAR_SEKOLAH.filter(function (x) { return x.id !== id; });
       if (SEKOLAH_AKTIF_ID === id) {
-        SEKOLAH_AKTIF_ID = DAFTAR_SEKOLAH[0].id;
+        switchSekolahAktif(DAFTAR_SEKOLAH[0].id);
       }
       simpanDaftarSekolahStorage();
+      hapusSekolahDariCloud(id);
       renderSuperAdminDashboard();
       renderPilihanSekolahLogin();
       terapkanSekolahAktifKeUI();
@@ -17497,11 +18124,13 @@
     function resetPasswordAdminSekolah(id) {
       var s = findSekolahById(id);
       if (!s) return;
-      var baru = prompt('Masukkan password baru untuk Admin ' + s.nama + ':', '123');
+      var baru = prompt('Masukkan password baru untuk Admin ' + s.nama + ':', generateAdminPassword());
       if (baru !== null && baru.trim()) {
         s.admin_pass = baru.trim();
         simpanDaftarSekolahStorage();
+        simpanSekolahKeCloud(s, true);
         renderAkunAdminSuperAdmin();
+        renderDaftarSekolahSuperAdmin();
         toast('Password admin untuk ' + s.nama + ' berhasil direset menjadi: ' + s.admin_pass, 'ok');
       }
     }
@@ -17513,10 +18142,9 @@
       var s = findSekolahById(id);
       if (!s) return;
 
-      SEKOLAH_AKTIF_ID = s.id;
-      terapkanSekolahAktifKeUI();
+      switchSekolahAktif(s.id);
 
-      // Atur token admin
+      // Atur token admin khusus sekolah ini
       ADMIN_TOKEN = 'SUPERADMIN_TOKEN_' + s.id;
 
       if ($('superAdminView')) $('superAdminView').classList.add('hidden');
@@ -17533,8 +18161,12 @@
       if ($('adminView')) $('adminView').classList.remove('hidden');
       if ($('adminSchool')) $('adminSchool').textContent = s.nama;
 
-      bukaTabAdmin('laporan');
-      toast('Masuk ke Panel Admin ' + s.nama, 'ok');
+      try { gotoAdminPage('Laporan'); } catch (e) { console.error(e); }
+      try { gantiTabLaporan('harian'); } catch (e) { console.error(e); }
+      try { muatSiswaAdmin(); } catch (e) { console.error(e); }
+      try { muatPengaturan(); } catch (e) { console.error(e); }
+
+      toast('Masuk ke Panel Admin ' + s.nama + ' (Database Terisolasi)', 'ok');
       window.scrollTo(0, 0);
     }
 
@@ -17627,7 +18259,10 @@
           <p>S I I P • Sistem Informasi Ibadah Pelajar Multi-Sekolah</p>
         </div>
       </div>
-      <div style="display:flex; align-items:center; gap:10px;">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="bukaModalTambahSekolah()" style="font-weight:700;">
+          ➕ Tambah Sekolah
+        </button>
         <span class="sa-badge sa-badge-amber" id="saUserBadge">👤 superadmin</span>
         <button type="button" class="btn btn-outline btn-sm" onclick="logoutSuperAdmin()" style="border-color:#ef4444; color:#f87171;">
           🚪 Keluar
@@ -17684,16 +18319,19 @@
         </div>
       </div>
 
+      <!-- STATUS ISOLASI DATABASE MULTI-SEKOLAH -->
+      <div id="saDbStatusBanner" class="sa-db-banner"></div>
+
       <!-- TAB 1: MANAJEMEN SEKOLAH -->
       <div id="saTabContentSekolah">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
           <div>
             <h3 style="margin:0; font-size:18px; font-weight:800; color:#f8fafc;">Daftar Seluruh Sekolah</h3>
-            <p style="margin:2px 0 0; font-size:12px; color:#94a3b8;">Tambah, edit data sekolah, reset password admin, dan kelola panel sekolah langsung.</p>
+            <p style="margin:2px 0 0; font-size:12px; color:#94a3b8;">Setiap sekolah memiliki database siswa, presensi &amp; akun admin yang 100% terpisah satu sama lain.</p>
           </div>
-          <div style="display:flex; gap:10px; align-items:center;">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
             <input type="text" id="saCariSekolah" placeholder="Cari nama sekolah / NPSN..." oninput="renderDaftarSekolahSuperAdmin()"
-              style="padding:8px 14px; border-radius:10px; background:#0f172a; border:1px solid rgba(255,255,255,0.15); color:#fff; font-size:13px; width:220px;">
+              style="padding:8px 14px; border-radius:10px; background:#0f172a; border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:13px; width:220px;">
             <button type="button" class="btn btn-primary" onclick="bukaModalTambahSekolah()" style="padding:9px 18px; font-weight:700;">
               <span>+ Tambah Sekolah Baru</span>
             </button>
@@ -17719,6 +18357,7 @@
                   <th style="padding:10px;">Jenjang</th>
                   <th style="padding:10px;">Kota / Wilayah</th>
                   <th style="padding:10px;">Admin User</th>
+                  <th style="padding:10px;">Siswa</th>
                   <th style="padding:10px;">Status</th>
                 </tr>
               </thead>
@@ -17776,7 +18415,7 @@
   </div>
 
   <!-- ================= MODAL LOGIN SUPER ADMIN ================= -->
-  <div id="superAdminLoginModal" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
+  <div id="superAdminLoginModal" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
     <div class="modal-box" style="max-width:420px; width:100%; border:1px solid rgba(234, 179, 8, 0.4); box-shadow:0 16px 40px rgba(0,0,0,0.8); background:#0f172a; border-radius:18px;">
       <div style="text-align:center; margin-bottom:18px;">
         <div style="width:54px; height:54px; border-radius:14px; background:linear-gradient(135deg, #eab308, #ca8a04); color:#000; font-size:28px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px; box-shadow:0 4px 16px rgba(234,179,8,0.4);">
@@ -17794,7 +18433,7 @@
       <div class="fg" style="margin-top:12px;">
         <label for="saLoginPass" style="font-size:12.5px; font-weight:700;">Password Super Admin</label>
         <div style="position:relative;">
-          <input type="password" id="saLoginPass" placeholder="Ketik password super admin..." autocomplete="current-password" style="padding-right:40px;">
+          <input type="password" id="saLoginPass" placeholder="Ketik password super admin..." autocomplete="current-password" style="padding-right:40px;" onkeydown="if(event.key==='Enter'){doSuperAdminLogin();}">
           <button type="button" class="btn-toggle-eye" onclick="toggleLihatPass('saLoginPass', this)">👁️</button>
         </div>
         <div class="hint" style="color:#eab308;">Default password awal: <b>superadmin2026</b></div>
@@ -17810,19 +18449,19 @@
   </div>
 
   <!-- ================= MODAL TAMBAH SEKOLAH ================= -->
-  <div id="modalTambahSekolah" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
-    <div class="modal-box" style="max-width:540px; width:100%; border:1px solid rgba(56, 189, 248, 0.4); max-height:90vh; overflow-y:auto; background:#0f172a; border-radius:18px;">
+  <div id="modalTambahSekolah" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
+    <div class="modal-box" style="max-width:560px; width:100%; border:1px solid rgba(56, 189, 248, 0.45); max-height:90vh; overflow-y:auto; background:#0f172a; border-radius:18px;">
       <h3 style="margin:0 0 6px 0; font-size:18px; font-weight:800; color:#38bdf8;">+ Tambah Sekolah Baru</h3>
-      <p style="margin:0 0 16px 0; font-size:12px; color:#94a3b8;">Daftarkan sekolah baru ke dalam sistem SIIP Multi-Sekolah.</p>
+      <p style="margin:0 0 16px 0; font-size:12px; color:#94a3b8;">Database sekolah baru otomatis dibuat terpisah &amp; kosong (0 siswa), beserta akun admin otomatis.</p>
 
       <div class="form-grid">
         <div class="fg-full">
           <label for="tbhNamaSekolah">Nama Lengkap Sekolah *</label>
-          <input type="text" id="tbhNamaSekolah" placeholder="Contoh: SMA Negeri 2 Magelang">
+          <input type="text" id="tbhNamaSekolah" placeholder="Contoh: SMA Negeri 2 Magelang" oninput="autoIsiKredensialSekolah(false)">
         </div>
         <div>
           <label for="tbhNpsnSekolah">NPSN / Kode Sekolah *</label>
-          <input type="text" id="tbhNpsnSekolah" placeholder="Contoh: 20329999">
+          <input type="text" id="tbhNpsnSekolah" placeholder="Contoh: 20329999" oninput="autoIsiKredensialSekolah(false)">
         </div>
         <div>
           <label for="tbhJenjangSekolah">Jenjang Pendidikan</label>
@@ -17837,14 +18476,26 @@
           <label for="tbhAlamatSekolah">Alamat / Wilayah</label>
           <input type="text" id="tbhAlamatSekolah" placeholder="Contoh: Jl. Diponegoro No. 10, Magelang">
         </div>
-        <div>
-          <label for="tbhAdminUser">Username Admin Sekolah *</label>
-          <input type="text" id="tbhAdminUser" placeholder="Contoh: admin_sman2">
+
+        <div class="fg-full" style="background:rgba(2,6,23,0.6); border:1px solid rgba(234,179,8,0.35); border-radius:12px; padding:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+            <span style="font-size:12.5px; font-weight:800; color:#fde047;">🔐 Akun Admin Sekolah (Otomatis)</span>
+            <button type="button" class="btn btn-outline btn-xs" onclick="regenerateKredensialSekolah()" style="border-color:#eab308; color:#fde047;">
+              🔄 Generate Ulang
+            </button>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label for="tbhAdminUser">Username Admin *</label>
+              <input type="text" id="tbhAdminUser" oninput="_tbhUserManualEdited = true;" style="font-family:monospace; color:#38bdf8; font-weight:700;">
+            </div>
+            <div>
+              <label for="tbhAdminPass">Password Admin *</label>
+              <input type="text" id="tbhAdminPass" style="font-family:monospace; color:#fde047; font-weight:700;">
+            </div>
+          </div>
         </div>
-        <div>
-          <label for="tbhAdminPass">Password Admin Sekolah *</label>
-          <input type="text" id="tbhAdminPass" value="123">
-        </div>
+
         <div>
           <label for="tbhRadius">Radius Presensi (Meter)</label>
           <input type="number" id="tbhRadius" value="150">
@@ -17856,17 +18507,66 @@
             <option value="YA">YA (Ketat GPS)</option>
           </select>
         </div>
+
+        <div class="fg-full" style="border-top:1px solid rgba(255,255,255,0.08); padding-top:10px; margin-top:4px;">
+          <div style="font-size:11.5px; font-weight:700; color:#94a3b8; margin-bottom:6px;">🗄️ Proyek Supabase Khusus Sekolah Ini (Opsional — Kosongkan untuk isolasi otomatis per sekolah)</div>
+          <div class="form-grid">
+            <div>
+              <input type="text" id="tbhSbUrl" placeholder="Supabase URL khusus (opsional)">
+            </div>
+            <div>
+              <input type="text" id="tbhSbKey" placeholder="Supabase Anon Key khusus (opsional)">
+            </div>
+          </div>
+        </div>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
         <button type="button" class="btn btn-outline" onclick="tutupModalTambahSekolah()">Batal</button>
-        <button type="button" class="btn btn-primary" onclick="simpanSekolahBaru()">💾 Simpan Sekolah</button>
+        <button type="button" class="btn btn-primary" onclick="simpanSekolahBaru()">💾 Simpan &amp; Buat Akun Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL INFO KREDENSIAL SEKOLAH BARU ================= -->
+  <div id="modalKredensialSekolahBaru" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.88); backdrop-filter:blur(10px); padding:16px;">
+    <div class="modal-box" style="max-width:480px; width:100%; border:1px solid rgba(16, 185, 129, 0.5); box-shadow:0 20px 50px rgba(0,0,0,0.85); background:#0f172a; border-radius:18px;">
+      <div style="text-align:center; margin-bottom:14px;">
+        <div style="width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg, #10b981, #059669); color:#fff; font-size:26px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:8px;">✅</div>
+        <h3 style="margin:0; font-size:18px; font-weight:800; color:#34d399;">Sekolah Berhasil Didaftarkan!</h3>
+        <p id="resSekolahNama" style="margin:4px 0 0; font-size:14px; font-weight:700; color:#f8fafc;">-</p>
+        <p id="resSekolahNpsn" style="margin:2px 0 0; font-size:11.5px; color:#94a3b8;">-</p>
+      </div>
+
+      <div style="background:rgba(2,6,23,0.75); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:14px; font-size:13px; line-height:1.7;">
+        <div style="display:flex; justify-content:space-between; gap:8px;">
+          <span style="color:#94a3b8;">👤 Username Admin:</span>
+          <b id="resSekolahUser" style="color:#38bdf8; font-family:monospace; font-size:14px;">-</b>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:8px; margin-top:4px;">
+          <span style="color:#94a3b8;">🔑 Password Admin:</span>
+          <b id="resSekolahPass" style="color:#fde047; font-family:monospace; font-size:14px;">-</b>
+        </div>
+        <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);">
+          <div style="color:#94a3b8; font-size:11.5px;">🔗 Link Khusus Sekolah (Siswa &amp; Admin):</div>
+          <div id="resSekolahLink" style="color:#34d399; font-family:monospace; font-size:11.5px; word-break:break-all; margin-top:2px;">-</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="salinInfoKredensialSekolahBaru()" style="flex:1; font-weight:700;">
+          📋 Salin Akun &amp; Link
+        </button>
+        <button type="button" class="btn btn-outline" onclick="tutupModalKredensialSekolahBaru(); if(_lastCreatedSchoolObj) masukSebagaiAdminSekolah(_lastCreatedSchoolObj.id);" style="border-color:#38bdf8; color:#38bdf8;">
+          🚀 Kelola Sekolah
+        </button>
+        <button type="button" class="btn btn-outline" onclick="tutupModalKredensialSekolahBaru()">Tutup</button>
       </div>
     </div>
   </div>
 
   <!-- ================= MODAL EDIT SEKOLAH ================= -->
-  <div id="modalEditSekolah" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
+  <div id="modalEditSekolah" class="modal hidden" style="align-items:center; justify-content:center; display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:16px;">
     <div class="modal-box" style="max-width:540px; width:100%; border:1px solid rgba(245, 158, 11, 0.4); max-height:90vh; overflow-y:auto; background:#0f172a; border-radius:18px;">
       <h3 style="margin:0 0 6px 0; font-size:18px; font-weight:800; color:#fbbf24;">✏️ Edit Data Sekolah</h3>
       <p style="margin:0 0 16px 0; font-size:12px; color:#94a3b8;">Ubah informasi sekolah, status, dan reset password admin.</p>
@@ -17912,6 +18612,17 @@
         <div>
           <label for="edtRadius">Radius Meter</label>
           <input type="number" id="edtRadius">
+        </div>
+        <div class="fg-full" style="border-top:1px solid rgba(255,255,255,0.08); padding-top:10px; margin-top:4px;">
+          <div style="font-size:11.5px; font-weight:700; color:#94a3b8; margin-bottom:6px;">🗄️ Proyek Supabase Khusus Sekolah Ini (Opsional)</div>
+          <div class="form-grid">
+            <div>
+              <input type="text" id="edtSbUrl" placeholder="Supabase URL khusus (opsional)">
+            </div>
+            <div>
+              <input type="text" id="edtSbKey" placeholder="Supabase Anon Key khusus (opsional)">
+            </div>
+          </div>
         </div>
       </div>
 

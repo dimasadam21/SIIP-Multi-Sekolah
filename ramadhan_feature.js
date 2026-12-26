@@ -740,6 +740,10 @@ function getHariRamadhanSaatIni() {
 // ==============================================================================
 // 4. SINKRONISASI DATA KEGIATAN & PENGATURAN RAMADHAN
 // ==============================================================================
+function _rmdStorage() {
+  return window.schoolStorage || window.klonStorage;
+}
+
 async function muatPengaturanRamadhan() {
   var needsMigration = false;
   try {
@@ -767,7 +771,7 @@ async function muatPengaturanRamadhan() {
     console.warn('Gagal membaca pengaturan Ramadhan dari Supabase, menggunakan lokal:', e);
   }
 
-  var localCfg = klonStorage.getItem('ramadhan_config');
+  var localCfg = _rmdStorage().getItem('ramadhan_config');
   if (localCfg) {
     try {
       var parsedCfg = JSON.parse(localCfg);
@@ -786,7 +790,7 @@ async function muatPengaturanRamadhan() {
   }
 
   if (needsMigration) {
-    klonStorage.setItem('ramadhan_config', JSON.stringify(RAMADHAN_CONFIG));
+    _rmdStorage().setItem('ramadhan_config', JSON.stringify(RAMADHAN_CONFIG));
     if (typeof sbFetch === 'function') {
       try {
         sbFetch('pengaturan', {
@@ -805,7 +809,7 @@ async function muatPengaturanRamadhan() {
 
 async function simpanPengaturanRamadhanKeSupabase(newCfg) {
   RAMADHAN_CONFIG = Object.assign(RAMADHAN_CONFIG, newCfg);
-  klonStorage.setItem('ramadhan_config', JSON.stringify(RAMADHAN_CONFIG));
+  _rmdStorage().setItem('ramadhan_config', JSON.stringify(RAMADHAN_CONFIG));
 
   if (typeof sbFetch === 'function') {
     var params = [
@@ -829,7 +833,7 @@ async function simpanPengaturanRamadhanKeSupabase(newCfg) {
 
 async function muatDaftarKegiatanRamadhan() {
   // Cek cache lokal dulu
-  var localList = klonStorage.getItem('ramadhan_kegiatan_30');
+  var localList = _rmdStorage().getItem('ramadhan_kegiatan_30');
   if (localList) {
     try {
       var parsed = JSON.parse(localList);
@@ -856,7 +860,7 @@ async function muatDaftarKegiatanRamadhan() {
             RAMADHAN_KEGIATAN_LIST[idx].deskripsi = row.deskripsi || RAMADHAN_KEGIATAN_LIST[idx].deskripsi;
           }
         });
-        klonStorage.setItem('ramadhan_kegiatan_30', JSON.stringify(RAMADHAN_KEGIATAN_LIST));
+        _rmdStorage().setItem('ramadhan_kegiatan_30', JSON.stringify(RAMADHAN_KEGIATAN_LIST));
       } else {
         // Belum ada data di database, seed otomatis jika memungkinkan
         seedKegiatanRamadhanKeSupabase();
@@ -896,7 +900,7 @@ async function simpanSatuKegiatanRamadhan(hariKe, judul, deskripsi) {
     RAMADHAN_KEGIATAN_LIST[idx].judul = judul;
     RAMADHAN_KEGIATAN_LIST[idx].deskripsi = deskripsi;
   }
-  klonStorage.setItem('ramadhan_kegiatan_30', JSON.stringify(RAMADHAN_KEGIATAN_LIST));
+  _rmdStorage().setItem('ramadhan_kegiatan_30', JSON.stringify(RAMADHAN_KEGIATAN_LIST));
 
   if (typeof sbFetch === 'function') {
     try {
@@ -955,51 +959,34 @@ function kompresGambarCanvas(file, maxDimension, quality) {
 }
 
 async function uploadFileRamadhanKeStorage(fileOrBlob, fileName, mimeType) {
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  var sbCfg = (typeof getActiveSbConfig === 'function') ? getActiveSbConfig() : { url: SUPABASE_URL, key: SUPABASE_ANON_KEY, bucket: SUPABASE_STORAGE_BUCKET, sekolahId: 'SCH_001' };
+  if (!sbCfg.url || !sbCfg.key) {
     throw new Error('Konfigurasi Supabase tidak ditemukan.');
   }
 
-  var candidateBuckets = [SUPABASE_STORAGE_BUCKET];
-  if (SUPABASE_STORAGE_BUCKET !== 'foto_absen') candidateBuckets.push('foto_absen');
-  if (SUPABASE_STORAGE_BUCKET !== 'foto_absen_kloning') candidateBuckets.push('foto_absen_kloning');
-  var tried = [];
-  var lastErr = '';
+  var curBucket = (sbCfg.bucket || 'foto_absen_multi').trim();
+  var objectPath = (sbCfg.sekolahId || 'SCH_001') + '/ramadhan/' + fileName;
+  var uploadUrl = sbCfg.url + '/storage/v1/object/' + curBucket + '/' + objectPath;
 
-  for (var bIdx = 0; bIdx < candidateBuckets.length; bIdx++) {
-    var curBucket = (candidateBuckets[bIdx] || '').trim();
-    if (!curBucket || tried.indexOf(curBucket) !== -1) continue;
-    tried.push(curBucket);
+  try {
+    var res = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: {
+        'apikey': sbCfg.key,
+        'Authorization': 'Bearer ' + sbCfg.key,
+        'Content-Type': mimeType || 'application/octet-stream'
+      },
+      body: fileOrBlob
+    });
 
-    var uploadUrl = SUPABASE_URL + '/storage/v1/object/' + curBucket + '/' + fileName;
-    try {
-      var res = await fetch(uploadUrl, {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-          'Content-Type': mimeType || 'application/octet-stream'
-        },
-        body: fileOrBlob
-      });
-
-      if (res.ok) {
-        if (SUPABASE_STORAGE_BUCKET !== curBucket) {
-          SUPABASE_STORAGE_BUCKET = curBucket;
-          try { klonStorage.setItem('sb_custom_bucket', curBucket); } catch(e){}
-        }
-        return SUPABASE_URL + '/storage/v1/object/public/' + curBucket + '/' + fileName;
-      }
-      var err = await res.text();
-      lastErr = err;
-      if (err.indexOf('NoSuchBucket') === -1 && err.indexOf('Bucket not found') === -1) {
-        break;
-      }
-    } catch (e) {
-      lastErr = e.message;
+    if (res.ok) {
+      return sbCfg.url + '/storage/v1/object/public/' + curBucket + '/' + objectPath;
     }
+    var err = await res.text();
+    throw new Error(err);
+  } catch (e) {
+    throw new Error('Gagal mengunggah file ke cloud: ' + e.message);
   }
-
-  throw new Error('Gagal mengunggah file ke cloud: ' + lastErr);
 }
 
 // ==============================================================================
@@ -1036,7 +1023,7 @@ function tutupModalRamadhan() {
 
 async function muatSubmissionsSiswaRamadhan(nis) {
   RAMADHAN_SISWA_SUBMISSIONS = {};
-  var local = klonStorage.getItem('ramadhan_sub_' + nis);
+  var local = _rmdStorage().getItem('ramadhan_sub_' + nis);
   if (local) {
     try { RAMADHAN_SISWA_SUBMISSIONS = JSON.parse(local) || {}; } catch (e) {}
   }
@@ -1049,7 +1036,7 @@ async function muatSubmissionsSiswaRamadhan(nis) {
         rows.forEach(function (r) {
           RAMADHAN_SISWA_SUBMISSIONS[r.hari_ke] = r;
         });
-        klonStorage.setItem('ramadhan_sub_' + nis, JSON.stringify(RAMADHAN_SISWA_SUBMISSIONS));
+        _rmdStorage().setItem('ramadhan_sub_' + nis, JSON.stringify(RAMADHAN_SISWA_SUBMISSIONS));
       }
     } catch (err) {
       console.warn('Gagal memuat hasil Ramadhan siswa dari Supabase:', err);
@@ -1435,9 +1422,9 @@ async function simpanJurnalRamadhanSiswa() {
       });
     }
 
-    // Simpan ke cache memori & localStorage
+    // Simpan ke cache memori & localStorage per sekolah
     RAMADHAN_SISWA_SUBMISSIONS[hariKe] = record;
-    klonStorage.setItem('ramadhan_sub_' + SISWA.nis, JSON.stringify(RAMADHAN_SISWA_SUBMISSIONS));
+    _rmdStorage().setItem('ramadhan_sub_' + SISWA.nis, JSON.stringify(RAMADHAN_SISWA_SUBMISSIONS));
 
     tutupFormJurnalRamadhan();
     renderKalenderRamadhanSiswa();
@@ -1608,7 +1595,7 @@ async function resetSemuaKegiatanRamadhanDefault() {
   }
 
   RAMADHAN_KEGIATAN_LIST = JSON.parse(JSON.stringify(DEFAULT_RAMADHAN_KEGIATAN));
-  klonStorage.setItem('ramadhan_kegiatan_30', JSON.stringify(RAMADHAN_KEGIATAN_LIST));
+  _rmdStorage().setItem('ramadhan_kegiatan_30', JSON.stringify(RAMADHAN_KEGIATAN_LIST));
   await seedKegiatanRamadhanKeSupabase();
 
   renderAdminTabelKegiatan30();
@@ -2284,7 +2271,7 @@ async function simpanHasilImporKegiatanRamadhan() {
 
   try {
     RAMADHAN_KEGIATAN_LIST = JSON.parse(JSON.stringify(PARSED_IMPORT_RAMADHAN));
-    klonStorage.setItem('ramadhan_kegiatan_30', JSON.stringify(RAMADHAN_KEGIATAN_LIST));
+    _rmdStorage().setItem('ramadhan_kegiatan_30', JSON.stringify(RAMADHAN_KEGIATAN_LIST));
 
     await seedKegiatanRamadhanKeSupabase();
 
