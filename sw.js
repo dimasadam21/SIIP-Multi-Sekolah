@@ -1,5 +1,5 @@
 // Service Worker untuk S I I P Multi-Sekolah - Sistem Informasi Ibadah Pelajar
-const CACHE_NAME = 'siip-multi-sekolah-v13';
+const CACHE_NAME = 'siip-multi-sekolah-v14';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -45,6 +45,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.endsWith('.apk') || url.pathname.indexOf('/apk/') !== -1) return;
 
   // Network-First untuk dokumen HTML & file JS agar pembaruan data selalu realtime
   const isNetworkFirst = event.request.mode === 'navigate' ||

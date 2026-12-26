@@ -7468,18 +7468,18 @@
           <button id="loginBtn" class="btn btn-primary" style="margin-top:16px;"><span>Masuk Siswa</span></button>
         </div>
 
-        <!-- FITUR INSTAL APLIKASI S I I P -->
+        <!-- FITUR INSTAL APLIKASI S I I P (KHUSUS PER SEKOLAH) -->
         <div id="pwaInstallCard" class="pwa-action-card" onclick="bukaModalInstalApp()" role="button" tabindex="0"
-          title="Klik untuk pasang aplikasi di Android, iPhone atau Komputer">
+          title="Klik untuk pasang aplikasi khusus sekolah ini">
           <div class="pwa-card-icon-box">
-            <img src="icon-192.png" alt="S I I P">
+            <img id="pwaCardLogo" src="icon-192.png" alt="S I I P">
           </div>
           <div class="pwa-card-content">
             <div class="pwa-card-heading">
-              <span class="pwa-card-title">Instal Aplikasi S I I P</span>
-              <span class="pwa-card-pill">App</span>
+              <span class="pwa-card-title" id="pwaCardTitleText">Instal Aplikasi Sekolah</span>
+              <span class="pwa-card-pill">App / APK</span>
             </div>
-            <div class="pwa-card-subtitle">Android • iPhone (iOS) • Komputer</div>
+            <div class="pwa-card-subtitle" id="pwaCardSubText">Android (APK) • iPhone • Komputer</div>
           </div>
           <div class="pwa-card-action">
             <span class="pwa-action-btn">
@@ -9522,62 +9522,65 @@
 
   <!-- ============ MODAL INSTAL APLIKASI CROSS-PLATFORM (ANDROID, IOS, APPLE, PC) ============ -->
   <div id="modalInstalApp" class="modal center hidden" style="z-index: 99999;">
-    <div class="modal-box" style="max-width: 480px; width: 92vw; padding: 22px 20px;">
-      <div class="modal-head" style="align-items: flex-start; margin-bottom: 16px;">
+    <div class="modal-box" style="max-width: 490px; width: 92vw; padding: 22px 20px; background:#ffffff; color:#0f172a;">
+      <div class="modal-head" style="align-items: flex-start; margin-bottom: 14px;">
         <div style="display: flex; align-items: center; gap: 12px;">
-          <img src="icon-192.png" alt="S I I P"
-            style="width: 48px; height: 48px; border-radius: 12px; background: #ffffff; padding: 2px; object-fit: contain; box-shadow: 0 4px 14px rgba(0,0,0,0.35);">
+          <img id="instAppLogo" src="icon-192.png" alt="S I I P"
+            style="width: 48px; height: 48px; border-radius: 12px; background: #f8fafc; padding: 3px; object-fit: contain; border:1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(15,23,42,0.08);">
           <div>
-            <h3 style="font-size: 17px; margin: 0; color: #f8fafc; font-weight: 800;">Pasang Aplikasi S I I P</h3>
-            <p style="font-size: 12px; color: #94a3b8; margin: 2px 0 0 0;">Tersedia untuk Android, iPhone (iOS) &
-              Komputer</p>
+            <h3 id="instAppTitle" style="font-size: 16.5px; margin: 0; color: #0f172a; font-weight: 800;">Pasang Aplikasi S I I P</h3>
+            <p id="instAppSub" style="font-size: 12px; color: #475569; margin: 2px 0 0 0;">Terhubung otomatis ke web &amp; database sekolah ini</p>
           </div>
         </div>
         <button type="button" class="close-x" onclick="tutupModalInstalApp()">&times;</button>
       </div>
 
+      <div id="instSchoolBadge" style="background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; border-radius:10px; padding:8px 12px; font-size:12px; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+        <span>🏫</span><span>Khusus Sekolah: <b id="instSchoolNameTxt">-</b></span>
+      </div>
+
       <!-- TAB NAVIGASI PLATFORM -->
       <div
-        style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(255,255,255,0.06); padding: 4px; border-radius: 12px; margin-bottom: 16px;">
+        style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; margin-bottom: 14px; border:1px solid #e2e8f0;">
         <button type="button" id="tabBtnAndroid" class="btn-plat-tab" onclick="switchPlatTab('android')"
           style="padding: 8px 4px; font-size: 12px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s; background: var(--primary, #10b981); color: #ffffff;">🤖
           Android</button>
         <button type="button" id="tabBtnIos" class="btn-plat-tab" onclick="switchPlatTab('ios')"
-          style="padding: 8px 4px; font-size: 12px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s; background: transparent; color: #94a3b8;">🍎
+          style="padding: 8px 4px; font-size: 12px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s; background: transparent; color: #475569;">🍎
           iOS / Apple</button>
         <button type="button" id="tabBtnPc" class="btn-plat-tab" onclick="switchPlatTab('pc')"
-          style="padding: 8px 4px; font-size: 12px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s; background: transparent; color: #94a3b8;">💻
+          style="padding: 8px 4px; font-size: 12px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s; background: transparent; color: #475569;">💻
           Komputer</button>
       </div>
 
       <!-- KONTEN TAB ANDROID -->
       <div id="contentPlatAndroid" class="plat-content">
         <div
-          style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 12px; padding: 14px; margin-bottom: 14px; text-align: center;">
-          <div style="font-weight: 700; font-size: 14.5px; color: #34d399; margin-bottom: 4px;">Download & Pasang di
-            Android</div>
-          <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 14px;">Tersedia paket aplikasi APK resmi yang dapat
-            langsung diunduh dan dipasang di seluruh tipe HP Android.</p>
+          style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px; padding: 14px; margin-bottom: 12px; text-align: center;">
+          <div style="font-weight: 800; font-size: 14.5px; color: #065f46; margin-bottom: 4px;">Download &amp; Pasang di Android</div>
+          <p id="instAndroidDesc" style="font-size: 12px; color: #334155; margin: 0 0 12px 0; line-height:1.45;">
+            File APK ini disiapkan khusus untuk langsung membuka web &amp; database sekolah ini tanpa perlu memilih sekolah lagi.</p>
 
-          <a href="SIIP_Presensi_Ibadah.apk" download="SIIP_Presensi_Ibadah.apk" class="btn btn-primary"
-            style="text-decoration: none; width: 100%; padding: 12px; font-weight: 700; font-size: 14px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; box-sizing: border-box;">
-            <span>📥</span><span>Download File APK Siap Pasang (0.6 MB)</span>
+          <a id="btnDownloadApkSekolah" href="SIIP_Multi_Sekolah.apk" download="SIIP_Multi_Sekolah.apk" class="btn btn-primary"
+            style="text-decoration: none; width: 100%; padding: 12px; font-weight: 700; font-size: 13.5px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; box-sizing: border-box;">
+            <span>📥</span><span id="instApkBtnLabel">Download File APK Sekolah</span>
           </a>
 
+          <div id="instApkInfoNote" style="font-size:11px; color:#047857; margin-bottom:10px; font-weight:600;"></div>
+
           <button type="button" id="btnPromptInstallAndroid" class="btn btn-outline" onclick="triggerPwaPromptAction()"
-            style="width: 100%; padding: 10px; font-weight: 700; font-size: 12.5px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box;">
-            <span>📲</span><span>Atau Pasang Langsung via Browser (PWA)</span>
+            style="width: 100%; padding: 10px; font-weight: 700; font-size: 12.5px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; background:#ffffff; color:#0f172a; border:1.5px solid #cbd5e1;">
+            <span>📲</span><span id="instPwaBtnLabel">Pasang Instan via Browser (WebAPK Khusus Sekolah Ini)</span>
           </button>
         </div>
         <div
-          style="font-size: 12px; color: #94a3b8; line-height: 1.6; background: rgba(255,255,255,0.03); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.07);">
-          <div style="font-weight: 700; color: #e2e8f0; margin-bottom: 6px;">💡 Panduan Instalasi File APK:</div>
-          <ol style="margin-left: 18px; padding-left: 0;">
-            <li>Klik tombol hijau <b>"Download File APK Siap Pasang"</b> di atas.</li>
-            <li>Setelah unduhan selesai, buka notifikasi atau file <b>SIIP_Presensi_Ibadah.apk</b>.</li>
-            <li>Pilih <b>Instal</b>. Jika muncul pesan "Sumber tidak dikenal", pilih <b>Izinkan</b> atau <b>Tetap
-                Instal</b>.</li>
-            <li>Selesai! Aplikasi S I I P siap digunakan untuk presensi, Al-Qur'an, dan fitur ibadah lainnya.</li>
+          style="font-size: 12px; color: #334155; line-height: 1.6; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0;">
+          <div style="font-weight: 700; color: #0f172a; margin-bottom: 6px;">💡 Panduan Instalasi File APK:</div>
+          <ol style="margin-left: 18px; padding-left: 0; color:#334155;">
+            <li>Klik tombol hijau <b>Download File APK</b> di atas.</li>
+            <li>Buka file APK yang terunduh (<b id="instApkGuideName">SIIP_Sekolah.apk</b>).</li>
+            <li>Pilih <b>Instal</b>. Jika diminta izin sumber tidak dikenal, pilih <b>Izinkan</b>.</li>
+            <li>Selesai! Saat dibuka, aplikasi langsung terhubung ke web &amp; database sekolah ini.</li>
           </ol>
         </div>
       </div>
@@ -9585,45 +9588,38 @@
       <!-- KONTEN TAB IOS / IPHONE / IPAD -->
       <div id="contentPlatIos" class="plat-content hidden">
         <div
-          style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(96, 165, 250, 0.25); border-radius: 12px; padding: 14px; margin-bottom: 14px;">
-          <div style="font-weight: 700; font-size: 14px; color: #60a5fa; margin-bottom: 4px; text-align: center;">Cara
+          style="background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 14px; padding: 14px; margin-bottom: 12px;">
+          <div style="font-weight: 800; font-size: 14px; color: #1e40af; margin-bottom: 4px; text-align: center;">Cara
             Pasang di iPhone / iPad (Apple iOS)</div>
-          <p style="font-size: 12px; color: #cbd5e1; text-align: center; margin-bottom: 14px;">Apple mendukung instalasi
-            aplikasi web instan via browser bawaan <b>Safari</b>:</p>
-          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: #e2e8f0;">
+          <p style="font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px;">Apple mendukung instalasi
+            aplikasi instan khusus sekolah ini via browser bawaan <b>Safari</b>:</p>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: #1e293b;">
             <div style="display: flex; gap: 10px; align-items: flex-start;">
               <div
-                style="background: rgba(96, 165, 250, 0.2); color: #93c5fd; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 11px;">
+                style="background: #dbeafe; color: #1d4ed8; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 11px;">
                 1</div>
-              <div>Buka link ini menggunakan browser resmi iPhone yaitu <b>Safari</b>.</div>
+              <div>Buka link khusus sekolah ini di browser resmi iPhone yaitu <b>Safari</b>.</div>
             </div>
             <div style="display: flex; gap: 10px; align-items: flex-start;">
               <div
-                style="background: rgba(96, 165, 250, 0.2); color: #93c5fd; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 11px;">
+                style="background: #dbeafe; color: #1d4ed8; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 11px;">
                 2</div>
               <div>Ketuk tombol <b>Bagikan (Share)</b> <span
-                  style="display: inline-block; padding: 1px 6px; background: rgba(255,255,255,0.15); border-radius: 5px; font-size: 13px;">📤</span>
+                  style="display: inline-block; padding: 1px 6px; background: #e2e8f0; border-radius: 5px; font-size: 13px;">📤</span>
                 di bilah menu bawah Safari.</div>
             </div>
             <div style="display: flex; gap: 10px; align-items: flex-start;">
               <div
-                style="background: rgba(96, 165, 250, 0.2); color: #93c5fd; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 11px;">
+                style="background: #dbeafe; color: #1d4ed8; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 11px;">
                 3</div>
-              <div>Gulir ke bawah dan ketuk menu <b>"Tambahkan ke Layar Utama"</b> (<i>Add to Home Screen</i> <span
-                  style="display: inline-block; padding: 1px 6px; background: rgba(255,255,255,0.15); border-radius: 5px; font-size: 13px;">➕</span>).
-              </div>
+              <div>Gulir ke bawah dan ketuk <b>"Tambahkan ke Layar Utama"</b> (<i>Add to Home Screen</i>).</div>
             </div>
             <div style="display: flex; gap: 10px; align-items: flex-start;">
               <div
-                style="background: rgba(96, 165, 250, 0.2); color: #93c5fd; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 11px;">
+                style="background: #dbeafe; color: #1d4ed8; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: 11px;">
                 4</div>
-              <div>Ketuk tombol <b>"Tambah"</b> (<i>Add</i>) di pojok kanan atas layar iPhone Anda.</div>
+              <div>Ketuk <b>"Tambah"</b> (<i>Add</i>) — ikon aplikasi khusus sekolah ini langsung terpasang!</div>
             </div>
-          </div>
-          <div
-            style="margin-top: 12px; font-size: 11.5px; color: #34d399; background: rgba(16,185,129,0.1); padding: 8px 10px; border-radius: 8px; border: 1px dashed rgba(52,211,153,0.3);">
-            ✨ <b>Selesai!</b> Ikon resmi S I I P akan muncul di layar utama iPhone Anda dan berjalan layar penuh
-            (<i>full screen</i>) tanpa navigasi browser, persis seperti aplikasi App Store!
           </div>
         </div>
       </div>
@@ -9631,25 +9627,20 @@
       <!-- KONTEN TAB KOMPUTER / MAC / WINDOWS -->
       <div id="contentPlatPc" class="plat-content hidden">
         <div
-          style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(167, 139, 250, 0.25); border-radius: 12px; padding: 14px; margin-bottom: 14px;">
-          <div style="font-weight: 700; font-size: 14px; color: #a78bfa; margin-bottom: 4px; text-align: center;">Pasang
-            di Komputer / Laptop (Windows & Mac)</div>
-          <p style="font-size: 12px; color: #cbd5e1; text-align: center; margin-bottom: 12px;">Dapat dipasang menjadi
-            aplikasi mandiri (<i>Desktop App</i>) tanpa emulator:</p>
-          <ol style="margin-left: 18px; padding-left: 0; font-size: 12px; color: #cbd5e1; line-height: 1.6;">
-            <li>Buka di browser <b>Google Chrome</b>, <b>Microsoft Edge</b>, atau <b>Safari Mac</b>.</li>
-            <li>Lihat di sebelah kanan kolom URL / address bar, klik ikon <b>Instal</b> <span
-                style="display:inline-block; padding:1px 5px; background:rgba(255,255,255,0.15); border-radius:4px;">💻
-                / 📥</span>.</li>
-            <li>Atau klik menu titik tiga di browser &rarr; <b>Simpan dan bagikan</b> &rarr; <b>Instal S I I P...</b>
-            </li>
-            <li>Aplikasi akan langsung memiliki shortcut di Desktop & Start Menu komputer Anda.</li>
+          style="background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px; padding: 14px; margin-bottom: 12px;">
+          <div style="font-weight: 800; font-size: 14px; color: #5b21b6; margin-bottom: 4px; text-align: center;">Pasang
+            di Komputer / Laptop (Windows &amp; Mac)</div>
+          <p style="font-size: 12px; color: #334155; text-align: center; margin-bottom: 12px;">Jadikan web sekolah ini aplikasi mandiri di Desktop tanpa emulator:</p>
+          <ol style="margin-left: 18px; padding-left: 0; font-size: 12px; color: #1e293b; line-height: 1.6;">
+            <li>Buka link sekolah ini di <b>Google Chrome</b>, <b>Microsoft Edge</b>, atau <b>Safari Mac</b>.</li>
+            <li>Di kanan kolom alamat URL, klik ikon <b>Instal Aplikasi</b> (💻 / 📥), atau menu titik tiga &rarr; <b>Instal S I I P</b>.</li>
+            <li>Aplikasi langsung memiliki shortcut khusus sekolah di Desktop &amp; Start Menu.</li>
           </ol>
         </div>
       </div>
 
       <button type="button" class="btn btn-outline" onclick="tutupModalInstalApp()"
-        style="width: 100%; margin-top: 6px; padding: 10px; font-size: 13px;">Tutup</button>
+        style="width: 100%; margin-top: 6px; padding: 10px; font-size: 13px; background:#ffffff; color:#0f172a; border:1.5px solid #cbd5e1;">Tutup</button>
     </div>
   </div>
 
@@ -17969,13 +17960,131 @@
       return 'pc';
     }
 
-    function bukaModalInstalApp() {
+    var _apkManifestCache = null;
+
+    async function loadApkManifestMap() {
+      if (_apkManifestCache) return _apkManifestCache;
+      try {
+        var r = await fetch('apk/apk_manifest.json?v=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) {
+          _apkManifestCache = await r.json();
+          return _apkManifestCache;
+        }
+      } catch (e) { }
+      return null;
+    }
+
+    function slugifySchoolFileName(nama) {
+      return String(nama || 'Sekolah').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 32) || 'Sekolah';
+    }
+
+    var _lastManifestBlobUrl = null;
+    function updateDynamicPwaManifest(sObj) {
+      try {
+        if (!sObj) return;
+        var origin = (window.location.origin && window.location.origin !== 'null' && window.location.protocol !== 'file:')
+          ? window.location.origin
+          : 'https://siip-multi-sekolah.vercel.app';
+        var startUrl = origin + '/?sekolah=' + encodeURIComponent(sObj.id);
+        var shortNm = String(sObj.nama || sObj.id)
+          .replace(/Sekolah Menengah Kejuruan Negeri/ig, 'SMKN')
+          .replace(/Sekolah Menengah Atas Negeri/ig, 'SMAN')
+          .replace(/Sekolah Menengah Pertama Negeri/ig, 'SMPN')
+          .slice(0, 20);
+        var logoIcon = origin + '/icon-192.png';
+        if (sObj.logo && typeof sObj.logo === 'string') {
+          if (sObj.logo.indexOf('http') === 0) logoIcon = sObj.logo;
+          else if (sObj.logo.indexOf('data:') !== 0) logoIcon = origin + '/' + sObj.logo.replace(/^\.?\//, '');
+        }
+        var dynManifest = {
+          id: 'siip-' + String(sObj.id || '').toLowerCase(),
+          name: 'S I I P • ' + sObj.nama,
+          short_name: 'SIIP ' + shortNm,
+          description: 'Aplikasi Presensi Ibadah Pelajar khusus ' + sObj.nama,
+          start_url: startUrl,
+          scope: origin + '/',
+          display: 'standalone',
+          background_color: '#060b17',
+          theme_color: '#059669',
+          orientation: 'portrait-primary',
+          lang: 'id',
+          icons: [
+            { src: logoIcon, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: origin + '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: origin + '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          ]
+        };
+        var linkEl = document.querySelector('link[rel="manifest"]');
+        if (linkEl) {
+          var blob = new Blob([JSON.stringify(dynManifest)], { type: 'application/manifest+json' });
+          if (_lastManifestBlobUrl) { try { URL.revokeObjectURL(_lastManifestBlobUrl); } catch (e) { } }
+          _lastManifestBlobUrl = URL.createObjectURL(blob);
+          linkEl.setAttribute('href', _lastManifestBlobUrl);
+        }
+      } catch (e) { }
+    }
+
+    async function resolveSchoolApkInfo(sObj) {
+      if (!sObj) return null;
+      var man = await loadApkManifestMap();
+      if (man && man.schools && man.schools[sObj.id]) {
+        return man.schools[sObj.id];
+      }
+      // Fallback cek HEAD langsung ke apk/SIIP_<id>.apk
+      var cand = 'apk/SIIP_' + encodeURIComponent(sObj.id) + '.apk';
+      try {
+        var r = await fetch(cand, { method: 'HEAD' });
+        if (r.ok) {
+          return { file: cand, name: 'SIIP ' + sObj.nama, url: getSchoolAccessLink(sObj.id), size_mb: '1.2' };
+        }
+      } catch (e) { }
+      return null;
+    }
+
+    async function bukaModalInstalApp() {
       var m = $('modalInstalApp');
       if (!m) return;
+      var sObj = (typeof findSekolahById === 'function') ? (findSekolahById(getSekolahAktifId()) || DAFTAR_SEKOLAH[0]) : null;
+      var namaSek = (sObj && sObj.nama) ? sObj.nama : 'S I I P';
+      var logoSrc = (sObj && sObj.logo) ? sObj.logo : 'icon-192.png';
+
+      if ($('instAppLogo')) $('instAppLogo').src = logoSrc;
+      if ($('instAppTitle')) $('instAppTitle').textContent = 'Pasang Aplikasi S I I P';
+      if ($('instAppSub')) $('instAppSub').textContent = 'Terhubung otomatis ke ' + namaSek;
+      if ($('instSchoolNameTxt')) $('instSchoolNameTxt').textContent = namaSek;
+
+      var apkBtn = $('btnDownloadApkSekolah');
+      var apkLbl = $('instApkBtnLabel');
+      var apkNote = $('instApkInfoNote');
+      var guideName = $('instApkGuideName');
+      var pwaBtnLbl = $('instPwaBtnLabel');
+      if (pwaBtnLbl) pwaBtnLbl.textContent = 'Pasang Instan via Browser (Khusus ' + namaSek + ')';
+
+      var slugFile = 'SIIP_' + slugifySchoolFileName(namaSek) + '.apk';
+      if (apkLbl) apkLbl.textContent = 'Menyiapkan APK ' + namaSek + '...';
+      if (apkNote) apkNote.textContent = '';
+
       var plat = detectPlatform();
       switchPlatTab(plat);
       m.classList.remove('hidden');
       m.style.setProperty('display', 'flex', 'important');
+
+      var apkInfo = await resolveSchoolApkInfo(sObj);
+      if (apkBtn) {
+        if (apkInfo && apkInfo.file) {
+          apkBtn.setAttribute('href', apkInfo.file);
+          apkBtn.setAttribute('download', slugFile);
+          if (apkLbl) apkLbl.textContent = 'Download APK Khusus ' + namaSek + ' (' + (apkInfo.size_mb || '1.2') + ' MB)';
+          if (apkNote) apkNote.innerHTML = '✅ Paket APK khusus <b>' + esc(namaSek) + '</b> tersedia — otomatis membuka web &amp; database sekolah ini.';
+          if (guideName) guideName.textContent = slugFile;
+        } else {
+          apkBtn.setAttribute('href', 'SIIP_Multi_Sekolah.apk');
+          apkBtn.setAttribute('download', 'SIIP_Multi_Sekolah.apk');
+          if (apkLbl) apkLbl.textContent = 'Download APK Multi-Sekolah (Alternatif 1.2 MB)';
+          if (apkNote) apkNote.innerHTML = '💡 Untuk <b>' + esc(namaSek) + '</b>, gunakan tombol <b>"Pasang Instan via Browser"</b> di bawah agar langsung mengunci link khusus sekolah ini.';
+          if (guideName) guideName.textContent = 'SIIP_Multi_Sekolah.apk';
+        }
+      }
     }
 
     function tutupModalInstalApp() {
@@ -17996,7 +18105,7 @@
             btn.style.color = '#ffffff';
           } else {
             btn.style.background = 'transparent';
-            btn.style.color = '#94a3b8';
+            btn.style.color = '#475569';
           }
         }
         if (content) {
@@ -18790,10 +18899,23 @@
             };
           });
           simpanDaftarSekolahStorage();
+          var wantedId = (window.APK_FORCED_SEKOLAH_ID || window._PENDING_URL_SEKOLAH || '').trim();
+          var switchedFromPending = false;
+          if (wantedId) {
+            var matchedWanted = findSekolahById(wantedId) || DAFTAR_SEKOLAH.find(function (x) { return String(x.npsn || '').trim() === wantedId; });
+            if (matchedWanted && matchedWanted.id !== SEKOLAH_AKTIF_ID) {
+              SEKOLAH_AKTIF_ID = matchedWanted.id;
+              try { klonStorage.setItem('sekolah_terpilih', matchedWanted.id); } catch (e) { }
+              switchedFromPending = true;
+            }
+          }
           if (!findSekolahById(SEKOLAH_AKTIF_ID) && DAFTAR_SEKOLAH.length) {
             SEKOLAH_AKTIF_ID = DAFTAR_SEKOLAH[0].id;
           }
           terapkanSekolahAktifKeUI();
+          if (switchedFromPending) {
+            gas().withSuccessHandler(function (info) { if (info && info.success) terapkanInfoPublikKeUI(info); }).withFailureHandler(function () { }).getInfoPublik();
+          }
           if (IS_SUPER_ADMIN) renderSuperAdminDashboard();
         }
       } catch (e) { }
@@ -18864,11 +18986,13 @@
         simpanDaftarSekolahStorage();
       }
 
-      // 3. Cek parameter URL (?sekolah=SCH_XXX atau ?npsn=XXXX)
+      // 3. Cek APK Sekolah Bawaan atau Parameter URL (?sekolah=SCH_XXX atau ?npsn=XXXX)
       var urlApplied = false;
       try {
         var params = new URLSearchParams(window.location.search);
-        var qSekolah = (params.get('sekolah') || params.get('school') || params.get('kode') || '').trim();
+        var qUrl = (params.get('sekolah') || params.get('school') || params.get('kode') || '').trim();
+        var qSekolah = ((window.APK_FORCED_SEKOLAH_ID || '') + '').trim() || qUrl;
+        window._PENDING_URL_SEKOLAH = qSekolah;
         if (qSekolah) {
           var byId = findSekolahById(qSekolah);
           var byNpsn = DAFTAR_SEKOLAH.find(function (s) { return String(s.npsn || '').trim() === qSekolah; });
@@ -18946,6 +19070,13 @@
       if ($('loginSchool')) $('loginSchool').textContent = s.nama;
       if ($('adminSchool')) $('adminSchool').textContent = s.nama;
       if ($('dashSchool')) $('dashSchool').textContent = s.nama;
+      try { document.title = 'S I I P • ' + s.nama; } catch (e) { }
+
+      // Update kartu Instal Aplikasi agar spesifik ke sekolah yang dituju
+      if ($('pwaCardLogo')) $('pwaCardLogo').src = s.logo || 'icon-192.png';
+      if ($('pwaCardTitleText')) $('pwaCardTitleText').textContent = 'Instal App • ' + s.nama;
+      if ($('pwaCardSubText')) $('pwaCardSubText').textContent = 'APK Khusus Sekolah Ini • iOS • PC';
+      updateDynamicPwaManifest(s);
 
       // Update input pengaturan nama sekolah
       if ($('setNama')) $('setNama').value = s.nama;
@@ -19499,6 +19630,25 @@
       }
     }
 
+    async function downloadApkDariSuperAdmin(id) {
+      var s = findSekolahById(id);
+      if (!s) return;
+      var apkInfo = await resolveSchoolApkInfo(s);
+      if (apkInfo && apkInfo.file) {
+        var a = document.createElement('a');
+        a.href = apkInfo.file;
+        a.download = 'SIIP_' + slugifySchoolFileName(s.nama) + '.apk';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast('📥 Mengunduh APK khusus ' + s.nama + '!', 'ok');
+      } else {
+        var cmd = 'powershell -ExecutionPolicy Bypass -File build_apk\\build_all_schools.ps1';
+        try { navigator.clipboard.writeText(cmd); } catch (e) { }
+        toast('APK khusus ' + s.nama + ' belum digenerate. Perintah build disalin: jalankan build_apk\\build_all_schools.ps1 di PC lalu push folder apk/.', 'info', 6000);
+      }
+    }
+
     function renderDaftarSekolahSuperAdmin() {
       var cont = $('saListSekolahContainer');
       if (!cont) return;
@@ -19568,6 +19718,9 @@
         h += '      </button>';
         h += '      <button type="button" class="btn btn-outline btn-sm" onclick="bukaModalFiturSekolah(\'' + esc(s.id) + '\')" style="border-color:#10b981; color:#34d399; font-weight:700;">';
         h += '        <span>🧩 + Fitur Tambahan</span>';
+        h += '      </button>';
+        h += '      <button type="button" class="btn btn-outline btn-sm" onclick="downloadApkDariSuperAdmin(\'' + esc(s.id) + '\')" style="border-color:#a855f7; color:#c084fc;">';
+        h += '        <span>📱 APK Sekolah</span>';
         h += '      </button>';
         h += '      <button type="button" class="btn btn-outline btn-sm" onclick="salinLinkSekolah(\'' + esc(s.id) + '\')" style="border-color:#38bdf8; color:#38bdf8;">';
         h += '        <span>🔗 Salin Link</span>';

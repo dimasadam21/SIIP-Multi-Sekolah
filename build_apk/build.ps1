@@ -1,9 +1,15 @@
-param(
+﻿param(
     [string]$AppUrl = "https://siip-multi-sekolah.vercel.app",
     [string]$PackageName = "com.siip.multisekolah",
     [string]$AppName = "SIIP Multi-Sekolah",
-    [string]$OutputApkName = "SIIP_Multi_Sekolah.apk"
+    [string]$OutputApkName = "SIIP_Multi_Sekolah.apk",
+    [string]$SchoolId = "",
+    [string]$IconFile = "icon-512.png"
 )
+
+if ($SchoolId -and $AppUrl -eq "https://siip-multi-sekolah.vercel.app") {
+    $AppUrl = "https://siip-multi-sekolah.vercel.app/?sekolah=$SchoolId"
+}
 
 $ErrorActionPreference = "Stop"
 
@@ -50,9 +56,20 @@ foreach ($f in $webFiles) {
     }
 }
 
+if ($SchoolId) {
+    $cfgAsset = "$BuildDir\assets\config.js"
+    if (Test-Path $cfgAsset) {
+        $safeSchool = $SchoolId.Replace('"', '\"')
+        Add-Content -Path $cfgAsset -Value "`nwindow.APK_FORCED_SEKOLAH_ID = `"$safeSchool`";" -Encoding UTF8
+    }
+}
+
 Write-Host "=== GENERATING MIPMAP ICONS ==="
 Add-Type -AssemblyName System.Drawing
-$iconSource = Join-Path $Root "icon-512.png"
+$iconSource = Join-Path $Root $IconFile
+if (-not (Test-Path $iconSource)) {
+    $iconSource = Join-Path $Root "icon-512.png"
+}
 $srcImg = [System.Drawing.Image]::FromFile($iconSource)
 
 function Make-Mipmap {
@@ -82,11 +99,12 @@ function Write-Utf8NoBom {
 }
 
 Write-Host "=== CREATING ANDROID RESOURCE FILES ==="
+$SafeXmlAppName = [System.Security.SecurityElement]::Escape($AppName)
 # strings.xml
 Write-Utf8NoBom -path "$BuildDir\res\values\strings.xml" -content @"
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">$AppName</string>
+    <string name="app_name">$SafeXmlAppName</string>
 </resources>
 "@
 
@@ -168,6 +186,7 @@ public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 1001;
     private static final int PERMISSION_REQ_CODE = 2002;
     private static final String APP_URL = "$AppUrl";
+    private static final String OFFLINE_URL = "file:///android_asset/index.html$(if ($SchoolId) { "?sekolah=$SchoolId" } else { "" })";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -216,7 +235,7 @@ public class MainActivity extends Activity {
             @Override
             public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
                 if (!failingUrl.startsWith("file:///android_asset/")) {
-                    view.loadUrl("file:///android_asset/index.html");
+                    view.loadUrl(OFFLINE_URL);
                 }
             }
         });
@@ -359,6 +378,10 @@ if (-not (Test-Path $KeystorePath)) {
 
 Write-Host "=== SIGNING APK WITH APKSIGNER ==="
 $FinalApk = Join-Path $Root $OutputApkName
+$FinalApkDir = Split-Path -Parent $FinalApk
+if (-not (Test-Path $FinalApkDir)) {
+    New-Item -ItemType Directory -Path $FinalApkDir -Force | Out-Null
+}
 & java -jar $ApksignerJar sign --ks $KeystorePath --ks-pass "pass:siip2026" --ks-key-alias siip --key-pass "pass:siip2026" `
     --out $FinalApk "$BuildDir\aligned.apk"
 if ($LASTEXITCODE -ne 0) { throw "apksigner sign failed" }
