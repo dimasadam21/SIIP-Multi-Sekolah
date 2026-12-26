@@ -6160,24 +6160,6 @@
     </div>
     <div class="wrap login-wrap">
       <div class="login-card-container">
-        <!-- KARTU PEMILIHAN SEKOLAH (MULTI-SEKOLAH) -->
-        <div class="sekolah-picker-card">
-          <div class="sekolah-picker-header">
-            <span class="sekolah-picker-title">🏛️ Pilih Sekolah Anda</span>
-            <span class="tag" id="badgeTotalSekolah" style="font-size:10px; background:rgba(56,189,248,0.2); color:#38bdf8;">Multi-Sekolah</span>
-          </div>
-          <select id="pilihSekolahLogin" onchange="gantiSekolahLogin(this.value)" style="width:100%; padding:10px 12px; border-radius:10px; background:#0f172a; border:1px solid rgba(56,189,248,0.3); color:#f8fafc; font-size:14px; font-weight:700; cursor:pointer;">
-            <!-- Populated dynamically via JavaScript -->
-          </select>
-          <div class="sekolah-active-badge" id="boxSekolahAktif">
-            <img src="logo-smkn1.png" alt="Logo" class="sekolah-badge-logo" id="logoSekolahAktif">
-            <div class="sekolah-badge-info">
-              <h4 id="namaSekolahAktif">SMK Negeri 1 Magelang</h4>
-              <p id="alamatSekolahAktif">Jl. Cawang No. 2, Magelang, Jawa Tengah</p>
-            </div>
-          </div>
-        </div>
-
         <!-- FORM LOGIN SISWA -->
         <div class="card" style="margin-top:0;">
           <label for="nisInput">Masukkan NIS atau Nama Siswa</label>
