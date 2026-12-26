@@ -6338,20 +6338,49 @@
       box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
     }
 
-    /* ================= TAMPILAN TERANG / LIGHT MODE (IKON MATAHARI) ================= */
+    /* ================= TAMPILAN TERANG / MODERN DAYLIGHT GLASS & BENTO UI (IKON MATAHARI) ================= */
+    .celestial-sun {
+      display: none;
+    }
+
     body.theme-light {
-      --bg: #f1f5f9;
-      --card: rgba(255, 255, 255, 0.96);
+      --bg: #f4f7fb;
+      --card: rgba(255, 255, 255, 0.86);
       --card-solid: #ffffff;
       --text: #0f172a;
       --muted: #475569;
-      --border: rgba(15, 23, 42, 0.12);
-      background: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.09);
+      background: #f4f7fb;
       color: #0f172a;
     }
 
     body.theme-light .celestial-sky {
-      background: linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 55%, #ecfdf5 100%) !important;
+      background:
+        radial-gradient(circle at 88% 10%, rgba(253, 224, 71, 0.38) 0%, transparent 38%),
+        radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 52% 96%, rgba(16, 185, 129, 0.16) 0%, transparent 48%),
+        linear-gradient(180deg, #eff6ff 0%, #f8fafc 48%, #f0fdf4 100%) !important;
+    }
+
+    body.theme-light .celestial-sky::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    body.theme-light .celestial-sun {
+      display: block !important;
+      position: absolute;
+      top: 4%;
+      right: 7%;
+      width: 148px;
+      height: 148px;
+      pointer-events: none;
+      animation: planetGentleDrift 18s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 28px rgba(245, 158, 11, 0.35));
     }
 
     body.theme-light .stars-cluster,
@@ -6362,33 +6391,53 @@
     }
 
     body.theme-light .aurora-emerald {
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, transparent 70%);
     }
 
     body.theme-light .aurora-sapphire {
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, transparent 70%);
     }
 
     body.theme-light .aurora-gold {
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.18) 0%, transparent 70%);
     }
 
     body.theme-light .app-header {
-      background: linear-gradient(135deg, #0d9488 0%, #059669 100%) !important;
-      box-shadow: 0 12px 28px -8px rgba(13, 148, 136, 0.38) !important;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+      background: linear-gradient(135deg, #065f46 0%, #059669 44%, #0d9488 78%, #0284c7 100%) !important;
+      box-shadow: 0 20px 44px -14px rgba(5, 150, 105, 0.36), inset 0 -1px 0 rgba(255, 255, 255, 0.25) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important;
+      border-radius: 0 0 32px 32px;
+    }
+
+    body.theme-light .app-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.22) 0%, transparent 52%);
+      pointer-events: none;
+    }
+
+    body.theme-light .app-header .header-logo-box {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16) !important;
+      padding: 5px;
     }
 
     body.theme-light .app-header.admin {
-      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
-      box-shadow: 0 12px 28px -8px rgba(79, 70, 229, 0.38) !important;
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 54%, #0284c7 100%) !important;
+      box-shadow: 0 20px 44px -14px rgba(79, 70, 229, 0.36) !important;
     }
 
     body.theme-light .card {
-      background: rgba(255, 255, 255, 0.96) !important;
-      border: 1px solid rgba(15, 23, 42, 0.1) !important;
-      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08) !important;
+      background: rgba(255, 255, 255, 0.86) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      outline: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.1), 0 4px 14px -2px rgba(13, 148, 136, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
       color: #0f172a !important;
+      border-radius: 24px;
     }
 
     body.theme-light label,
@@ -6413,9 +6462,18 @@
     body.theme-light input[type=file],
     body.theme-light select,
     body.theme-light textarea {
-      background: #ffffff !important;
+      background: #f8fafc !important;
       color: #0f172a !important;
-      border: 1.5px solid #cbd5e1 !important;
+      border: 1.5px solid #e2e8f0 !important;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+    }
+
+    body.theme-light input:focus,
+    body.theme-light select:focus,
+    body.theme-light textarea:focus {
+      background: #ffffff !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15) !important;
     }
 
     body.theme-light input::placeholder,
@@ -6423,22 +6481,57 @@
       color: #94a3b8 !important;
     }
 
+    body.theme-light .btn-primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+      border-radius: 16px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+
+    body.theme-light .btn-primary:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 28px -6px rgba(16, 185, 129, 0.55) !important;
+    }
+
     body.theme-light .btn-outline,
     body.theme-light .btn-ghost {
-      background: #ffffff !important;
+      background: rgba(255, 255, 255, 0.9) !important;
       color: #1e293b !important;
-      border: 1.5px solid #cbd5e1 !important;
+      border: 1.5px solid #e2e8f0 !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04) !important;
+      backdrop-filter: blur(12px);
     }
 
     body.theme-light .btn-outline:hover,
     body.theme-light .btn-ghost:hover {
-      background: #f8fafc !important;
+      background: #ffffff !important;
+      border-color: #94a3b8 !important;
+      transform: translateY(-1px);
+    }
+
+    body.theme-light #btnPanelMasukAdmin {
+      border-color: rgba(99, 102, 241, 0.25) !important;
+      color: #312e81 !important;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(238, 242, 255, 0.72)) !important;
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.14) !important;
+      border-radius: 16px;
+    }
+
+    body.theme-light #btnPanelMasukAdmin:hover {
+      border-color: rgba(79, 70, 229, 0.5) !important;
+      box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.22) !important;
     }
 
     body.theme-light .pwa-action-card {
-      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%) !important;
-      border: 1.5px solid #86efac !important;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+      background: linear-gradient(135deg, rgba(236, 253, 245, 0.92) 0%, rgba(255, 255, 255, 0.96) 100%) !important;
+      border: 1.5px solid rgba(16, 185, 129, 0.35) !important;
+      box-shadow: 0 10px 26px -8px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+      border-radius: 20px !important;
+    }
+
+    body.theme-light .pwa-action-card:hover {
+      border-color: rgba(16, 185, 129, 0.65) !important;
+      box-shadow: 0 14px 30px -8px rgba(16, 185, 129, 0.28) !important;
     }
 
     body.theme-light .pwa-card-title {
@@ -6449,11 +6542,93 @@
       color: #475569 !important;
     }
 
+    /* Student Bento Dashboard (Light Mode) */
+    body.theme-light .card-profile-hero {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(240, 253, 250, 0.92)) !important;
+    }
+
+    body.theme-light .profile-greeting {
+      color: #059669 !important;
+    }
+
+    body.theme-light .profile-meta .nm {
+      color: #0f172a !important;
+    }
+
+    body.theme-light .profile-meta .sub {
+      color: #475569 !important;
+    }
+
+    body.theme-light .daily-progress-box {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 18px;
+    }
+
+    body.theme-light .daily-prog-title,
+    body.theme-light .daily-prog-count {
+      color: #0f172a !important;
+    }
+
+    body.theme-light .daily-prog-track {
+      background: #e2e8f0 !important;
+    }
+
+    body.theme-light .prog-sholat-badge {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      color: #334155 !important;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05) !important;
+    }
+
+    body.theme-light .prog-sholat-badge .mini-ic-box {
+      background: #f1f5f9 !important;
+      border-color: #e2e8f0 !important;
+    }
+
+    body.theme-light .card-sholat-container {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      outline: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.09) !important;
+    }
+
+    body.theme-light .sholat-section-head {
+      border-bottom-color: #e2e8f0 !important;
+    }
+
+    body.theme-light .sholat-head-title {
+      color: #0f172a !important;
+    }
+
+    body.theme-light .sholat-head-sub {
+      color: #475569 !important;
+    }
+
+    body.theme-light .sholat-live-badge {
+      background: #dcfce7 !important;
+      color: #047857 !important;
+      border-color: #86efac !important;
+    }
+
     body.theme-light .sholat-card {
       background: #ffffff !important;
       border: 1.5px solid #e2e8f0 !important;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+      box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.06) !important;
       color: #0f172a !important;
+      border-radius: 20px;
+    }
+
+    body.theme-light .sholat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(13, 148, 136, 0.18) !important;
+      border-color: #6ee7b7 !important;
+    }
+
+    body.theme-light .sholat-card .ic-wrap {
+      background: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05) !important;
     }
 
     body.theme-light .sholat-card .nm {
@@ -6467,24 +6642,27 @@
     body.theme-light .sholat-card.now {
       background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%) !important;
       border-color: #10b981 !important;
+      box-shadow: 0 10px 26px -6px rgba(16, 185, 129, 0.28) !important;
     }
 
     body.theme-light .sholat-card.done {
-      background: #f0fdf4 !important;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%) !important;
       border-color: #86efac !important;
     }
 
     body.theme-light .dashboard-footer-hint,
     body.theme-light .card-islamic-menu {
-      background: #ffffff !important;
+      background: rgba(255, 255, 255, 0.9) !important;
       color: #0f172a !important;
       border: 1px solid #e2e8f0 !important;
+      backdrop-filter: blur(14px);
     }
 
     body.theme-light .bottom-nav {
-      background: rgba(255, 255, 255, 0.96) !important;
-      border-color: rgba(15, 23, 42, 0.12) !important;
-      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.1) !important;
+      background: rgba(255, 255, 255, 0.9) !important;
+      backdrop-filter: blur(24px) saturate(180%) !important;
+      border-color: rgba(15, 23, 42, 0.09) !important;
+      box-shadow: 0 -10px 32px rgba(15, 23, 42, 0.1) !important;
     }
 
     body.theme-light .bottom-nav .nav-item {
@@ -6493,6 +6671,8 @@
 
     body.theme-light .bottom-nav .nav-item.active {
       color: #059669 !important;
+      background: rgba(16, 185, 129, 0.12) !important;
+      border-radius: 14px;
     }
 
     body.theme-light .sumbox,
@@ -6500,6 +6680,7 @@
       background: #ffffff !important;
       border-color: #e2e8f0 !important;
       color: #0f172a !important;
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.05) !important;
     }
 
     body.theme-light #superAdminView {
@@ -6507,9 +6688,10 @@
     }
 
     body.theme-light #superAdminView .sa-header {
-      background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
-      border-bottom: 1px solid #cbd5e1 !important;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.07) !important;
     }
 
     body.theme-light #superAdminView .sa-header-titles h2 {
@@ -6521,14 +6703,16 @@
     }
 
     body.theme-light #superAdminView .sa-nav-btn {
-      background: #ffffff !important;
+      background: rgba(255, 255, 255, 0.9) !important;
       color: #334155 !important;
-      border-color: #cbd5e1 !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
     body.theme-light #superAdminView .sa-nav-btn.active {
-      background: #0f172a !important;
+      background: linear-gradient(135deg, #0f172a, #1e293b) !important;
       color: #ffffff !important;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
     }
 
     body.theme-light #superAdminView .sa-metric-card,
@@ -6536,10 +6720,28 @@
     body.theme-light #superAdminView .sa-db-banner,
     body.theme-light #superAdminView .card,
     body.theme-light #superAdminView .sa-feature-row {
-      background: #ffffff !important;
+      background: rgba(255, 255, 255, 0.92) !important;
       color: #0f172a !important;
-      border-color: #cbd5e1 !important;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    body.theme-light #superAdminView .sa-badge-blue {
+      background: #e0f2fe !important;
+      color: #0369a1 !important;
+      border-color: #bae6fd !important;
+    }
+
+    body.theme-light #superAdminView .sa-badge-green {
+      background: #dcfce7 !important;
+      color: #047857 !important;
+      border-color: #a7f3d0 !important;
+    }
+
+    body.theme-light #superAdminView .sa-badge-amber {
+      background: #fef3c7 !important;
+      color: #b45309 !important;
+      border-color: #fde68a !important;
     }
 
     body.theme-light #superAdminView .sa-school-info h3,
@@ -6561,15 +6763,15 @@
 
     body.theme-light #superAdminView .sa-cred-strip {
       background: #f8fafc !important;
-      border-color: #cbd5e1 !important;
+      border-color: #e2e8f0 !important;
     }
 
     body.theme-light #adminInfoFiturAktif,
     body.theme-light #boxFiturKustomAdminLap .card,
     body.theme-light #boxFiturKustomSiswa .card {
-      background: #ffffff !important;
+      background: rgba(255, 255, 255, 0.94) !important;
       color: #0f172a !important;
-      border-color: #cbd5e1 !important;
+      border-color: #e2e8f0 !important;
     }
 
     body.theme-light #adminInfoFiturAktif .set-t,
@@ -6620,6 +6822,26 @@
     <div class="stars-cluster stars-dense"></div>
     <div class="stars-cluster stars-bright"></div>
     <div class="stars-cluster stars-twinkle"></div>
+    <!-- Matahari Pagi Modern (Muncul Halus di Mode Terang) -->
+    <div id="celestialSun" class="celestial-sun" aria-hidden="true">
+      <svg viewBox="0 0 160 160" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sunAuraGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.72" />
+            <stop offset="48%" stop-color="#fbbf24" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="sunDiscGrad" x1="20%" y1="15%" x2="80%" y2="85%">
+            <stop offset="0%" stop-color="#fef9c3" />
+            <stop offset="45%" stop-color="#fde047" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+        </defs>
+        <circle cx="80" cy="80" r="76" fill="url(#sunAuraGrad)" />
+        <circle cx="80" cy="80" r="46" stroke="rgba(253, 224, 71, 0.45)" stroke-width="2" stroke-dasharray="6 8" />
+        <circle cx="80" cy="80" r="34" fill="url(#sunDiscGrad)" />
+      </svg>
+    </div>
     <!-- Unsur Bulan Sabit Kosmik (Terkadang Keluar - Terkadang Tidak Kelihatan) -->
     <div id="celestialMoon" class="celestial-body celestial-moon" aria-hidden="true">
       <div class="moon-glow-aura"></div>
