@@ -812,12 +812,74 @@ function setModeQuran(mode) {
   }
 }
 
+var QURAN_WAKE_LOCK = null;
+var QURAN_IS_OPEN = false;
+var QURAN_LAST_NAV_DIR = 0;
+
+async function aktifkanLayarTetapMenyalaQuran() {
+  QURAN_IS_OPEN = true;
+  try {
+    if (window.AndroidQuranBridge && typeof window.AndroidQuranBridge.setKeepScreenOn === 'function') {
+      window.AndroidQuranBridge.setKeepScreenOn(true);
+    }
+  } catch (e) { }
+  try {
+    if ('wakeLock' in navigator && navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
+      if (!QURAN_WAKE_LOCK || QURAN_WAKE_LOCK.released) {
+        QURAN_WAKE_LOCK = await navigator.wakeLock.request('screen');
+        if (QURAN_WAKE_LOCK && typeof QURAN_WAKE_LOCK.addEventListener === 'function') {
+          QURAN_WAKE_LOCK.addEventListener('release', function () {
+            QURAN_WAKE_LOCK = null;
+          });
+        }
+      }
+    }
+  } catch (e) { }
+}
+
+function matikanLayarTetapMenyalaQuran() {
+  QURAN_IS_OPEN = false;
+  try {
+    if (window.AndroidQuranBridge && typeof window.AndroidQuranBridge.setKeepScreenOn === 'function') {
+      window.AndroidQuranBridge.setKeepScreenOn(false);
+    }
+  } catch (e) { }
+  try {
+    if (QURAN_WAKE_LOCK) {
+      QURAN_WAKE_LOCK.release().catch(function () { });
+      QURAN_WAKE_LOCK = null;
+    }
+  } catch (e) { }
+}
+
+if (typeof document !== 'undefined' && !window._quranWakeLockVisBound) {
+  window._quranWakeLockVisBound = true;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && QURAN_IS_OPEN) {
+      var mq = document.getElementById('modalQuran');
+      if (mq && !mq.classList.contains('hidden')) {
+        aktifkanLayarTetapMenyalaQuran();
+      }
+    }
+  });
+}
+
+function triggerAnimasiLembarMushaf(el, dir) {
+  if (!el || !dir) return;
+  try {
+    el.classList.remove('mushaf-anim-left', 'mushaf-anim-right');
+    void el.offsetWidth;
+    el.classList.add(dir > 0 ? 'mushaf-anim-left' : 'mushaf-anim-right');
+  } catch (e) { }
+}
+
 function bukaModalQuran() {
   var m = document.getElementById('modalQuran');
   if (!m) return;
   m.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 
+  aktifkanLayarTetapMenyalaQuran();
   renderDaftarSuratQuran(QURAN_SURAHS);
   updateTampilanDurasiQuranSemua();
 
@@ -827,6 +889,7 @@ function bukaModalQuran() {
 }
 
 function tutupModalQuran() {
+  matikanLayarTetapMenyalaQuran();
   jedaTimerQuran();
   hentikanAudioAyat();
   if (typeof KEMENAG_AUDIO_OBJ !== 'undefined' && KEMENAG_AUDIO_OBJ) {
@@ -1393,7 +1456,13 @@ function onMushafImgLoaded() {
   var loader = document.getElementById('mushafImgLoader');
   var imgEl = document.getElementById('mushafPageImage');
   if (loader) loader.style.display = 'none';
-  if (imgEl) imgEl.style.display = 'block';
+  if (imgEl) {
+    imgEl.style.display = 'block';
+    imgEl.style.transform = '';
+    if (QURAN_LAST_NAV_DIR) {
+      triggerAnimasiLembarMushaf(imgEl, QURAN_LAST_NAV_DIR);
+    }
+  }
 
   // Waktu baca mulai saat gambar halaman mushaf sudah berhasil tampil
   var surah = getSurahFromPage(CURRENT_PAGE_LOADING);
@@ -1542,6 +1611,10 @@ function renderHalamanTeks(verses, pageNum) {
     }
 
     textContainer.innerHTML = flowHtml;
+    textContainer.style.transform = '';
+    if (QURAN_LAST_NAV_DIR) {
+      triggerAnimasiLembarMushaf(textContainer, QURAN_LAST_NAV_DIR);
+    }
 
     // Waktu baca mulai saat teks ayat mushaf sudah tampil di layar
     var surah = getSurahFromPage(pageNum);
@@ -1550,7 +1623,10 @@ function renderHalamanTeks(verses, pageNum) {
 }
 
 function navigasiHalamanQuran(delta) {
-  var p = (QURAN_PAGE_STATE.currentPage || 1) + delta;
+  var cur = QURAN_PAGE_STATE.currentPage || 1;
+  var p = cur + delta;
+  if (p < 1 || p > 604) return;
+  QURAN_LAST_NAV_DIR = delta > 0 ? 1 : -1;
   bacaHalamanQuran(p);
 }
 
@@ -1903,30 +1979,46 @@ function bukaHalamanIniDiPerAyatQuick() {
   bacaHalamanQuran(meta.hal || 1);
 }
 
-function initMushafSwipeGestures() {
-  var vp = document.getElementById('mushafVisualContainer');
-  if (!vp || vp._swipeBound) return;
-  vp._swipeBound = true;
+function bindSwipeUntukMushafEl(el, getSlideTarget) {
+  if (!el || el._swipeBound) return;
+  el._swipeBound = true;
 
   var touchStartX = 0;
   var touchStartY = 0;
-  var touchEndX = 0;
-  var touchEndY = 0;
+  var isHorizontal = false;
 
-  vp.addEventListener('touchstart', function(e) {
+  el.addEventListener('touchstart', function(e) {
     if (e.changedTouches && e.changedTouches.length > 0) {
       touchStartX = e.changedTouches[0].clientX;
       touchStartY = e.changedTouches[0].clientY;
+      isHorizontal = false;
     }
   }, { passive: true });
 
-  vp.addEventListener('touchend', function(e) {
+  el.addEventListener('touchmove', function(e) {
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    if (!isHorizontal && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      isHorizontal = true;
+    }
+    if (isHorizontal) {
+      var targetEl = typeof getSlideTarget === 'function' ? getSlideTarget() : el;
+      if (targetEl) {
+        var clamped = Math.max(-70, Math.min(70, dx * 0.35));
+        targetEl.style.transform = 'translate3d(' + clamped + 'px, 0, 0)';
+      }
+    }
+  }, { passive: true });
+
+  el.addEventListener('touchend', function(e) {
+    var targetEl = typeof getSlideTarget === 'function' ? getSlideTarget() : el;
+    if (targetEl) targetEl.style.transform = '';
     if (e.changedTouches && e.changedTouches.length > 0) {
-      touchEndX = e.changedTouches[0].clientX;
-      touchEndY = e.changedTouches[0].clientY;
-      var diffX = touchEndX - touchStartX;
-      var diffY = touchEndY - touchStartY;
+      var diffX = e.changedTouches[0].clientX - touchStartX;
+      var diffY = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+        // Geser/slide ke kiri -> Halaman berikutnya (+1); geser ke kanan -> Halaman sebelumnya (-1)
         if (diffX < 0) {
           navigasiHalamanQuran(1);
         } else {
@@ -1935,6 +2027,32 @@ function initMushafSwipeGestures() {
       }
     }
   }, { passive: true });
+}
+
+function initMushafSwipeGestures() {
+  bindSwipeUntukMushafEl(document.getElementById('mushafVisualContainer'), function () {
+    return document.getElementById('mushafPageImage');
+  });
+  bindSwipeUntukMushafEl(document.getElementById('mushafTextContainer'), function () {
+    return document.getElementById('mushafTextContent');
+  });
+  if (!window._quranKeyNavBound) {
+    window._quranKeyNavBound = true;
+    document.addEventListener('keydown', function (e) {
+      var mq = document.getElementById('modalQuran');
+      if (!mq || mq.classList.contains('hidden')) return;
+      if (QURAN_CURRENT_MODE !== 'halaman') return;
+      var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        navigasiHalamanQuran(1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        navigasiHalamanQuran(-1);
+      }
+    });
+  }
 }
 
 // ==============================================================================

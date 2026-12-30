@@ -181,7 +181,9 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.GeolocationPermissions;
+import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -225,6 +227,22 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(false);
 
         webView.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);
+        webView.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void setKeepScreenOn(final boolean keepOn) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        webView.setKeepScreenOn(keepOn);
+                        if (keepOn) {
+                            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                        } else {
+                            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                        }
+                    }
+                });
+            }
+        }, "AndroidQuranBridge");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
