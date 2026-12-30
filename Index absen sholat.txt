@@ -5593,13 +5593,23 @@
         flex-direction: row !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 10px !important;
-        margin: 2px auto 8px auto !important;
+        gap: 12px !important;
+        margin: 2px auto 10px auto !important;
         max-width: 100% !important;
-        padding: 6px 8px;
-        background: rgba(15, 23, 42, 0.5);
-        border: 1px solid rgba(56, 189, 248, 0.2);
-        border-radius: 16px;
+        padding: 10px 14px;
+        background: rgba(15, 23, 42, 0.62);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 20px;
+        box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-sizing: border-box;
+      }
+
+      body.theme-light .mascot-section {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(240, 253, 250, 0.82)) !important;
+        border: 1px solid rgba(16, 185, 129, 0.22) !important;
+        box-shadow: 0 10px 26px -10px rgba(6, 78, 59, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
       }
 
       .mascot-stage {
@@ -5748,7 +5758,7 @@
     @media (min-width: 768px) {
       .login-wrap:has(.login-layout-grid:not(.no-mascot)) {
         max-width: 900px;
-        padding: 20px 20px 60px;
+        padding: 24px 20px 60px;
       }
 
       .login-layout-grid:not(.no-mascot) {
@@ -5759,22 +5769,26 @@
       }
 
       .login-layout-grid:not(.no-mascot) .login-col-mascot {
-        width: 380px;
-        flex: 0 0 380px;
+        width: 340px;
+        flex: 0 0 340px;
+        max-width: 340px;
+        min-width: 0;
         margin: 0;
+        position: static;
       }
 
       .login-layout-grid:not(.no-mascot) .login-col-form {
         width: 440px;
         flex: 0 0 440px;
+        min-width: 0;
         margin: 0;
       }
     }
 
     @media (min-width: 1024px) {
       .login-wrap:has(.login-layout-grid:not(.no-mascot)) {
-        max-width: 960px;
-        padding: 24px 24px 60px;
+        max-width: 940px;
+        padding: 28px 24px 64px;
       }
 
       .login-layout-grid:not(.no-mascot) {
@@ -5782,9 +5796,9 @@
       }
 
       .login-layout-grid:not(.no-mascot) .login-col-mascot {
-        width: 400px;
-        flex: 0 0 400px;
-        max-width: 420px;
+        width: 360px;
+        flex: 0 0 360px;
+        max-width: 360px;
       }
 
       .login-layout-grid:not(.no-mascot) .login-col-form {
@@ -5793,10 +5807,100 @@
       }
     }
 
+    /* Plakat / Badge Nama SI IPIN yang Proporsional & Elegan */
+    .mascot-name-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: auto;
+      max-width: 248px;
+      margin: 10px auto 0;
+      padding: 10px 20px 9px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(248, 250, 252, 0.96), rgba(226, 232, 240, 0.9));
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.55), 0 0 18px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-sizing: border-box;
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+    }
+
+    .mascot-name-badge:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.62), 0 0 24px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .mascot-logo-name-img {
+      display: block;
+      width: 100%;
+      max-width: 185px;
+      height: auto;
+      max-height: 70px;
+      object-fit: contain;
+      margin: 0 auto;
+      filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.12));
+      pointer-events: none;
+    }
+
+    .mascot-name-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      color: #0f766e;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
     body.theme-light .mascot-name-badge {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1.5px solid rgba(16, 185, 129, 0.35);
-      box-shadow: 0 8px 22px rgba(6, 78, 59, 0.14);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 253, 250, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      outline: 1px solid rgba(16, 185, 129, 0.2);
+      box-shadow: 0 14px 32px -10px rgba(6, 78, 59, 0.18), 0 4px 12px -2px rgba(217, 119, 6, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    body.theme-light .mascot-name-badge:hover {
+      box-shadow: 0 18px 36px -10px rgba(6, 78, 59, 0.24), 0 6px 16px rgba(16, 185, 129, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    @media (min-width: 768px) {
+      .mascot-stage {
+        padding: 4px 16px 2px;
+      }
+
+      .mascot-img {
+        height: 196px;
+        max-height: 215px;
+      }
+
+      .mascot-hint-badge {
+        top: 6px;
+        right: 12px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .mascot-name-badge {
+        margin: 0 !important;
+        padding: 7px 14px !important;
+        border-radius: 15px !important;
+        max-width: 178px !important;
+        flex: 0 1 auto !important;
+        gap: 2px !important;
+      }
+
+      .mascot-logo-name-img {
+        max-width: 136px !important;
+        max-height: 50px !important;
+      }
+
+      .mascot-name-sub {
+        font-size: 9.5px !important;
+      }
     }
 
     /* Kartu Pemilih Sekolah */
@@ -7578,6 +7682,7 @@
 
             <div class="mascot-name-badge" id="mascotNameBadge" onclick="putarSuaraIpin(false)" style="cursor:pointer;" title="Ketuk SI IPIN untuk mendengarkan salam! 🔊">
               <img src="logo-si-ipin.png" alt="SI IPIN" class="mascot-logo-name-img" id="mascotLogoName">
+              <div class="mascot-name-sub">✨ Sahabat Ibadah &amp; Belajar</div>
             </div>
           </div>
         </div>
