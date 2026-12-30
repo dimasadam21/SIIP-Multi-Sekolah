@@ -1,17 +1,25 @@
 // Service Worker untuk S I I P Multi-Sekolah - Sistem Informasi Ibadah Pelajar
-const CACHE_NAME = 'siip-multi-sekolah-v14';
+const CACHE_NAME = 'siip-multi-sekolah-v15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './config.js',
   './islamic_features.js',
   './ramadhan_feature.js',
+  './tahsin_games.js',
+  './tahsin_feature.js',
+  './tahsin.css',
+  './xlsx.full.min.js',
+  './jszip.min.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png',
   './logo-siip.png',
+  './logo-si-ipin.png',
+  './mascot-ipin.png',
+  './suara-si-ipin.mp3',
   './favicon.png',
   './logo-smkn1.png',
   './logo-gpai.png',

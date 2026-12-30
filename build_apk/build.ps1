@@ -45,15 +45,24 @@ New-Item -ItemType Directory -Path "$BuildDir\dex" -Force | Out-Null
 Write-Host "=== COPYING WEB ASSETS TO APK ASSETS ==="
 $webFiles = @(
     "index.html", "config.js", "islamic_features.js", "ramadhan_feature.js",
+    "tahsin_games.js", "tahsin_feature.js", "tahsin.css",
+    "xlsx.full.min.js", "jszip.min.js",
     "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
     "apple-touch-icon.png", "logo-siip.png", "favicon.png", "logo-smkn1.png", "logo-gpai.png", "logo-banner.png",
-    "mascot-ipin.png", "suara-si-ipin.mp3"
+    "logo-si-ipin.png", "mascot-ipin.png", "suara-si-ipin.mp3"
 )
 foreach ($f in $webFiles) {
     $src = Join-Path $Root $f
     if (Test-Path $src) {
         Copy-Item -Path $src -Destination "$BuildDir\assets\$f" -Force
     }
+}
+
+$tahsinAssetsSrc = Join-Path $Root "assets\tahsin"
+if (Test-Path $tahsinAssetsSrc) {
+    $tahsinAssetsDst = "$BuildDir\assets\assets\tahsin"
+    New-Item -ItemType Directory -Path $tahsinAssetsDst -Force | Out-Null
+    Copy-Item -Path "$tahsinAssetsSrc\*" -Destination $tahsinAssetsDst -Force
 }
 
 if ($SchoolId) {

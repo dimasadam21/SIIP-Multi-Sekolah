@@ -30,8 +30,21 @@
   <script src="config.js?v=2.1.2"></script>
   <script src="islamic_features.js?v=2.1.2"></script>
   <script src="ramadhan_feature.js?v=2.1.2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="tahsin_games.js?v=2.2.0"></script>
+  <script src="tahsin_feature.js?v=2.2.0"></script>
+  <link rel="stylesheet" href="tahsin.css?v=2.2.0">
+  <script src="./xlsx.full.min.js"></script>
+  <script>
+    if (typeof XLSX === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"><\/script>');
+    }
+  </script>
+  <script src="./jszip.min.js"></script>
+  <script>
+    if (typeof JSZip === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"><\/script>');
+    }
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
   <style>
     /* Khot Naskhi Standar Kemenag RI (Font LPMQ Isep Misbah) - Rujukan Utama: https://quran.kemenag.go.id/ */
@@ -5669,17 +5682,102 @@
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 16px 16px 50px;
+      padding: 14px 14px 50px;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
       align-items: center;
+      transition: max-width 0.3s ease;
     }
 
+    .login-layout-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .login-col-mascot {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-col-form,
     .login-card-container {
       width: 100%;
-      max-width: 460px;
+      max-width: 450px;
       margin: 0 auto;
+    }
+
+    .login-layout-grid.no-mascot {
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+
+    .login-layout-grid.no-mascot .login-col-mascot {
+      display: none !important;
+    }
+
+    @media (min-width: 768px) {
+      .login-wrap:has(.login-layout-grid:not(.no-mascot)) {
+        max-width: 900px;
+        padding: 20px 20px 60px;
+      }
+
+      .login-layout-grid:not(.no-mascot) {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 36px;
+      }
+
+      .login-layout-grid:not(.no-mascot) .login-col-mascot {
+        width: 380px;
+        flex: 0 0 380px;
+        margin: 0;
+      }
+
+      .login-layout-grid:not(.no-mascot) .login-col-form {
+        width: 440px;
+        flex: 0 0 440px;
+        margin: 0;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .login-wrap:has(.login-layout-grid:not(.no-mascot)) {
+        max-width: 960px;
+        padding: 24px 24px 60px;
+      }
+
+      .login-layout-grid:not(.no-mascot) {
+        gap: 44px;
+      }
+
+      .login-layout-grid:not(.no-mascot) .login-col-mascot {
+        width: 400px;
+        flex: 0 0 400px;
+        max-width: 420px;
+      }
+
+      .login-layout-grid:not(.no-mascot) .login-col-form {
+        width: 450px;
+        flex: 0 0 450px;
+      }
+    }
+
+    body.theme-light .mascot-name-badge {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 8px 22px rgba(6, 78, 59, 0.14);
     }
 
     /* Kartu Pemilih Sekolah */
@@ -7446,8 +7544,29 @@
         onclick="bukaAdminLogin()">⚙️</button>
     </div>
     <div class="wrap login-wrap">
-      <div class="login-card-container">
-        <!-- FORM LOGIN SISWA -->
+      <div class="login-layout-grid no-mascot" id="loginLayoutGrid">
+        <!-- KOLOM KIRI: MASKOT SI IPIN (FITUR TAMBAHAN KHUSUS SEKOLAH AKTIF) -->
+        <div class="login-col-mascot" id="mascotColWrap">
+          <div id="mascotGreetingSection" class="mascot-section">
+            <div class="mascot-stage" id="mascotStage" onclick="putarSuaraIpin(false)" title="Ketuk SI IPIN untuk mendengarkan salam! 🔊">
+              <div class="mascot-aura"></div>
+              <div class="mascot-img-wrap" id="mascotImgWrap">
+                <img src="mascot-ipin.png" alt="Maskot SI IPIN" class="mascot-img" id="mascotImg" width="185" height="250">
+              </div>
+              <div class="mascot-shadow"></div>
+              <div class="mascot-hint-badge">✨ Ketuk Aku!</div>
+            </div>
+
+            <div class="mascot-name-badge" id="mascotNameBadge" onclick="putarSuaraIpin(false)" style="cursor:pointer;" title="Ketuk SI IPIN untuk mendengarkan salam! 🔊">
+              <img src="logo-si-ipin.png" alt="SI IPIN" class="mascot-logo-name-img" id="mascotLogoName">
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: FORM LOGIN & AKSI APLIKASI -->
+        <div class="login-col-form">
+          <div class="login-card-container">
+            <!-- FORM LOGIN SISWA -->
         <div class="card" style="margin-top:0;">
           <label for="nisInput">Masukkan NIS atau Nama Siswa</label>
           <div class="ac-wrap">
@@ -7494,6 +7613,8 @@
           <button type="button" id="btnPanelMasukAdmin" class="btn btn-outline" onclick="bukaAdminLogin()" style="width:100%; font-weight:700;">
             ⚙️ Panel Masuk Admin Sekolah
           </button>
+        </div>
+          </div>
         </div>
       </div>
       <div class="foot">&copy; S I I P - Sistem Informasi Ibadah Pelajar</div>
@@ -7756,6 +7877,17 @@
               </div>
               <div class="ic-badge" id="badgeTotalDoa" style="background:#fae8ff; color:#86198f;">20+ Doa</div>
             </div>
+
+            <!-- 6. Tahsin Al-Qur'an (SI IPIN) -->
+            <div class="islamic-card" id="cardTahsinIbadah" onclick="bukaModalTahsin()"
+              style="border:1.5px solid #10b981; background:linear-gradient(135deg, #f0fdf4, #ecfdf5); cursor:pointer;">
+              <div class="ic-icon" style="background:#d1fae5; color:#047857;">🤖</div>
+              <div class="ic-body">
+                <div class="ic-title" style="color:#064e3b; font-weight:700;">Tahsin Al-Qur'an</div>
+                <div class="ic-desc" style="color:#065f46;">Belajar Tajwid Praktis &amp; 5 Game Edukasi SI IPIN</div>
+              </div>
+              <div class="ic-badge" style="background:#a7f3d0; color:#064e3b; font-weight:700;">15 Materi Tajwid SI IPIN</div>
+            </div>
           </div>
         </div>
       </div>
@@ -7851,6 +7983,10 @@
       <button class="nav-item active" id="navAbsen" onclick="gotoTab('Absen')" title="Absen Sholat">
         <span class="ni">🕌</span>
         <span class="lbl">Absen</span>
+      </button>
+      <button class="nav-item nav-ibadah-btn" id="navTahsin" onclick="bukaModalTahsin()" title="Tahsin Al-Qur'an & Game SI IPIN">
+        <span class="ni">🤖</span>
+        <span class="lbl">Tahsin</span>
       </button>
       <button class="nav-item nav-ibadah-btn" id="navRamadhan" onclick="bukaModalRamadhan()" title="Bulan Ramadhan">
         <span class="ni">🌙</span>
@@ -8274,7 +8410,7 @@
         </div>
 
         <!-- PENGATURAN SUARA MASKOT SI IPIN (PILIHAN SUARA NATURAL) -->
-        <div class="card set-card" style="border: 2px solid #0284c7; background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 120px);">
+        <div class="card set-card" id="cardSettingSuaraMaskot" style="border: 2px solid #0284c7; background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 120px);">
           <div class="set-head">
             <span class="set-ic" style="background:#e0f2fe; color:#0284c7;">🔊</span>
             <div>
@@ -9267,6 +9403,15 @@
         </div>
       </div>
 
+      <!-- PAGE: KELOLA TAHSIN & GAME SI IPIN (ADMIN) -->
+      <div id="pageTahsinAdmin" class="hidden">
+        <div class="sec-title" style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <span>🤖 Kelola Kurikulum Tahsin &amp; Game Edukasi SI IPIN</span>
+          <span style="font-size:12px;color:var(--muted);font-weight:normal;">Sistem Informasi Ibadah Pelajar (SIIP)</span>
+        </div>
+        <div id="tahsinAdminContainer"></div>
+      </div>
+
       <!-- PAGE: CETAK RAPOR KHUSUS IBADAH & CAPAIAN AMALIAH (ADMIN) -->
       <div id="pageRaporAdmin" class="hidden">
         <div class="rapor-admin-toolbar">
@@ -9413,6 +9558,8 @@
           class="ni">📊</span>Laporan</button>
       <button class="nav-item admin" id="navSiswa" onclick="gotoAdminPage('Siswa')"><span class="ni">👥</span>Data
         Siswa</button>
+      <button class="nav-item admin" id="navTahsinAdmin" onclick="gotoAdminPage('Tahsin')"><span
+          class="ni">🤖</span>Tahsin SI IPIN</button>
       <button class="nav-item admin" id="navDoaAdmin" onclick="gotoAdminPage('Doa')"><span class="ni">🤲</span>Doa
         Harian</button>
       <button class="nav-item admin" id="navRamadhanAdmin" onclick="gotoAdminPage('Ramadhan')"><span
@@ -14680,14 +14827,8 @@
     function gotoAdminPage(page) {
       if (typeof getFiturSekolahAktif === 'function') {
         var actFit = getFiturSekolahAktif();
-        if (page === 'Doa' && actFit.indexOf('dzikir_doa') === -1) {
-          toast('Fitur Doa Harian belum diaktifkan oleh Super Admin untuk sekolah ini.', 'err');
-          page = 'Laporan';
-        } else if (page === 'Ramadhan' && actFit.indexOf('ramadhan') === -1) {
-          toast('Fitur Jurnal Ramadhan belum diaktifkan oleh Super Admin untuk sekolah ini.', 'err');
-          page = 'Laporan';
-        } else if (page === 'Rapor' && actFit.indexOf('rapor') === -1) {
-          toast('Fitur Cetak Rapor belum diaktifkan oleh Super Admin untuk sekolah ini.', 'err');
+        if (page === 'Tahsin' && actFit.indexOf('tahsin') === -1) {
+          toast('Fitur Tahsin SI IPIN belum diaktifkan oleh Super Admin untuk sekolah ini.', 'err');
           page = 'Laporan';
         }
       }
@@ -14696,16 +14837,20 @@
       $('pageSetting').classList.toggle('hidden', page !== 'Setting');
       if ($('pageDoaAdmin')) $('pageDoaAdmin').classList.toggle('hidden', page !== 'Doa');
       if ($('pageRamadhanAdmin')) $('pageRamadhanAdmin').classList.toggle('hidden', page !== 'Ramadhan');
+      if ($('pageTahsinAdmin')) $('pageTahsinAdmin').classList.toggle('hidden', page !== 'Tahsin');
       if ($('pageRaporAdmin')) $('pageRaporAdmin').classList.toggle('hidden', page !== 'Rapor');
       $('navLaporan').classList.toggle('active', page === 'Laporan');
       $('navSiswa').classList.toggle('active', page === 'Siswa');
       if ($('navDoaAdmin')) $('navDoaAdmin').classList.toggle('active', page === 'Doa');
       if ($('navRamadhanAdmin')) $('navRamadhanAdmin').classList.toggle('active', page === 'Ramadhan');
+      if ($('navTahsinAdmin')) $('navTahsinAdmin').classList.toggle('active', page === 'Tahsin');
       if ($('navRaporAdmin')) $('navRaporAdmin').classList.toggle('active', page === 'Rapor');
       $('navSetting').classList.toggle('active', page === 'Setting');
       if (typeof terapkanFiturSekolahKeUI === 'function') terapkanFiturSekolahKeUI();
       if (page === 'Siswa') {
         muatSiswaAdmin();
+      } else if (page === 'Tahsin') {
+        if (typeof renderAdminTahsin === 'function') renderAdminTahsin();
       } else if (page === 'Doa') {
         if (typeof renderAdminDoaTable === 'function') renderAdminDoaTable();
       } else if (page === 'Ramadhan') {
@@ -18704,7 +18849,8 @@
         document.removeEventListener('click', handleFirstTouch);
         document.removeEventListener('touchstart', handleFirstTouch);
         var loginV = $('loginView');
-        if (loginV && !loginV.classList.contains('hidden')) {
+        var maskotAktif = (typeof getFiturSekolahAktif === 'function') ? (getFiturSekolahAktif().indexOf('maskot') !== -1) : false;
+        if (loginV && !loginV.classList.contains('hidden') && maskotAktif) {
           if (SIIPIN_VOICE_STATUS === 'aktif' && SIIPIN_AUTOPLAY !== 'tidak' && !SIIPIN_IS_PLAYING) {
             putarSuaraIpin(false);
           }
@@ -18760,7 +18906,7 @@
         titik_lat: -7.4725,
         titik_lng: 110.2198,
         wajib_radius: 'TIDAK',
-        fitur_tambahan: ['quran', 'kiblat', 'dzikir_doa', 'ramadhan', 'rapor', 'wa_notif', 'impor_presensi', 'ekspor_excel'],
+        fitur_tambahan: ['maskot', 'tahsin'],
         fitur_custom: [],
         tanggal_daftar: '2026-01-10'
       },
@@ -18778,7 +18924,7 @@
         titik_lat: -7.4812,
         titik_lng: 110.2245,
         wajib_radius: 'TIDAK',
-        fitur_tambahan: ['quran', 'kiblat', 'rapor', 'ekspor_excel'],
+        fitur_tambahan: [],
         fitur_custom: [],
         tanggal_daftar: '2026-02-15'
       },
@@ -18796,21 +18942,15 @@
         titik_lat: -7.4689,
         titik_lng: 110.2154,
         wajib_radius: 'TIDAK',
-        fitur_tambahan: ['dzikir_doa', 'ramadhan', 'impor_presensi'],
+        fitur_tambahan: [],
         fitur_custom: [],
         tanggal_daftar: '2026-03-01'
       }
     ];
 
     var CATALOG_FITUR_TAMBAHAN = [
-      { key: 'quran', nama: "Al-Qur'an Digital & Pelacak", ikon: '📖', target: 'Siswa', desc: "Akses 114 surat, penanda halaman & pelacak durasi baca Al-Qur'an siswa." },
-      { key: 'kiblat', nama: 'Kompas Kiblat Presisi', ikon: '🧭', target: 'Siswa', desc: "Penunjuk arah Ka'bah berbasis GPS & derajat kompas realtime." },
-      { key: 'dzikir_doa', nama: 'Dzikir & Doa Harian', ikon: '📿', target: 'Siswa & Admin', desc: 'Tasbih digital, bacaan dzikir, serta menu kelola doa di panel Admin.' },
-      { key: 'ramadhan', nama: 'Jurnal Ramadhan 30 Hari', ikon: '🌙', target: 'Siswa & Admin', desc: 'Jurnal amalan bulan Ramadhan siswa beserta manajemen Admin.' },
-      { key: 'rapor', nama: 'Cetak Rapor Ibadah', ikon: '📜', target: 'Admin', desc: 'Menu generator & cetak rapor evaluasi ibadah resmi siswa.' },
-      { key: 'wa_notif', nama: 'Notifikasi WhatsApp (Fonnte)', ikon: '💬', target: 'Admin', desc: 'Kirim pengingat WA berkala otomatis ke siswa/wali yang belum absen.' },
-      { key: 'impor_presensi', nama: 'Impor Presensi Massal (Excel)', ikon: '📥', target: 'Admin', desc: 'Unggah absensi sholat kolektif/berjamaah lewat template Excel.' },
-      { key: 'ekspor_excel', nama: 'Ekspor Laporan Excel (.xlsx)', ikon: '📊', target: 'Admin', desc: 'Tombol unduh rekapan laporan sholat harian & Dhuha ke file Excel.' }
+      { key: 'maskot', nama: 'Maskot Interaktif SI IPIN & Suara Salam', ikon: '🤖', target: 'Login & Admin', desc: 'Menampilkan maskot SI IPIN beserta suara salam di halaman login dan pengaturan suaranya di panel Admin.' },
+      { key: 'tahsin', nama: "Tahsin Al-Qur'an & 5 Game SI IPIN", ikon: '📖', target: 'Siswa & Admin', desc: '15 materi tajwid praktis, game edukasi SI IPIN untuk siswa, serta manajemen Tahsin di panel Admin.' }
     ];
 
     var DAFTAR_SEKOLAH = [];
@@ -19106,7 +19246,13 @@
     function getFiturSekolahAktif(sObj) {
       var s = sObj || findSekolahById(getSekolahAktifId()) || DAFTAR_SEKOLAH[0];
       if (!s) return [];
-      if (Array.isArray(s.fitur_tambahan)) return s.fitur_tambahan;
+      var allowed = ['maskot', 'tahsin'];
+      if (Array.isArray(s.fitur_tambahan)) {
+        if (s.id === 'SCH_001' && s.fitur_tambahan.indexOf('quran') !== -1 && s.fitur_tambahan.indexOf('maskot') === -1) {
+          return ['maskot', 'tahsin'];
+        }
+        return s.fitur_tambahan.filter(function (k) { return allowed.indexOf(k) !== -1; });
+      }
       var def = DEFAULT_DAFTAR_SEKOLAH.find(function (d) { return d.id === s.id; });
       return def ? def.fitur_tambahan.slice() : [];
     }
@@ -19233,34 +19379,32 @@
       var customList = getFiturCustomSekolah(s);
       var has = function (k) { return aktif.indexOf(k) !== -1; };
 
-      // Menu & kartu Siswa
-      setElVisibleByFeature('navQuran', has('quran'));
-      setElVisibleByFeature('cardQuranIbadah', has('quran'));
-      setElVisibleByFeature('bannerDurasiQuranRingkas', has('quran'));
-
-      setElVisibleByFeature('navKiblat', has('kiblat'));
-      setElVisibleByFeature('cardKiblatIbadah', has('kiblat'));
-
-      setElVisibleByFeature('navDzikir', has('dzikir_doa'));
-      setElVisibleByFeature('navDoa', has('dzikir_doa'));
-      setElVisibleByFeature('cardDzikirIbadah', has('dzikir_doa'));
-      setElVisibleByFeature('cardDoaIbadah', has('dzikir_doa'));
-      setElVisibleByFeature('navDoaAdmin', has('dzikir_doa'));
-
-      setElVisibleByFeature('navRamadhan', has('ramadhan'));
-      setElVisibleByFeature('cardRamadhanIbadah', has('ramadhan'));
-      setElVisibleByFeature('bannerRamadhanIbadah', has('ramadhan'));
-      setElVisibleByFeature('bannerRamadhan', has('ramadhan'));
-      setElVisibleByFeature('navRamadhanAdmin', has('ramadhan'));
-
-      // Menu & fitur Admin
-      setElVisibleByFeature('navRaporAdmin', has('rapor'));
-      setElVisibleByFeature('cardSettingWaNotif', has('wa_notif'));
-      setElVisibleByFeature('cardSettingImporPresensi', has('impor_presensi'));
+      // Seluruh fitur SIIP Kloning default (Al-Qur'an, Kiblat, Dzikir & Doa, Ramadhan, Rapor, WA, Impor/Ekspor Excel) selalu aktif untuk semua sekolah
+      ['navQuran', 'cardQuranIbadah', 'bannerDurasiQuranRingkas',
+       'navKiblat', 'cardKiblatIbadah',
+       'navDzikir', 'navDoa', 'cardDzikirIbadah', 'cardDoaIbadah', 'navDoaAdmin',
+       'navRamadhan', 'cardRamadhanIbadah', 'bannerRamadhanIbadah', 'bannerRamadhan', 'navRamadhanAdmin',
+       'navRaporAdmin', 'cardSettingWaNotif', 'cardSettingImporPresensi'
+      ].forEach(function (idEl) { setElVisibleByFeature(idEl, true); });
 
       document.querySelectorAll('.btn-ekspor-excel').forEach(function (btn) {
-        setElVisibleByFeature(btn, has('ekspor_excel'));
+        setElVisibleByFeature(btn, true);
       });
+
+      // Fitur Tambahan Khusus (hanya lewat Super Admin): Maskot & Tahsin
+      var showMaskot = has('maskot');
+      setElVisibleByFeature('mascotColWrap', showMaskot);
+      setElVisibleByFeature('cardSettingSuaraMaskot', showMaskot);
+      var lGrid = $('loginLayoutGrid');
+      if (lGrid) lGrid.classList.toggle('no-mascot', !showMaskot);
+      if (!showMaskot && typeof hentikanSuaraIpin === 'function') {
+        try { hentikanSuaraIpin(); } catch (e) { }
+      }
+
+      var showTahsin = has('tahsin');
+      setElVisibleByFeature('navTahsin', showTahsin);
+      setElVisibleByFeature('cardTahsinIbadah', showTahsin);
+      setElVisibleByFeature('navTahsinAdmin', showTahsin);
 
       renderFiturKustomSiswa(customList);
       renderFiturKustomAdmin(customList);
@@ -19279,7 +19423,7 @@
           bHtml += '<span class="sa-badge sa-badge-blue">' + esc(c.ikon || '🌟') + ' ' + esc(c.nama) + '</span>';
         });
         if (!bHtml) {
-          bHtml = '<span class="sa-badge sa-badge-amber">🔒 Hanya Fitur Dasar (Belum ada fitur tambahan yang diaktifkan Super Admin)</span>';
+          bHtml = '<span class="sa-badge sa-badge-amber">✅ Fitur Standar SIIP Aktif Lengkap (Belum ada tambahan Maskot / Tahsin dari Super Admin)</span>';
         }
         badgeCont.innerHTML = bHtml;
       }
@@ -19444,7 +19588,7 @@
       simpanDaftarSekolahStorage();
       simpanFiturSekolahKeCloud(s);
       segarkanTampilanFiturSuperAdmin(s.id);
-      toast(s.nama + ' dikembalikan ke Fitur Dasar saja.', 'info');
+      toast(s.nama + ' dikembalikan ke Fitur Standar SIIP (tanpa Maskot & Tahsin).', 'info');
     }
 
     function tambahFiturCustomKeSekolah(schoolId, prefix) {
@@ -19697,7 +19841,7 @@
         h += '        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px;">';
         h += '          <span style="font-size:11px; color:#94a3b8; font-weight:700;">🧩 Fitur Tambahan (' + totalFit + '):</span>';
         if (totalFit === 0) {
-          h += '          <span class="sa-badge sa-badge-amber">Fitur Dasar Saja</span>';
+          h += '          <span class="sa-badge sa-badge-amber">Standar SIIP Lengkap</span>';
         } else {
           aktifFit.slice(0, 4).forEach(function (k) {
             var fm = getCatalogFiturByKey(k);
@@ -20253,7 +20397,7 @@
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <select id="saFiturPilihSekolah" onchange="_saActiveFiturSchoolId=this.value; renderIsiFiturSekolah(this.value, 'saTab');" style="padding:8px 12px; border-radius:10px; min-width:240px;"></select>
               <button type="button" class="btn btn-primary btn-xs" onclick="aktifkanSemuaFiturSekolah(_saActiveFiturSchoolId)">✅ Aktifkan Semua</button>
-              <button type="button" class="btn btn-outline btn-xs" onclick="resetFiturDasarSekolah(_saActiveFiturSchoolId)">🔒 Reset Dasar</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="resetFiturDasarSekolah(_saActiveFiturSchoolId)">🔄 Reset Standar</button>
             </div>
           </div>
 

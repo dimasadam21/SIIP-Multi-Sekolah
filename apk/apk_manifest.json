@@ -1,22 +1,22 @@
 {
-    "generated_at":  "2026-12-26T23:59:20.7916415+07:00",
+    "generated_at":  "2026-12-31T05:32:01.1273612+07:00",
     "schools":  {
                     "SCH_003":  {
-                                    "size_mb":  1.21,
+                                    "size_mb":  6.77,
                                     "url":  "https://siip-multi-sekolah.vercel.app/?sekolah=SCH_003",
                                     "name":  "SIIP SMP Negeri 1 Magelang",
                                     "file":  "apk/SIIP_SCH_003.apk",
                                     "package":  "com.siip.school.ssch003"
                                 },
                     "SCH_001":  {
-                                    "size_mb":  1.25,
+                                    "size_mb":  6.82,
                                     "url":  "https://siip-multi-sekolah.vercel.app/?sekolah=SCH_001",
                                     "name":  "SIIP SMK Negeri 1 Magelang",
                                     "file":  "apk/SIIP_SCH_001.apk",
                                     "package":  "com.siip.school.ssch001"
                                 },
                     "SCH_002":  {
-                                    "size_mb":  1.21,
+                                    "size_mb":  6.77,
                                     "url":  "https://siip-multi-sekolah.vercel.app/?sekolah=SCH_002",
                                     "name":  "SIIP SMA Negeri 1 Magelang",
                                     "file":  "apk/SIIP_SCH_002.apk",
