@@ -8181,6 +8181,8 @@
               onclick="terapkanLaporan()">🔍 Terapkan</button>
             <button class="btn btn-outline btn-sm btn-ekspor-excel" style="align-self:flex-end;margin-bottom:2px;"
               onclick="bukaModalExportExcel()">📥 Export Excel</button>
+            <button class="btn btn-outline btn-sm" style="align-self:flex-end;margin-bottom:2px;border-color:#10b981;color:#059669;font-weight:700;"
+              onclick="kirimLaporanMingguanCepatDariLaporan(this)" title="Kirim rekap Excel 7 hari terakhir ke No. WA Guru PAI">💬 Kirim Excel ke WA PAI</button>
             <button class="btn btn-outline btn-sm" style="align-self:flex-end;margin-bottom:2px;"
               onclick="cetakLaporan()">🖨️ Cetak</button>
           </div>
@@ -8837,6 +8839,90 @@
                 <button type="button" class="btn btn-success btn-sm" id="btnTestKirimWA" onclick="eksekusiTestKirimWA()"
                   style="flex:0 0 auto;padding:10px 18px;font-weight:700;">🚀 Kirim
                   Tes</button>
+              </div>
+            </div>
+
+            <!-- FITUR KIRIM LAPORAN EXCEL OTOMATIS SETIAP MALAM MINGGU 19.00 WIB KE WA GURU PAI -->
+            <div class="fg-full" id="boxWaLaporanMingguanPai"
+              style="background:linear-gradient(145deg, #ecfdf5, #f0f9ff);border:1.5px solid #34d399;border-radius:16px;padding:16px;margin-top:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <div>
+                  <div style="font-size:14px;font-weight:800;color:#065f46;display:flex;align-items:center;gap:6px;">
+                    <span>📊</span>
+                    <span>Laporan Excel Otomatis ke WA Guru PAI (Malam Minggu 19.00 WIB)</span>
+                  </div>
+                  <div style="font-size:12px;color:#047857;margin-top:4px;line-height:1.45;">
+                    Setiap hari <b>Sabtu (Malam Minggu) pukul 19.00 WIB</b>, server otomatis merekap presensi 7 hari terakhir (Minggu s.d. Sabtu) ke file <b>Excel (.xlsx)</b> dan mengirimkannya ke nomor WA Guru PAI via Fonnte — tetap berjalan otomatis meski aplikasi sedang ditutup.
+                  </div>
+                </div>
+                <span class="badge l" style="background:#059669;color:#fff;font-size:11px;padding:4px 10px;border-radius:999px;white-space:nowrap;">⏰ Sabtu 19.00 WIB</span>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:10px;margin-bottom:10px;">
+                <div>
+                  <label style="color:#065f46;">Status Kirim Otomatis Mingguan</label>
+                  <select id="setWaLaporanMingguanAktif" onchange="updateHintLaporanMingguan()">
+                    <option value="TIDAK">Nonaktif</option>
+                    <option value="YA">Aktif (Setiap Malam Minggu 19.00 WIB)</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="color:#065f46;">📱 Nomor WA Guru PAI Tujuan</label>
+                  <input type="text" id="setWaGuruPai" placeholder="081234567890 (pisah koma jika &gt;1)">
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:10px;margin-bottom:10px;">
+                <div>
+                  <label style="color:#065f46;">📑 Jenis Laporan Excel</label>
+                  <select id="setWaLaporanJenis">
+                    <option value="fardhu">🕌 Rekap Sholat Fardhu (5 Waktu)</option>
+                    <option value="lengkap">📋 Rekap Lengkap (5 Fardhu + Dhuha)</option>
+                    <option value="dhuha">🌤️ Rekap Khusus Sholat Dhuha</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="color:#065f46;">📂 Struktur Sheet Excel</label>
+                  <select id="setWaLaporanFormat">
+                    <option value="multi_sheet">Multi-Sheet (Rekap Sekolah + Tiap Kelas + Log)</option>
+                    <option value="gabungan">1 Sheet Gabungan Semua Siswa + Log</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+                  <label style="margin:0;color:#065f46;">📝 Pesan Pengantar File Excel WA Guru PAI</label>
+                  <button type="button" class="btn btn-outline"
+                    style="padding:4px 10px;font-size:11.5px;border-radius:8px;background:#fff;"
+                    onclick="resetTemplateLaporanPaiDefault(false)">⚡ Reset Format Standar</button>
+                </div>
+                <textarea id="setWaLaporanPesan" rows="4"
+                  placeholder="Tulis pesan pengantar laporan Excel mingguan..."></textarea>
+                <div class="hint" style="margin-top:4px;line-height:1.5;color:#047857;">
+                  Tag dinamis:
+                  <button type="button" class="btn btn-sm btn-outline" style="padding:2px 7px;font-size:10.5px;border-radius:6px;background:#fff;" onclick="sisipkanTagWaPai('{sekolah}')">{sekolah}</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="padding:2px 7px;font-size:10.5px;border-radius:6px;background:#fff;" onclick="sisipkanTagWaPai('{periode}')">{periode}</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="padding:2px 7px;font-size:10.5px;border-radius:6px;background:#fff;" onclick="sisipkanTagWaPai('{total_siswa}')">{total_siswa}</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="padding:2px 7px;font-size:10.5px;border-radius:6px;background:#fff;" onclick="sisipkanTagWaPai('{hadir}')">{hadir}</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="padding:2px 7px;font-size:10.5px;border-radius:6px;background:#fff;" onclick="sisipkanTagWaPai('{terlambat}')">{terlambat}</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="padding:2px 7px;font-size:10.5px;border-radius:6px;background:#fff;" onclick="sisipkanTagWaPai('{halangan}')">{halangan}</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="padding:2px 7px;font-size:10.5px;border-radius:6px;background:#fff;" onclick="sisipkanTagWaPai('{persen}')">{persen}</button>
+                </div>
+              </div>
+
+              <div id="waLaporanLastStatusBox"
+                style="background:#ffffff;border:1px solid #a7f3d0;border-radius:10px;padding:9px 12px;font-size:12px;color:#065f46;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span>📡 <b>Status Terakhir:</b> <span id="waLaporanLastStatusText">Belum pernah dikirim</span></span>
+                <span id="waLaporanJadwalInfo" style="font-size:11px;color:#047857;font-weight:700;">Jadwal: Sabtu, 19.00 WIB</span>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-success btn-sm" id="btnKirimLaporanPaiNow"
+                  onclick="kirimLaporanExcelKeWaPaiSekarang(this)"
+                  style="padding:10px 18px;font-weight:700;display:inline-flex;align-items:center;gap:6px;">
+                  <span>📤</span><span>Simpan &amp; Kirim Laporan Excel (7 Hari Terakhir) ke WA Guru PAI</span>
+                </button>
               </div>
             </div>
           </div>
@@ -10532,8 +10618,12 @@
         </div>
       </div>
 
-      <div style="display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--border);padding-top:12px;">
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:12px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="tutupModalExportExcel()">Batal</button>
+        <button type="button" id="btnModalKirimWaPai" class="btn btn-success btn-sm" onclick="kirimModalExportKeWaPai(this)"
+          style="padding:8px 16px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px;">
+          <span>💬</span><span>Kirim ke WA Guru PAI</span>
+        </button>
         <button type="button" id="btnEksekusiExport" class="btn btn-admin btn-sm" onclick="eksekusiExportExcel()"
           style="padding:8px 20px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px;">
           <span>🚀</span><span>Unduh File Excel Sekarang</span>
@@ -11356,6 +11446,8 @@
                     wa_max_kirim: '2',
                     wa_template_pesan: "Assalamu'alaikum *{nama}*,\n\nWaktu sholat *{sholat}* sedang berlangsung.\nSegera laksanakan sholat dan lakukan absen di aplikasi {sekolah}.\n\n_(Pesan otomatis pengingat ibadah)_",
                     wa_target_mode: 'semua', wa_target_kelas: '', wa_target_nomor: '',
+                    wa_laporan_mingguan_aktif: 'TIDAK', wa_guru_pai: '', wa_laporan_jenis: 'fardhu',
+                    wa_laporan_format: 'multi_sheet', wa_laporan_pesan: '', wa_laporan_last_status: '', wa_laporan_last_sent_at: '',
                     pass_default_l: '12345', pass_default_p: '123456', mode_pass_default: 'gender'
                   }
                 });
@@ -12422,7 +12514,7 @@
       getPengaturan: async function (token) {
         var m = await getSbPengaturanMap();
         var out = {};
-        ['nama_sekolah', 'logo_sekolah', 'lat_sekolah', 'lng_sekolah', 'radius_meter', 'wajib_dalam_radius', 'admin_user', 'admin_pass', 'judul_aplikasi', 'tema_warna', 'ukuran_logo', 'ukuran_judul', 'posisi_header', 'tata_letak_header', 'wa_token', 'wa_aktif', 'wa_interval', 'wa_max_kirim', 'wa_template_pesan', 'wa_target_mode', 'wa_target_kelas', 'wa_target_nomor', 'pesan_sukses', 'pesan_sukses_subuh', 'pesan_sukses_dhuha', 'pesan_sukses_dzuhur', 'pesan_sukses_ashar', 'pesan_sukses_maghrib', 'pesan_sukses_isya', 'pass_default_l', 'pass_default_p', 'mode_pass_default'].forEach(function (k) {
+        ['nama_sekolah', 'logo_sekolah', 'lat_sekolah', 'lng_sekolah', 'radius_meter', 'wajib_dalam_radius', 'admin_user', 'admin_pass', 'judul_aplikasi', 'tema_warna', 'ukuran_logo', 'ukuran_judul', 'posisi_header', 'tata_letak_header', 'wa_token', 'wa_aktif', 'wa_interval', 'wa_max_kirim', 'wa_template_pesan', 'wa_target_mode', 'wa_target_kelas', 'wa_target_nomor', 'wa_laporan_mingguan_aktif', 'wa_guru_pai', 'wa_laporan_jenis', 'wa_laporan_format', 'wa_laporan_pesan', 'wa_laporan_last_status', 'wa_laporan_last_sent_at', 'wa_laporan_last_auto_week', 'pesan_sukses', 'pesan_sukses_subuh', 'pesan_sukses_dhuha', 'pesan_sukses_dzuhur', 'pesan_sukses_ashar', 'pesan_sukses_maghrib', 'pesan_sukses_isya', 'pass_default_l', 'pass_default_p', 'mode_pass_default'].forEach(function (k) {
           out[k] = String(m[k] == null ? '' : m[k]).trim();
         });
         ['subuh_mulai', 'subuh_selesai', 'dhuha_mulai', 'dhuha_selesai', 'dzuhur_mulai', 'dzuhur_selesai', 'ashar_mulai', 'ashar_selesai',
@@ -15028,6 +15120,11 @@
       kecepatan_suara_maskot: 'setKecepatanSuaraMaskot',
       wa_target_kelas: 'setWaTargetKelas',
       wa_target_nomor: 'setWaTargetNomor',
+      wa_laporan_mingguan_aktif: 'setWaLaporanMingguanAktif',
+      wa_guru_pai: 'setWaGuruPai',
+      wa_laporan_jenis: 'setWaLaporanJenis',
+      wa_laporan_format: 'setWaLaporanFormat',
+      wa_laporan_pesan: 'setWaLaporanPesan',
       pesan_sukses: 'setPesanSukses',
       pesan_sukses_subuh: 'setPesanSuksesSubuh',
       pesan_sukses_dhuha: 'setPesanSuksesDhuha',
@@ -15210,6 +15307,7 @@
         toggleWaTargetMode();
         renderWaKelasCheckboxes();
         updateWaHpCount();
+        sinkronTampilanLaporanPai();
 
         logoBase64 = PENGATURAN['logo_sekolah'] || '';
         logoChanged = false;
@@ -15712,12 +15810,363 @@
       }, 150);
     }
 
+    // Helper bersama untuk menyusun Workbook Excel dari data getLaporanRentang
+    function bangunWorkbookDariData(dataRes, opts) {
+      opts = opts || {};
+      var allStudents = dataRes.siswaList || [];
+      var daftarTanggal = dataRes.daftarTanggal || [opts.tglMulai];
+      var absenMap = dataRes.absenMap || {};
+      var records = dataRes.records || [];
+      var tglMulai = opts.tglMulai || dataRes.startTgl || hariIniStr();
+      var tglSelesai = opts.tglSelesai || dataRes.endTgl || tglMulai;
+      var isSingleDate = (tglMulai === tglSelesai);
+      var periodeLabel = isSingleDate ? tglMulai : (tglMulai + '_sd_' + tglSelesai);
+      var kelasTarget = (opts.kelasTarget || '').trim();
+      var isSpecificClass = !!kelasTarget;
+      var jenis = opts.jenis || 'fardhu';
+      var formatKelas = isSpecificClass ? 'single_class' : (opts.formatKelas || 'multi_sheet');
+
+      var sholatList = SHOLAT_FARDHU;
+      var filePrefix = 'Laporan_Sholat_Fardhu';
+      if (jenis === 'dhuha') {
+        sholatList = ['Dhuha'];
+        filePrefix = 'Laporan_Sholat_Dhuha';
+      } else if (jenis === 'lengkap') {
+        sholatList = URUTAN;
+        filePrefix = 'Laporan_Sholat_Lengkap_6_Waktu';
+      } else if (jenis === 'detail') {
+        filePrefix = 'Log_Presensi_Sholat';
+      }
+
+      var perKelas = {};
+      allStudents.forEach(function (sw) {
+        var k = sw.kelas ? String(sw.kelas).trim() : 'Tanpa Kelas';
+        if (!perKelas[k]) perKelas[k] = [];
+        perKelas[k].push(sw);
+      });
+      var listKelas = Object.keys(perKelas).sort();
+
+      var ringkasan = { Hadir: 0, Terlambat: 0, Halangan: 0 };
+      records.forEach(function (r) {
+        if (jenis === 'dhuha' && r.sholat !== 'Dhuha') return;
+        if (jenis === 'fardhu' && SHOLAT_FARDHU.indexOf(r.sholat) === -1) return;
+        if (ringkasan[r.status] !== undefined) ringkasan[r.status]++;
+      });
+      var totalSlots = allStudents.length * daftarTanggal.length * (jenis === 'detail' ? URUTAN.length : sholatList.length);
+      var persen = totalSlots ? Math.round(((ringkasan.Hadir + ringkasan.Terlambat) / totalSlots) * 100) : 0;
+
+      var wb = XLSX.utils.book_new();
+      var filename = '';
+
+      if (jenis === 'detail') {
+        var wsDet = buatSheetLogDetail(records, 'LOG RIWAYAT PRESENSI SHOLAT', isSpecificClass ? kelasTarget : 'Semua Kelas', tglMulai, tglSelesai);
+        XLSX.utils.book_append_sheet(wb, wsDet, 'Log Absen');
+        filename = filePrefix + '_' + (isSpecificClass ? ('Kelas_' + kelasTarget.replace(/[^a-zA-Z0-9_-]/g, '_') + '_') : 'Semua_Kelas_') + periodeLabel + '.xlsx';
+      } else if (isSpecificClass || formatKelas === 'single_class') {
+        var targetK = kelasTarget || listKelas[0];
+        var studentsTarget = perKelas[targetK] || [];
+        var wsMain = isSingleDate ?
+          (jenis === 'dhuha' ? buatSheetDhuhaHarian(studentsTarget, targetK, tglMulai, absenMap) : buatSheetFardhuHarian(studentsTarget, targetK, tglMulai, sholatList, jenis, absenMap)) :
+          (jenis === 'dhuha' ? buatSheetDhuhaRentang(studentsTarget, targetK, tglMulai, tglSelesai, daftarTanggal, absenMap) : buatSheetFardhuRentang(studentsTarget, targetK, tglMulai, tglSelesai, daftarTanggal, absenMap, sholatList, jenis));
+        XLSX.utils.book_append_sheet(wb, wsMain, safeSheetName(targetK));
+
+        var recKelas = records.filter(function (r) {
+          return (jenis === 'dhuha' ? r.sholat === 'Dhuha' : true) && (!targetK || r.kelas === targetK);
+        });
+        if (recKelas.length) {
+          XLSX.utils.book_append_sheet(wb, buatSheetLogDetail(recKelas, 'DETAIL LOG ABSEN ' + targetK, targetK, tglMulai, tglSelesai), 'Detail Log');
+        }
+        filename = filePrefix + '_Kelas_' + targetK.replace(/[^a-zA-Z0-9_-]/g, '_') + '_' + periodeLabel + '.xlsx';
+      } else if (formatKelas === 'gabungan') {
+        var wsGab = buatSheetGabunganRentang(allStudents, tglMulai, tglSelesai, daftarTanggal, absenMap, jenis, sholatList, isSingleDate);
+        XLSX.utils.book_append_sheet(wb, wsGab, 'Semua Siswa');
+        var recFilter = (jenis === 'dhuha') ? records.filter(function (r) { return r.sholat === 'Dhuha'; }) : records;
+        if (recFilter.length) {
+          XLSX.utils.book_append_sheet(wb, buatSheetLogDetail(recFilter, 'DETAIL LOG ABSEN SEMUA SISWA', 'Semua Kelas', tglMulai, tglSelesai), 'Detail Log');
+        }
+        filename = filePrefix + '_Semua_Kelas_' + periodeLabel + '.xlsx';
+      } else {
+        var usedSheetNames = {};
+        var wsRekap = buatSheetRekapSekolahRentang(perKelas, listKelas, tglMulai, tglSelesai, daftarTanggal, absenMap, jenis, sholatList, isSingleDate);
+        XLSX.utils.book_append_sheet(wb, wsRekap, safeSheetName('Rekap Semua Kelas', usedSheetNames));
+        listKelas.forEach(function (k) {
+          var stList = perKelas[k];
+          var wsKelas = isSingleDate ?
+            (jenis === 'dhuha' ? buatSheetDhuhaHarian(stList, k, tglMulai, absenMap) : buatSheetFardhuHarian(stList, k, tglMulai, sholatList, jenis, absenMap)) :
+            (jenis === 'dhuha' ? buatSheetDhuhaRentang(stList, k, tglMulai, tglSelesai, daftarTanggal, absenMap) : buatSheetFardhuRentang(stList, k, tglMulai, tglSelesai, daftarTanggal, absenMap, sholatList, jenis));
+          XLSX.utils.book_append_sheet(wb, wsKelas, safeSheetName(k, usedSheetNames));
+        });
+        var recAll = (jenis === 'dhuha') ? records.filter(function (r) { return r.sholat === 'Dhuha'; }) : records;
+        if (recAll.length) {
+          XLSX.utils.book_append_sheet(wb, buatSheetLogDetail(recAll, 'DETAIL LOG ABSEN SELURUH KELAS', 'Semua Kelas', tglMulai, tglSelesai), safeSheetName('Log Detail', usedSheetNames));
+        }
+        filename = filePrefix + '_Semua_Kelas_' + periodeLabel + '.xlsx';
+      }
+
+      return {
+        wb: wb,
+        filename: filename,
+        periodeLabel: periodeLabel,
+        isSingleDate: isSingleDate,
+        sholatList: sholatList,
+        filePrefix: filePrefix,
+        perKelas: perKelas,
+        listKelas: listKelas,
+        allStudents: allStudents,
+        records: records,
+        daftarTanggal: daftarTanggal,
+        absenMap: absenMap,
+        ringkasan: Object.assign({}, ringkasan, { totalSiswa: allStudents.length, totalKelas: listKelas.length, persen: persen })
+      };
+    }
+
+    // ================= PENGIRIMAN LAPORAN EXCEL KE WA GURU PAI (OTOMATIS & MANUAL) =================
+    var DEFAULT_PESAN_LAPORAN_PAI =
+      "Assalamu'alaikum Wr. Wb.\n" +
+      "Yth. Bapak/Ibu Guru PAI *{sekolah}*,\n\n" +
+      "Berikut kami sampaikan *Laporan Presensi Ibadah Mingguan (Excel)* periode *{periode}*:\n" +
+      "• Total Siswa Aktif: *{total_siswa}* siswa ({total_kelas} kelas)\n" +
+      "• Hadir Tepat Waktu: *{hadir}*\n" +
+      "• Terlambat: *{terlambat}* | Halangan: *{halangan}*\n" +
+      "• Persentase Kehadiran: *{persen}%*\n\n" +
+      "File Excel terlampir siap dibuka. Jazakumullahu khairan katsiran.\n" +
+      "_(Dikirim melalui Sistem SIIP)_";
+
+    function resetTemplateLaporanPaiDefault(onlyIfEmpty) {
+      var ta = $('setWaLaporanPesan');
+      if (!ta) return;
+      if (onlyIfEmpty && ta.value && ta.value.trim()) return;
+      ta.value = DEFAULT_PESAN_LAPORAN_PAI;
+      if (!onlyIfEmpty) toast('Format pesan laporan Excel Guru PAI direset ke standar.', 'ok');
+    }
+
+    function sisipkanTagWaPai(tag) {
+      var ta = $('setWaLaporanPesan');
+      if (!ta) return;
+      var start = ta.selectionStart || 0, end = ta.selectionEnd || 0;
+      var val = ta.value || '';
+      ta.value = val.substring(0, start) + tag + val.substring(end);
+      ta.selectionStart = ta.selectionEnd = start + tag.length;
+      ta.focus();
+    }
+
+    function updateHintLaporanMingguan() {
+      var aktif = ($('setWaLaporanMingguanAktif') && $('setWaLaporanMingguanAktif').value) || 'TIDAK';
+      var info = $('waLaporanJadwalInfo');
+      if (info) {
+        info.textContent = aktif === 'YA'
+          ? '🟢 Aktif • Tiap Sabtu (Malam Minggu) 19.00 WIB'
+          : '⚪ Nonaktif • Aktifkan untuk kirim otomatis';
+      }
+    }
+
+    function sinkronTampilanLaporanPai() {
+      if ($('setWaLaporanJenis') && !$('setWaLaporanJenis').value) $('setWaLaporanJenis').value = 'fardhu';
+      if ($('setWaLaporanFormat') && !$('setWaLaporanFormat').value) $('setWaLaporanFormat').value = 'multi_sheet';
+      if ($('setWaLaporanMingguanAktif') && !$('setWaLaporanMingguanAktif').value) $('setWaLaporanMingguanAktif').value = 'TIDAK';
+      resetTemplateLaporanPaiDefault(true);
+      updateHintLaporanMingguan();
+      var stEl = $('waLaporanLastStatusText');
+      if (stEl) {
+        stEl.textContent = (PENGATURAN && PENGATURAN.wa_laporan_last_status) || 'Belum pernah dikirim';
+      }
+    }
+
+    function formatPesanLaporanPai(template, vars) {
+      var raw = (template && template.trim()) ? template : DEFAULT_PESAN_LAPORAN_PAI;
+      return raw
+        .replace(/\{sekolah\}/gi, vars.sekolah)
+        .replace(/\{periode\}/gi, vars.periode)
+        .replace(/\{total_siswa\}/gi, String(vars.total_siswa))
+        .replace(/\{total_kelas\}/gi, String(vars.total_kelas))
+        .replace(/\{hadir\}/gi, String(vars.hadir))
+        .replace(/\{terlambat\}/gi, String(vars.terlambat))
+        .replace(/\{halangan\}/gi, String(vars.halangan))
+        .replace(/\{persen\}/gi, String(vars.persen));
+    }
+
+    async function kirimLaporanExcelKeWaPai(opts, btnEl) {
+      if (!ADMIN_TOKEN) return;
+      opts = opts || {};
+      var oldHtml = btnEl ? btnEl.innerHTML : '';
+
+      // Ambil konfigurasi terbaru (prioritaskan input form pengaturan jika terisi, lalu PENGATURAN / DB)
+      var cfgMap = PENGATURAN;
+      if (!cfgMap || (!cfgMap.wa_token && (!$('setWaToken') || !$('setWaToken').value.trim()))) {
+        try {
+          var pRes = await SB_API.getPengaturan(ADMIN_TOKEN);
+          if (pRes && pRes.success && pRes.pengaturan) {
+            PENGATURAN = pRes.pengaturan;
+            cfgMap = PENGATURAN;
+          }
+        } catch (e) { }
+      }
+      cfgMap = cfgMap || {};
+
+      var waToken = (($('setWaToken') && $('setWaToken').value.trim()) || cfgMap.wa_token || '').trim();
+      var noGuru = (($('setWaGuruPai') && $('setWaGuruPai').value.trim()) || cfgMap.wa_guru_pai || '').trim();
+      var jenis = opts.jenis || ($('setWaLaporanJenis') && $('setWaLaporanJenis').value) || cfgMap.wa_laporan_jenis || 'fardhu';
+      var formatKelas = opts.formatKelas || ($('setWaLaporanFormat') && $('setWaLaporanFormat').value) || cfgMap.wa_laporan_format || 'multi_sheet';
+      var pesanTpl = ($('setWaLaporanPesan') && $('setWaLaporanPesan').value.trim()) || cfgMap.wa_laporan_pesan || DEFAULT_PESAN_LAPORAN_PAI;
+
+      if (!waToken) {
+        toast('Token API Fonnte belum diisi di Pengaturan -> Integrasi WhatsApp.', 'err');
+        if (typeof switchTab === 'function') switchTab('pengaturan');
+        setTimeout(function () { if ($('setWaToken')) $('setWaToken').focus(); }, 180);
+        return;
+      }
+      if (!noGuru) {
+        toast('Nomor WA Guru PAI belum diisi di Pengaturan -> Integrasi WhatsApp.', 'err');
+        if (typeof switchTab === 'function') switchTab('pengaturan');
+        setTimeout(function () { if ($('setWaGuruPai')) $('setWaGuruPai').focus(); }, 180);
+        return;
+      }
+
+      var endTgl = opts.tglSelesai || hariIniStr();
+      var startTgl = opts.tglMulai;
+      if (!startTgl) {
+        var dEnd = new Date(endTgl + 'T00:00:00');
+        dEnd.setDate(dEnd.getDate() - 6);
+        startTgl = dEnd.getFullYear() + '-' + ('0' + (dEnd.getMonth() + 1)).slice(-2) + '-' + ('0' + dEnd.getDate()).slice(-2);
+      }
+      if (startTgl > endTgl) {
+        var _t = startTgl; startTgl = endTgl; endTgl = _t;
+      }
+
+      if (btnEl) { btnEl.disabled = true; btnEl.innerHTML = '<span class="spinner"></span> Menyiapkan Excel &amp; Mengirim WA...'; }
+
+      try {
+        // Jika tombol di panel Pengaturan diklik, simpan konfigurasi Guru PAI sekalian agar siap untuk cron Malam Minggu
+        if (opts.saveSettingsFirst) {
+          await SB_API.simpanPengaturan(ADMIN_TOKEN, {
+            wa_token: waToken,
+            wa_laporan_mingguan_aktif: ($('setWaLaporanMingguanAktif') && $('setWaLaporanMingguanAktif').value) || 'TIDAK',
+            wa_guru_pai: noGuru,
+            wa_laporan_jenis: jenis,
+            wa_laporan_format: formatKelas,
+            wa_laporan_pesan: pesanTpl
+          });
+        }
+
+        var dataRes = await SB_API.getLaporanRentang(ADMIN_TOKEN, startTgl, endTgl, (opts.kelasTarget || '').trim());
+        if (!dataRes || !dataRes.success) {
+          throw new Error('Gagal memuat data presensi dari server.');
+        }
+        if (!dataRes.siswaList || !dataRes.siswaList.length) {
+          throw new Error('Tidak ada siswa aktif untuk direkap pada periode ini.');
+        }
+
+        var built = bangunWorkbookDariData(dataRes, {
+          tglMulai: startTgl,
+          tglSelesai: endTgl,
+          kelasTarget: opts.kelasTarget || '',
+          jenis: jenis,
+          formatKelas: formatKelas === 'zip' ? 'multi_sheet' : formatKelas
+        });
+
+        var xlsxArray = XLSX.write(built.wb, { bookType: 'xlsx', type: 'array' });
+        var xlsxBlob = new Blob([xlsxArray], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+
+        var sObj = (typeof findSekolahById === 'function') ? findSekolahById(getSekolahAktifId()) : null;
+        var namaSekolah = (cfgMap.nama_sekolah || (sObj && sObj.nama) || 'Sekolah').trim();
+        var targets = noGuru.split(/[\n,;]+/).map(function (x) { return x.trim(); }).filter(Boolean).join(',');
+        var periodeHuman = (startTgl === endTgl) ? startTgl : (startTgl + ' s.d. ' + endTgl);
+
+        var caption = formatPesanLaporanPai(pesanTpl, {
+          sekolah: namaSekolah,
+          periode: periodeHuman,
+          total_siswa: built.ringkasan.totalSiswa,
+          total_kelas: built.ringkasan.totalKelas,
+          hadir: built.ringkasan.Hadir,
+          terlambat: built.ringkasan.Terlambat,
+          halangan: built.ringkasan.Halangan,
+          persen: built.ringkasan.persen
+        });
+
+        var formData = new FormData();
+        formData.append('target', targets);
+        formData.append('message', caption);
+        formData.append('countryCode', '62');
+        formData.append('filename', built.filename);
+        formData.append('file', xlsxBlob, built.filename);
+
+        var fRes = await fetch('https://api.fonnte.com/send', {
+          method: 'POST',
+          headers: { 'Authorization': waToken },
+          body: formData
+        });
+        var fData = await fRes.json();
+
+        var now = new Date();
+        var jamNow = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+        var stampNow = hariIniStr() + ' ' + jamNow + ' WIB';
+
+        if (fData && fData.status) {
+          var statusOk = '✅ Terkirim manual ke ' + targets + ' (' + stampNow + ') • Periode ' + periodeHuman;
+          try {
+            await SB_API.simpanPengaturan(ADMIN_TOKEN, {
+              wa_laporan_last_sent_at: stampNow,
+              wa_laporan_last_status: statusOk
+            });
+          } catch (e) { }
+          if (PENGATURAN) {
+            PENGATURAN.wa_laporan_last_sent_at = stampNow;
+            PENGATURAN.wa_laporan_last_status = statusOk;
+          }
+          if ($('waLaporanLastStatusText')) $('waLaporanLastStatusText').textContent = statusOk;
+          if (opts.closeModal) tutupModalExportExcel();
+          toast('✅ Laporan Excel berhasil dikirim ke WA Guru PAI (' + targets + ')!', 'ok');
+        } else {
+          var reason = (fData && (fData.reason || fData.detail)) || 'Gagal mengirim file via Fonnte (cek kuota/paket attachment Fonnte).';
+          var statusErr = '❌ Gagal kirim (' + stampNow + '): ' + reason;
+          try {
+            await SB_API.simpanPengaturan(ADMIN_TOKEN, { wa_laporan_last_status: statusErr });
+          } catch (e) { }
+          if ($('waLaporanLastStatusText')) $('waLaporanLastStatusText').textContent = statusErr;
+          throw new Error(reason);
+        }
+      } catch (err) {
+        console.error('Error kirim WA Excel Guru PAI:', err);
+        toast('❌ ' + err.message, 'err');
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = oldHtml; }
+      }
+    }
+
+    function kirimLaporanExcelKeWaPaiSekarang(btn) {
+      return kirimLaporanExcelKeWaPai({ saveSettingsFirst: true }, btn);
+    }
+
+    function kirimLaporanMingguanCepatDariLaporan(btn) {
+      var kls = ($('filterKelas') && $('filterKelas').value) || '';
+      return kirimLaporanExcelKeWaPai({ kelasTarget: kls }, btn);
+    }
+
+    function kirimModalExportKeWaPai(btn) {
+      var tglMulai = ($('expTglMulai') && $('expTglMulai').value) || hariIniStr();
+      var tglSelesai = ($('expTglSelesai') && $('expTglSelesai').value) || tglMulai;
+      var kelasTarget = ($('expSelectKelas') ? $('expSelectKelas').value : '').trim();
+      var jRadios = document.getElementsByName('expJenis');
+      var jenis = 'fardhu';
+      for (var i = 0; i < jRadios.length; i++) { if (jRadios[i].checked) { jenis = jRadios[i].value; break; } }
+      var fRadios = document.getElementsByName('expFormat');
+      var formatKelas = 'multi_sheet';
+      for (var j = 0; j < fRadios.length; j++) { if (fRadios[j].checked) { formatKelas = fRadios[j].value; break; } }
+      return kirimLaporanExcelKeWaPai({
+        tglMulai: tglMulai,
+        tglSelesai: tglSelesai,
+        kelasTarget: kelasTarget,
+        jenis: jenis,
+        formatKelas: formatKelas,
+        closeModal: true
+      }, btn);
+    }
+
     // Eksekusi Export Excel dengan fitur Rentang Tanggal & Pilihan Kelas
     async function eksekusiExportExcel() {
       var btn = $('btnEksekusiExport');
       var oldBtnHtml = btn ? btn.innerHTML : '';
 
-      // 1. Ambil Parameter Tanggal
       var tglMulai = ($('expTglMulai') && $('expTglMulai').value) || hariIniStr();
       var tglSelesai = ($('expTglSelesai') && $('expTglSelesai').value) || tglMulai;
       if (tglMulai > tglSelesai) {
@@ -15725,19 +16174,14 @@
         if ($('expTglMulai')) $('expTglMulai').value = tglMulai;
         if ($('expTglSelesai')) $('expTglSelesai').value = tglSelesai;
       }
-      var isSingleDate = (tglMulai === tglSelesai);
-      var periodeLabel = isSingleDate ? tglMulai : (tglMulai + '_sd_' + tglSelesai);
 
-      // 2. Ambil Parameter Kelas
       var kelasTarget = ($('expSelectKelas') ? $('expSelectKelas').value : '').trim();
       var isSpecificClass = !!kelasTarget;
 
-      // 3. Ambil Jenis Laporan
       var jRadios = document.getElementsByName('expJenis');
       var jenis = 'dhuha';
       for (var i = 0; i < jRadios.length; i++) { if (jRadios[i].checked) { jenis = jRadios[i].value; break; } }
 
-      // 4. Ambil Format Kelas
       var fRadios = document.getElementsByName('expFormat');
       var formatKelas = 'multi_sheet';
       for (var i = 0; i < fRadios.length; i++) { if (fRadios[i].checked) { formatKelas = fRadios[i].value; break; } }
@@ -15746,183 +16190,64 @@
       if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Mengambil data (' + tglMulai + ' s.d. ' + tglSelesai + ')...'; }
 
       try {
-        // Ambil data presensi & siswa untuk rentang tanggal tersebut
         var dataRes = await SB_API.getLaporanRentang(ADMIN_TOKEN, tglMulai, tglSelesai, kelasTarget);
         if (!dataRes || !dataRes.success) {
           toast('Gagal memuat data presensi dari server.', 'err');
-          if (btn) { btn.disabled = false; btn.innerHTML = oldBtnHtml; }
           return;
         }
 
-        var allStudents = dataRes.siswaList || [];
-        var daftarTanggal = dataRes.daftarTanggal || [tglMulai];
-        var absenMap = dataRes.absenMap || {};
-        var records = dataRes.records || [];
-
-        if (!allStudents.length) {
+        if (!dataRes.siswaList || !dataRes.siswaList.length) {
           toast('Tidak ada siswa aktif' + (isSpecificClass ? ' di kelas ' + kelasTarget : '') + ' untuk diekspor.', 'err');
-          if (btn) { btn.disabled = false; btn.innerHTML = oldBtnHtml; }
           return;
         }
 
-        // Tentukan jenis sholat & judul file
-        var sholatList = SHOLAT_FARDHU;
-        var filePrefix = 'Laporan_Sholat_Fardhu';
-        if (jenis === 'dhuha') {
-          sholatList = ['Dhuha'];
-          filePrefix = 'Laporan_Sholat_Dhuha';
-        } else if (jenis === 'lengkap') {
-          sholatList = URUTAN;
-          filePrefix = 'Laporan_Sholat_Lengkap_6_Waktu';
-        } else if (jenis === 'detail') {
-          filePrefix = 'Log_Presensi_Sholat';
-        }
-
-        // Kelompokkan siswa berdasarkan Kelas
-        var perKelas = {};
-        allStudents.forEach(function (sw) {
-          var k = sw.kelas ? String(sw.kelas).trim() : 'Tanpa Kelas';
-          if (!perKelas[k]) perKelas[k] = [];
-          perKelas[k].push(sw);
+        var built = bangunWorkbookDariData(dataRes, {
+          tglMulai: tglMulai,
+          tglSelesai: tglSelesai,
+          kelasTarget: kelasTarget,
+          jenis: jenis,
+          formatKelas: formatKelas
         });
-        var listKelas = Object.keys(perKelas).sort();
 
-        // ================= KHUSUS MODE DETAIL LOG =================
-        if (jenis === 'detail') {
-          var wbDet = XLSX.utils.book_new();
-          var wsDet = buatSheetLogDetail(records, 'LOG RIWAYAT PRESENSI SHOLAT', isSpecificClass ? kelasTarget : 'Semua Kelas', tglMulai, tglSelesai);
-          XLSX.utils.book_append_sheet(wbDet, wsDet, 'Log Absen');
-          var fnDetail = filePrefix + '_' + (isSpecificClass ? ('Kelas_' + kelasTarget.replace(/[^a-zA-Z0-9_-]/g, '_') + '_') : 'Semua_Kelas_') + periodeLabel + '.xlsx';
-          XLSX.writeFile(wbDet, fnDetail);
-          tutupModalExportExcel();
-          toast('✅ Log detail ' + records.length + ' transaksi berhasil diunduh.', 'ok');
-          if (btn) { btn.disabled = false; btn.innerHTML = oldBtnHtml; }
-          return;
-        }
+        // Khusus format ZIP (file .xlsx terpisah per kelas)
+        if (!isSpecificClass && jenis !== 'detail' && formatKelas === 'zip' && typeof JSZip !== 'undefined') {
+          var zip = new JSZip();
+          built.listKelas.forEach(function (k) {
+            var stList = built.perKelas[k];
+            var wbTemp = XLSX.utils.book_new();
+            var wsMain = built.isSingleDate ?
+              (jenis === 'dhuha' ? buatSheetDhuhaHarian(stList, k, tglMulai, built.absenMap) : buatSheetFardhuHarian(stList, k, tglMulai, built.sholatList, jenis, built.absenMap)) :
+              (jenis === 'dhuha' ? buatSheetDhuhaRentang(stList, k, tglMulai, tglSelesai, built.daftarTanggal, built.absenMap) : buatSheetFardhuRentang(stList, k, tglMulai, tglSelesai, built.daftarTanggal, built.absenMap, built.sholatList, jenis));
+            XLSX.utils.book_append_sheet(wbTemp, wsMain, safeSheetName(k));
 
-        // ================= FORMAT A: HANYA 1 KELAS TERTENTU =================
-        if (isSpecificClass || formatKelas === 'single_class') {
-          var targetK = kelasTarget || listKelas[0];
-          var studentsTarget = perKelas[targetK] || [];
-          if (!studentsTarget.length) {
-            toast('Tidak ada siswa di kelas ' + targetK, 'err');
-            if (btn) { btn.disabled = false; btn.innerHTML = oldBtnHtml; }
-            return;
-          }
+            var recK = built.records.filter(function (r) { return (jenis === 'dhuha' ? r.sholat === 'Dhuha' : true) && r.kelas === k; });
+            if (recK.length) {
+              XLSX.utils.book_append_sheet(wbTemp, buatSheetLogDetail(recK, 'LOG ABSEN ' + k, k, tglMulai, tglSelesai), 'Detail Log');
+            }
 
-          var wbSingle = XLSX.utils.book_new();
-          var wsMain = isSingleDate ?
-            (jenis === 'dhuha' ? buatSheetDhuhaHarian(studentsTarget, targetK, tglMulai, absenMap) : buatSheetFardhuHarian(studentsTarget, targetK, tglMulai, sholatList, jenis, absenMap)) :
-            (jenis === 'dhuha' ? buatSheetDhuhaRentang(studentsTarget, targetK, tglMulai, tglSelesai, daftarTanggal, absenMap) : buatSheetFardhuRentang(studentsTarget, targetK, tglMulai, tglSelesai, daftarTanggal, absenMap, sholatList, jenis));
-
-          XLSX.utils.book_append_sheet(wbSingle, wsMain, safeSheetName(targetK));
-
-          // Tambahkan juga Sheet Log Detail untuk kelas ini
-          var recKelas = records.filter(function (r) {
-            return (jenis === 'dhuha' ? r.sholat === 'Dhuha' : true) && (!targetK || r.kelas === targetK);
+            var wbout = XLSX.write(wbTemp, { bookType: 'xlsx', type: 'array' });
+            zip.file(built.filePrefix + '_Kelas_' + k.replace(/[^a-zA-Z0-9_-]/g, '_') + '_' + built.periodeLabel + '.xlsx', wbout);
           });
-          if (recKelas.length) {
-            var wsLogSingle = buatSheetLogDetail(recKelas, 'DETAIL LOG ABSEN ' + targetK, targetK, tglMulai, tglSelesai);
-            XLSX.utils.book_append_sheet(wbSingle, wsLogSingle, 'Detail Log');
-          }
 
-          var fnSingle = filePrefix + '_Kelas_' + targetK.replace(/[^a-zA-Z0-9_-]/g, '_') + '_' + periodeLabel + '.xlsx';
-          XLSX.writeFile(wbSingle, fnSingle);
+          var wbRekapZip = XLSX.utils.book_new();
+          var wsRekapZip = buatSheetRekapSekolahRentang(built.perKelas, built.listKelas, tglMulai, tglSelesai, built.daftarTanggal, built.absenMap, jenis, built.sholatList, built.isSingleDate);
+          XLSX.utils.book_append_sheet(wbRekapZip, wsRekapZip, 'Rekapitulasi');
+          zip.file('00_Rekap_Presensi_Semua_Kelas_' + built.periodeLabel + '.xlsx', XLSX.write(wbRekapZip, { bookType: 'xlsx', type: 'array' }));
+
+          var zipContent = await zip.generateAsync({ type: 'blob' });
+          downloadBlob(zipContent, built.filePrefix + '_Per_Kelas_' + built.periodeLabel + '.zip');
           tutupModalExportExcel();
-          toast('✅ Laporan ' + (jenis === 'dhuha' ? 'Dhuha ' : '') + 'Kelas ' + targetK + ' (' + periodeLabel + ') berhasil diunduh.', 'ok');
-          if (btn) { btn.disabled = false; btn.innerHTML = oldBtnHtml; }
+          toast('✅ Paket ZIP berisi ' + built.listKelas.length + ' kelas berhasil diunduh!', 'ok');
           return;
         }
 
-        // ================= FORMAT B: 1 SHEET GABUNGAN =================
-        if (formatKelas === 'gabungan') {
-          var wbGabungan = XLSX.utils.book_new();
-          var wsGab = buatSheetGabunganRentang(allStudents, tglMulai, tglSelesai, daftarTanggal, absenMap, jenis, sholatList, isSingleDate);
-          XLSX.utils.book_append_sheet(wbGabungan, wsGab, 'Semua Siswa');
-
-          // Tambahkan Sheet Log Detail
-          var recFilter = (jenis === 'dhuha') ? records.filter(function (r) { return r.sholat === 'Dhuha'; }) : records;
-          if (recFilter.length) {
-            var wsLogGab = buatSheetLogDetail(recFilter, 'DETAIL LOG ABSEN SEMUA SISWA', 'Semua Kelas', tglMulai, tglSelesai);
-            XLSX.utils.book_append_sheet(wbGabungan, wsLogGab, 'Detail Log');
-          }
-
-          var fnGab = filePrefix + '_Semua_Kelas_' + periodeLabel + '.xlsx';
-          XLSX.writeFile(wbGabungan, fnGab);
-          tutupModalExportExcel();
-          toast('✅ Laporan gabungan seluruh kelas (' + allStudents.length + ' siswa) berhasil diunduh.', 'ok');
-          if (btn) { btn.disabled = false; btn.innerHTML = oldBtnHtml; }
-          return;
-        }
-
-        // ================= FORMAT C: DOWNLOAD ZIP (FILE .XLSX TERPISAH PER KELAS) =================
-        if (formatKelas === 'zip') {
-          if (typeof JSZip === 'undefined') {
-            toast('Komponen ZIP belum siap. Mengalihkan ke format Multi-Sheet...', 'wait');
-            // Lanjut ke multi-sheet di bawah
-          } else {
-            var zip = new JSZip();
-            listKelas.forEach(function (k) {
-              var stList = perKelas[k];
-              var wbTemp = XLSX.utils.book_new();
-              var wsMain = isSingleDate ?
-                (jenis === 'dhuha' ? buatSheetDhuhaHarian(stList, k, tglMulai, absenMap) : buatSheetFardhuHarian(stList, k, tglMulai, sholatList, jenis, absenMap)) :
-                (jenis === 'dhuha' ? buatSheetDhuhaRentang(stList, k, tglMulai, tglSelesai, daftarTanggal, absenMap) : buatSheetFardhuRentang(stList, k, tglMulai, tglSelesai, daftarTanggal, absenMap, sholatList, jenis));
-              XLSX.utils.book_append_sheet(wbTemp, wsMain, safeSheetName(k));
-
-              var recK = records.filter(function (r) { return (jenis === 'dhuha' ? r.sholat === 'Dhuha' : true) && r.kelas === k; });
-              if (recK.length) {
-                XLSX.utils.book_append_sheet(wbTemp, buatSheetLogDetail(recK, 'LOG ABSEN ' + k, k, tglMulai, tglSelesai), 'Detail Log');
-              }
-
-              var wbout = XLSX.write(wbTemp, { bookType: 'xlsx', type: 'array' });
-              zip.file(filePrefix + '_Kelas_' + k.replace(/[^a-zA-Z0-9_-]/g, '_') + '_' + periodeLabel + '.xlsx', wbout);
-            });
-
-            // Rekapitulasi Sekolah
-            var wbRekapZip = XLSX.utils.book_new();
-            var wsRekapZip = buatSheetRekapSekolahRentang(perKelas, listKelas, tglMulai, tglSelesai, daftarTanggal, absenMap, jenis, sholatList, isSingleDate);
-            XLSX.utils.book_append_sheet(wbRekapZip, wsRekapZip, 'Rekapitulasi');
-            zip.file('00_Rekap_Presensi_Semua_Kelas_' + periodeLabel + '.xlsx', XLSX.write(wbRekapZip, { bookType: 'xlsx', type: 'array' }));
-
-            var zipContent = await zip.generateAsync({ type: 'blob' });
-            downloadBlob(zipContent, filePrefix + '_Per_Kelas_' + periodeLabel + '.zip');
-            tutupModalExportExcel();
-            toast('✅ Paket ZIP berisi ' + listKelas.length + ' kelas berhasil diunduh!', 'ok');
-            if (btn) { btn.disabled = false; btn.innerHTML = oldBtnHtml; }
-            return;
-          }
-        }
-
-        // ================= FORMAT D (DEFAULT): MULTI-SHEET (TIAP KELAS 1 SHEET + REKAP) =================
-        var wbMulti = XLSX.utils.book_new();
-        var usedSheetNames = {};
-
-        // 1. Sheet Rekapitulasi Sekolah
-        var wsRekap = buatSheetRekapSekolahRentang(perKelas, listKelas, tglMulai, tglSelesai, daftarTanggal, absenMap, jenis, sholatList, isSingleDate);
-        XLSX.utils.book_append_sheet(wbMulti, wsRekap, safeSheetName('Rekap Semua Kelas', usedSheetNames));
-
-        // 2. Sheet Masing-masing Kelas
-        listKelas.forEach(function (k) {
-          var stList = perKelas[k];
-          var wsKelas = isSingleDate ?
-            (jenis === 'dhuha' ? buatSheetDhuhaHarian(stList, k, tglMulai, absenMap) : buatSheetFardhuHarian(stList, k, tglMulai, sholatList, jenis, absenMap)) :
-            (jenis === 'dhuha' ? buatSheetDhuhaRentang(stList, k, tglMulai, tglSelesai, daftarTanggal, absenMap) : buatSheetFardhuRentang(stList, k, tglMulai, tglSelesai, daftarTanggal, absenMap, sholatList, jenis));
-          var sheetTitle = safeSheetName(k, usedSheetNames);
-          XLSX.utils.book_append_sheet(wbMulti, wsKelas, sheetTitle);
-        });
-
-        // 3. Sheet Log Detail Transaksi
-        var recAll = (jenis === 'dhuha') ? records.filter(function (r) { return r.sholat === 'Dhuha'; }) : records;
-        if (recAll.length) {
-          var wsLogAll = buatSheetLogDetail(recAll, 'DETAIL LOG ABSEN SELURUH KELAS', 'Semua Kelas', tglMulai, tglSelesai);
-          XLSX.utils.book_append_sheet(wbMulti, wsLogAll, safeSheetName('Log Detail', usedSheetNames));
-        }
-
-        var fnMulti = filePrefix + '_Semua_Kelas_' + periodeLabel + '.xlsx';
-        XLSX.writeFile(wbMulti, fnMulti);
+        XLSX.writeFile(built.wb, built.filename);
         tutupModalExportExcel();
-        toast('✅ Berhasil mengekspor ' + listKelas.length + ' kelas ke Excel (' + periodeLabel + ')!', 'ok');
+        if (jenis === 'detail') {
+          toast('✅ Log detail ' + built.records.length + ' transaksi berhasil diunduh.', 'ok');
+        } else {
+          toast('✅ Laporan Excel (' + built.periodeLabel + ') berhasil diunduh!', 'ok');
+        }
 
       } catch (err) {
         console.error('Error saat export Excel:', err);

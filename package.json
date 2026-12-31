@@ -1,0 +1,9 @@
+{
+  "name": "siip-multi-sekolah",
+  "version": "3.0.0",
+  "private": true,
+  "description": "SIIP Multi-Sekolah - Sistem Informasi Ibadah Pelajar",
+  "dependencies": {
+    "@vercel/schedules": "^0.1.0"
+  }
+}

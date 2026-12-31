@@ -1,6 +1,24 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "cleanUrls": true,
+  "functions": {
+    "api/laporan-mingguan.mjs": {
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ],
+      "maxDuration": 60
+    }
+  },
+  "schedules": {
+    "laporan-mingguan-pai": {
+      "schedule": "0 19 * * 6",
+      "timezone": "Asia/Jakarta",
+      "function": "api/laporan-mingguan"
+    }
+  },
   "headers": [
     {
       "source": "/sw.js",
@@ -53,7 +71,7 @@
       "destination": "/icon-192.png"
     },
     {
-      "source": "/((?!.*\\..*).*)",
+      "source": "/((?!api/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
